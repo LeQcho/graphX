@@ -9,7 +9,8 @@ if(!app.requestSingleInstanceLock()){app.quit();}else{
  const preparations=new Map();let preparationId=0;
  let previewRenderer,previewJob,previewCache;const previewRequests=new Map();let previewRequestId=0;
  function captureArmedPreview(preview){
-  if(previewCache?.key===preview.key)return Promise.resolve(previewCache.png);
+  const dynamic=preview.cues.some(c=>c.type==='liveInput');
+  if(!dynamic&&previewCache?.key===preview.key)return Promise.resolve(previewCache.png);
   if(previewJob)return previewJob.key===preview.key?previewJob.promise:Promise.reject(Error('Aperçu en préparation.'));
   if(!previewRenderer||previewRenderer.isDestroyed())return Promise.reject(Error('Moteur d’aperçu indisponible.'));
   const id=++previewRequestId;

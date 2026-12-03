@@ -1,12 +1,12 @@
 'use strict';
 const { randomUUID } = require('node:crypto');
 const { IMAGE_NAME, VIDEO_NAME, MAX_VIDEO_MS } = require('./media.cjs');
-const TYPES = ['lowerthird', 'title', 'ticker', 'logo', 'timer', 'stopwatch', 'score', 'fullscreen', 'image', 'video', 'scene', 'note'];
+const TYPES = ['lowerthird', 'title', 'ticker', 'logo', 'timer', 'stopwatch', 'score', 'fullscreen', 'image', 'video', 'liveInput', 'scene', 'note'];
 const FPS = [25, 30, 50, 59.94, 60];
-const DEFAULTS = {scene:['Scène',''],note:['Note régie',''],image: ['Habillage PNG',''], video: ['Vidéo',''], lowerthird: ['Alex Morgan','Direction de production'], title: ['Les idées prennent vie.','RENCONTRES • ÉDITION 2026'], ticker: ['Bienvenue en direct • Retrouvez toutes les informations sur notre site • Merci de votre présence',''], logo: ['graphX','LIVE GRAPHICS'], timer: ['On se retrouve dans',''], stopwatch: ['Temps de jeu',''], score: ['HOME','AWAY'], fullscreen: ['À tout de suite.','Le direct reprend dans quelques instants.']};
+const DEFAULTS = {scene:['Scène',''],note:['Note régie',''],image: ['Habillage PNG',''], video: ['Vidéo',''], liveInput: ['',''], lowerthird: ['Alex Morgan','Direction de production'], title: ['Les idées prennent vie.','RENCONTRES • ÉDITION 2026'], ticker: ['Bienvenue en direct • Retrouvez toutes les informations sur notre site • Merci de votre présence',''], logo: ['graphX','LIVE GRAPHICS'], timer: ['On se retrouve dans',''], stopwatch: ['Temps de jeu',''], score: ['HOME','AWAY'], fullscreen: ['À tout de suite.','Le direct reprend dans quelques instants.']};
 function cue(type='lowerthird', overrides={}) {
   if (!TYPES.includes(type)) throw new Error('Type de graphique inconnu.');
-  return {id:randomUUID(),type,label:({scene:'Scène multicouche',note:'Note régie',image:'Habillage PNG',video:'Vidéo',lowerthird:'Titre intervenant',title:'Titre de chapitre',ticker:'Bandeau défilant',logo:'Logo / signature',timer:'Compte à rebours',stopwatch:'Chronomètre de match',score:'Tableau de score',fullscreen:'Plein écran'})[type],title:DEFAULTS[type][0],subtitle:DEFAULTS[type][1],accent:'#ff704d',background:'#142328',textColor:'#ffffff',layer:({scene:1,note:1,image:3,video:1,lowerthird:3,title:2,ticker:5,logo:6,timer:2,stopwatch:2,score:4,fullscreen:1})[type],position:['logo','stopwatch'].includes(type)?'top-right':['image','video'].includes(type)?'center':'bottom-left',animation:type==='video'?'cut':'slide',transition:500,duration:0,timerSeconds:300,scoreHome:0,scoreAway:0,opacity:1,scale:1,x:0,y:0,timecodeMs:null,media:'',group:'',notes:'',skip:false,favorite:false,sceneCueIds:[],...(type==='stopwatch'?{stopwatchSeconds:0}:{}),...(type==='score'?{playersHome:'',playersAway:''}:{}),...(type==='video'?{videoDurationMs:0,videoLoop:false}:{}),...overrides};
+  return {id:randomUUID(),type,label:({scene:'Scène multicouche',note:'Note régie',image:'Habillage PNG',video:'Vidéo',liveInput:'Source vidéo en direct',lowerthird:'Titre intervenant',title:'Titre de chapitre',ticker:'Bandeau défilant',logo:'Logo / signature',timer:'Compte à rebours',stopwatch:'Chronomètre de match',score:'Tableau de score',fullscreen:'Plein écran'})[type],title:DEFAULTS[type][0],subtitle:DEFAULTS[type][1],accent:'#ff704d',background:'#142328',textColor:'#ffffff',layer:({scene:1,note:1,image:3,video:1,liveInput:1,lowerthird:3,title:2,ticker:5,logo:6,timer:2,stopwatch:2,score:4,fullscreen:1})[type],position:['logo','stopwatch'].includes(type)?'top-right':['image','video','liveInput'].includes(type)?'center':'bottom-left',animation:['video','liveInput'].includes(type)?'cut':'slide',transition:500,duration:0,timerSeconds:300,scoreHome:0,scoreAway:0,opacity:1,scale:1,x:0,y:0,timecodeMs:null,media:'',group:'',notes:'',skip:false,favorite:false,sceneCueIds:[],...(type==='stopwatch'?{stopwatchSeconds:0}:{}),...(type==='score'?{playersHome:'',playersAway:''}:{}),...(type==='video'?{videoDurationMs:0,videoLoop:false}:{}),...overrides};
 }
 function createProject() {
   return {schema:1,id:randomUUID(),name:'Première lumière',settings:{fps:50,alpha:'premultiplied',deviceId:'',levelA:true},cues:[
@@ -39,10 +39,11 @@ function validateCue(value, ids=new Set()) {
   }
   c.timecodeMs=value.timecodeMs==null?null:number(value.timecodeMs,0,360000000,null);
   c.x=number(value.x,-1920,1920,0); c.y=number(value.y,-1080,1080,0);
-  c.opacity=number(value.opacity,0,1,1); c.scale=number(value.scale,['image','logo'].includes(c.type)?0.01:0.5,1.6,1);
+  c.opacity=number(value.opacity,0,1,1); c.scale=number(value.scale,['image','logo','liveInput'].includes(c.type)?0.01:0.5,1.6,1);
   c.position=['bottom-left','bottom-right','top-left','top-right','center'].includes(value.position)?value.position:c.position;
   c.animation=['slide','fade','cut'].includes(value.animation)?value.animation:c.animation;
   c.media=(c.type==='video'?VIDEO_NAME:IMAGE_NAME).test(value.media||'')?value.media:'';
+  if(c.type==='liveInput')c.media='';
   if(c.type==='video'){
     c.videoDurationMs=Number.isInteger(value.videoDurationMs)&&value.videoDurationMs>0&&value.videoDurationMs<=MAX_VIDEO_MS?value.videoDurationMs:0;
     c.videoLoop=value.videoLoop===true;

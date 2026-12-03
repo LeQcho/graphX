@@ -37,7 +37,7 @@ try {
         }
         Add-File $NodeExe 'node.exe'
         Add-File $NodeLicense 'LICENSE-Node.txt'
-        foreach ($name in 'windows-host','server','model','media','clock','storage','archive','journal','armed-preview') {
+        foreach ($name in 'windows-host','server','model','media','clock','storage','archive','journal','armed-preview','live-inputs') {
             Add-File (Join-Path $root "app/$name.cjs") "app/$name.cjs"
         }
         foreach ($asset in Get-ChildItem -File -LiteralPath (Join-Path $root 'web')) {

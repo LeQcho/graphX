@@ -1,10 +1,11 @@
 import {render,previewItem,preloadCues,protectCues,prepareCues,renderNativeFrame} from './render.js';
 import {inspectVideo,videoPosition} from './video.mjs';
+import {studioSession,syncInputs,ownsInput,publishInput,stopInput,answerOffer} from './live-inputs.mjs';
 import {parseCSV} from './csv.mjs';
 import {formatTimecode,parseTimecode,elapsedClock,matchTime,parseMatchTime} from './timecode.mjs';
 import {setupMatchAudio} from './match-audio.mjs';
 const $=s=>document.querySelector(s);const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TYPES={scene:['Scène multicouche','▦','Un GO pour plusieurs couches'],note:['Note régie','✎','Un repère, sans diffusion'],lowerthird:['Titre intervenant','T','Nom et fonction'],title:['Titre de chapitre','Aa','Annonce et sous-titre'],video:['Vidéo WebM','▶','Habillage animé avec alpha'],image:['Habillage PNG','▧','Votre création, avec alpha'],logo:['Logo / signature','◈','Image ou signature texte'],ticker:['Bandeau défilant','≋','Le fil d’informations'],timer:['Compte à rebours','◷','Un rendez-vous en direct'],stopwatch:['Chronomètre de match','◴','Temps de jeu écoulé'],score:['Tableau de score','2:1','Équipes, joueurs et buts'],fullscreen:['Plein écran','▣','Pause ou interlude']};
+const TYPES={scene:['Scène multicouche','▦','Un GO pour plusieurs couches'],note:['Note régie','✎','Un repère, sans diffusion'],lowerthird:['Titre intervenant','T','Nom et fonction'],title:['Titre de chapitre','Aa','Annonce et sous-titre'],liveInput:['Source vidéo en direct','◉','Fenêtre, écran ou entrée caméra'],video:['Vidéo WebM','▶','Habillage animé avec alpha'],image:['Habillage PNG','▧','Votre création, avec alpha'],logo:['Logo / signature','◈','Image ou signature texte'],ticker:['Bandeau défilant','≋','Le fil d’informations'],timer:['Compte à rebours','◷','Un rendez-vous en direct'],stopwatch:['Chronomètre de match','◴','Temps de jeu écoulé'],score:['Tableau de score','2:1','Équipes, joueurs et buts'],fullscreen:['Plein écran','▣','Pause ou interlude']};
 let state,viewMode='alpha',offset=0,toastTimer,connected=false,lastInspectorId=null,lastListKey='',outputDialog=false,replaceMediaId=null,dragDepth=0;
 let lastInspectorKey='',dragCueId=null,dragBeforeId=null,dragScroll=0,dragY=0,transportBusy=false,lastDropAt=0;
 let replaceVideoId=null,assetImportBusy=false,lastVideoControls='',lastAssetView='',clearPending=false;
@@ -41,7 +42,7 @@ function colorField(label,key,value){return `<label class="field"><span>${label}
 function range(label,key,value,min,max,step,suffix){return `<label class="field"><div class="range-head"><span>${label}</span><output data-range="${key}">${Math.round(value*100)}${suffix}</output></div><input data-field="${key}" type="range" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;}
 function inspector(force=false){
  const c=selected(),el=$('#inspector-content');if(!c){el.innerHTML='<p class="footnote">Ajoute un graphique ou glisse un PNG dans le conducteur pour commencer.</p>';lastInspectorId=null;return;}
- const inspectorKey=JSON.stringify([c,onAir(c.id),state.project.assetSlots]);
+ const inspectorKey=JSON.stringify([c,onAir(c.id),state.project.assetSlots,state.liveInputs?.[c.id],ownsInput(c.id)]);
  if(!force&&lastInspectorId===c.id&&(lastInspectorKey===inspectorKey||(el.contains(document.activeElement)&&document.activeElement.matches('input,textarea,select'))||el.matches(':has(input:active)')))return;
  lastInspectorKey=inspectorKey;
  lastInspectorId=c.id;const t=TYPES[c.type];const live=onAir(c.id);
@@ -51,8 +52,9 @@ function inspector(force=false){
   const slots=state.project.assetSlots||[],slot=slots.indexOf(c.id)+1;
   content+=`<label class="modal-field"><span>Emplacement Stream Deck</span><select id="cue-asset-slot"><option value="0">Aucun</option>${Array.from({length:8},(_,i)=>`<option value="${i+1}" ${i+1===slot?'selected':''}>${i+1}${slots[i]&&slots[i]!==c.id?' · occupé':''}</option>`).join('')}</select></label>`;
  }
+ if(c.type==='liveInput')content+=inputControls(c.id);
  if(c.type==='video')content+=`<div class="inspector-section"><h4>VIDÉO</h4><button class="button full" id="replace-video">${c.media?'Remplacer la vidéo':'Importer une vidéo WebM'}</button><p class="footnote">${c.videoDurationMs?'Durée · '+clipTime(c.videoDurationMs):'WebM avec alpha · 1920 × 1080 maximum'}</p><label class="scene-member"><input data-field="videoLoop" type="checkbox" ${c.videoLoop?'checked':''}> Boucler jusqu’au OUT</label></div>`;
- if(!['image','video','scene','note'].includes(c.type)){
+ if(!['image','video','liveInput','scene','note'].includes(c.type)){
   if(c.type==='ticker')content+=`<label class="field"><span>Texte défilant</span><textarea data-field="title">${escape(c.title)}</textarea></label>`;
   else content+=field(c.type==='score'?'Équipe à domicile':c.type==='timer'?'Message':'Texte principal','title',c.title);
   if(!['ticker','timer','stopwatch'].includes(c.type))content+=field(c.type==='score'?'Équipe visiteuse':'Sous-titre','subtitle',c.subtitle);
@@ -69,8 +71,8 @@ function inspector(force=false){
   content+=field('Joueurs visiteurs','playersAway',c.playersAway,'text','maxlength="120"');
   content+=`<div class="field-grid">${field('Score domicile','scoreHome',c.scoreHome,'number','min="0" max="999"')}${field('Score visiteur','scoreAway',c.scoreAway,'number','min="0" max="999"')}</div>`;
  }
- if(!['image','video','scene','note'].includes(c.type))content+=`<div class="inspector-section"><h4>IDENTITÉ VISUELLE</h4><div class="field-grid">${colorField('Accent','accent',c.accent)}${colorField('Fond','background',c.background)}</div>${colorField('Texte','textColor',c.textColor)}</div>`;
- if(!['scene','note'].includes(c.type))content+=`<div class="inspector-section"><h4>POSITION & COUCHE</h4><div class="field-grid">${fieldSelect('Position','position',[['bottom-left','Bas gauche'],['bottom-right','Bas droite'],['top-left','Haut gauche'],['top-right','Haut droite'],['center','Centre']],c.position)}${fieldSelect('Couche','layer',Array.from({length:8},(_,i)=>[i+1,`${i+1} · ${state.project.layerNames?.[i]||''}`]),c.layer)}</div>${range('Taille','scale',c.scale,['image','logo'].includes(c.type)?.01:.5,1.6,.01,'%')}<div class="field-grid">${field('Décalage X (px)','x',c.x,'number','min="-1920" max="1920"')}${field('Décalage Y (px)','y',c.y,'number','min="-1080" max="1080"')}</div>${range('Opacité','opacity',c.opacity,0,1,.01,'%')}</div>`;
+ if(!['image','video','liveInput','scene','note'].includes(c.type))content+=`<div class="inspector-section"><h4>IDENTITÉ VISUELLE</h4><div class="field-grid">${colorField('Accent','accent',c.accent)}${colorField('Fond','background',c.background)}</div>${colorField('Texte','textColor',c.textColor)}</div>`;
+ if(!['scene','note'].includes(c.type))content+=`<div class="inspector-section"><h4>POSITION & COUCHE</h4><div class="field-grid">${fieldSelect('Position','position',[['bottom-left','Bas gauche'],['bottom-right','Bas droite'],['top-left','Haut gauche'],['top-right','Haut droite'],['center','Centre']],c.position)}${fieldSelect('Couche','layer',Array.from({length:8},(_,i)=>[i+1,`${i+1} · ${state.project.layerNames?.[i]||''}`]),c.layer)}</div>${range('Taille','scale',c.scale,['image','logo','liveInput'].includes(c.type)?.01:.5,1.6,.01,'%')}<div class="field-grid">${field('Décalage X (px)','x',c.x,'number','min="-1920" max="1920"')}${field('Décalage Y (px)','y',c.y,'number','min="-1080" max="1080"')}</div>${range('Opacité','opacity',c.opacity,0,1,.01,'%')}</div>`;
  if(!['scene','note'].includes(c.type))content+=`<div class="inspector-section"><h4>ANIMATION</h4><div class="field-grid">${fieldSelect('Entrée / sortie','animation',[['slide','Glissement'],['fade','Fondu'],['cut','Cut']],c.animation)}${field('Transition (ms)','transition',c.transition,'number','min="0" max="2000" step="50"')}</div>${c.type==='video'?'':field('Retrait automatique (s, 0 = manuel)','duration',c.duration,'number','min="0" max="3600"')}</div>`;
  if(c.type==='scene')content+=`<div class="inspector-section"><h4>COMPOSITION · 8 COUCHES MAXIMUM</h4><p class="footnote">Une couche différente par graphique. Le GO est commun ; les autres couches restent à l’antenne.</p>${state.project.cues.filter(x=>!['scene','note'].includes(x.type)).map(x=>`<label class="scene-member"><input type="checkbox" data-member="${x.id}" ${c.sceneCueIds.includes(x.id)?'checked':''}> <span>C${x.layer} · ${escape(x.label)}</span></label>`).join('')}</div>`;
  content+=`<div class="inspector-section"><h4>CONDUITE</h4>${field('Groupe','group',c.group||'')}<label class="field"><span>Notes pour la régie</span><textarea data-field="notes">${escape(c.notes||'')}</textarea></label><label class="scene-member"><input data-field="skip" type="checkbox" ${c.skip?'checked':''}> Ignorer pendant l’enchaînement (SKIP)</label><label class="scene-member"><input data-field="favorite" type="checkbox" ${c.favorite?'checked':''}> Favori</label></div>`;
@@ -105,6 +107,7 @@ function inspector(force=false){
   }
   command({type:'assetSlot',slot:slot||previous,id:slot?c.id:null,...(slot?{}:{expectedId:c.id})}).then(()=>inspector(true)).catch(()=>{});
  };
+ if(c.type==='liveInput')bindInputControls(c.id);
  if($('#replace-video'))$('#replace-video').onclick=()=>videoPicker(c.id);
  if($('#replace-image'))$('#replace-image').onclick=()=>{replaceMediaId=c.id;$('#png-input').click();};
  if($('#update-live'))$('#update-live').onclick=async()=>{const token=state.transportToken;try{await flushDrafts();await command({type:'updateLive',id:c.id},token);toast('Graphique mis à jour à l’antenne.');}catch{}};
@@ -211,7 +214,7 @@ function renderList(){if(dragCueId)return;const key=JSON.stringify([state.projec
  $('#cue-list').querySelectorAll('.cue-row').forEach(row=>{row.onclick=e=>{if(!dragCueId&&Date.now()-lastDropAt>200&&!e.target.closest('[data-go]'))fire({type:'select',id:row.dataset.id});};row.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fire({type:'select',id:row.dataset.id});}};});
  $('#cue-list').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>launchCue(b.dataset.go));
 }
-function update(value){state=value;offset=value.serverTime-performance.now();matchAudio(value);const previewCues=expandPreview(selected());protectCues(previewCues);preloadCues(previewCues);
+function update(value){state=value;offset=value.serverTime-performance.now();matchAudio(value);const previewCues=expandPreview(selected());syncInputs(value,[...previewCues,...value.live.map(item=>item.cue)]);protectCues(previewCues);preloadCues(previewCues);
  const c=selected(),name=state.project.name;$('#project-title').innerHTML=escape(name)+'<span>.</span>';$('#project-breadcrumb').textContent=name;
  $('#cue-count').textContent=String(state.project.cues.length).padStart(2,'0');$('#rundown-count').textContent=state.project.cues.length;
  $('#preview-name').textContent=c?.label||'Aucun graphique';$('#preview-type').textContent=c?TYPES[c.type][0]:'Prévisualisation';$('#ready-label').textContent=c?.label||'Ajoutez un graphique';$('#go-button').disabled=!c||!connected;$('#out-button').disabled=!c||!onAir(c.id);$('#next-button').disabled=!c;
@@ -220,7 +223,9 @@ function update(value){state=value;offset=value.serverTime-performance.now();mat
  $('#save-status').innerHTML='<i></i>'+escape(state.status.saveError?'Sauvegarde impossible':state.status.savedAt?'Enregistré sur cet ordinateur':'Sauvegarde locale prête');
  updateMatchControls(live);updateVideoControls(live);if(!$('#video-controls').hidden)tickVideoControls(value.serverTime);updateWorkflow();updateTransport();updateAssets();renderList();inspector();if(outputDialog)updateOutputStatus();
 }
-const events=new EventSource('/api/events');events.onmessage=e=>{connected=true;update(JSON.parse(e.data));};events.onerror=()=>{connected=false;$('#engine-dot').className='dot';$('#engine-label').innerHTML='Moteur déconnecté<small>RECONNEXION EN COURS</small>';$('#go-button').disabled=true;$('#match-controls').disabled=true;};
+const events=new EventSource('/api/events?studio='+studioSession);
+events.addEventListener('live-offer',event=>answerOffer(JSON.parse(event.data)).catch(error=>toast(error.message,true)));
+events.onmessage=e=>{connected=true;update(JSON.parse(e.data));};events.onerror=()=>{connected=false;$('#engine-dot').className='dot';$('#engine-label').innerHTML='Moteur déconnecté<small>RECONNEXION EN COURS</small>';$('#go-button').disabled=true;$('#match-controls').disabled=true;};
 let lastFrame=0,nativeImage=null,monitorBusy=false,monitorAt=0;
 function expandPreview(c){return !c||c.type==='note'?[]:c.type==='scene'?c.sceneCueIds.map(id=>state.project.cues.find(x=>x.id===id)).filter(x=>x&&!['scene','note'].includes(x.type)):[c];}
 async function pollMonitor(){if(monitorBusy||!connected||state?.status.mode!=='native')return;monitorBusy=true;try{const r=await fetch('/api/monitor.png',{signal:AbortSignal.timeout(2500)});if(!r.ok)throw Error();const bitmap=await createImageBitmap(await r.blob());nativeImage?.close();nativeImage=bitmap;monitorAt=Number(r.headers.get('X-GraphX-Frame-Time'));}catch{}finally{monitorBusy=false;}}
@@ -230,6 +235,53 @@ function modal(title,description,content){outputDialog=false;$('#modal-content')
 function closeModal(){outputDialog=false;$('#modal').close();}$('#modal').addEventListener('close',()=>outputDialog=false);$('#modal').addEventListener('click',e=>{if(e.target===$('#modal')){const r=$('#modal').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal();}});
 function addModal(){modal('Une idée à l’antenne.','Choisissez un modèle. Le style et les contenus restent entièrement personnalisables.',`<div class="modal-grid">${Object.entries(TYPES).map(([key,t])=>`<button class="template-card" data-add="${key}"><span class="symbol">${t[1]}</span><span><strong>${t[0]}</strong><small>${t[2]}</small></span></button>`).join('')}</div>`);document.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{closeModal();if(b.dataset.add==='image')importPicker();else if(b.dataset.add==='video')videoPicker();else fire({type:'add',kind:b.dataset.add});});}
 function videoPicker(id=null){replaceVideoId=id;$('#video-input').click();}
+function inputControls(id){
+ const input=state.liveInputs?.[id];
+ const actions=input
+  ? (ownsInput(id)?'<button class="button full" id="stop-input">Déconnecter la source</button>':'<p class="footnote">Capture ouverte dans un autre Studio.</p>')
+  : '<div class="inspector-actions"><button class="button" id="share-display">Fenêtre ou écran</button><button class="button" id="share-device">Entrée caméra</button></div>';
+ return `<div class="inspector-section"><h4>ENTRÉE VIDÉO</h4><p role="status">${input?'Connectée · '+escape(input.label):'Source déconnectée'}</p>${actions}<p class="footnote">Choisis une entrée physique ou virtuelle pour recevoir son image. Garde cet onglet du Studio ouvert pendant le partage.</p></div>`;
+}
+function inputError(error){
+ const message={NotAllowedError:'Partage annulé ou accès vidéo refusé.',NotReadableError:'Entrée vidéo indisponible. Vérifie le branchement et les applications qui l’utilisent.',NotFoundError:'Aucun périphérique vidéo détecté.'}[error.name];
+ toast(message||error.message,true);
+}
+function bindInputControls(id){
+ const fps=state.project.settings.fps;
+ const screen=$('#share-display'),camera=$('#share-device'),stop=$('#stop-input');
+ if(stop)stop.onclick=()=>stopInput(id).catch(inputError);
+ if(screen)screen.onclick=async()=>{
+  try{
+   if(!navigator.mediaDevices?.getDisplayMedia)throw Error('Ouvre le Studio dans Chrome ou Edge pour partager un écran.');
+   const stream=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:{ideal:fps}},audio:false});
+   await publishInput(id,stream);
+  }catch(error){inputError(error);}
+ };
+ if(camera)camera.onclick=async()=>{
+  try{
+   if(!navigator.mediaDevices?.getUserMedia)throw Error('Ce navigateur ne propose pas d’entrée caméra.');
+   let devices=await navigator.mediaDevices.enumerateDevices();
+   if(!devices.some(d=>d.kind==='videoinput'&&d.label)){
+    const permission=await navigator.mediaDevices.getUserMedia({video:true,audio:false});
+    try{devices=await navigator.mediaDevices.enumerateDevices();}
+    finally{permission.getTracks().forEach(track=>track.stop());}
+   }
+   const inputs=devices.filter(d=>d.kind==='videoinput'&&d.deviceId);
+   if(!inputs.length)throw Error('Aucune entrée vidéo détectée.');
+   modal('Choisir une entrée vidéo','Sélectionne la caméra, la carte de capture ou la caméra virtuelle à utiliser.',
+    `<label class="modal-field"><span>Entrée vidéo</span><select id="input-device">${inputs.map((d,i)=>`<option value="${escape(d.deviceId)}">${escape(d.label||'Caméra '+(i+1))}</option>`).join('')}</select></label><div class="modal-actions"><button class="button update" id="connect-device">Connecter</button></div>`);
+   $('#connect-device').onclick=async event=>{
+    event.currentTarget.disabled=true;
+    const deviceId=$('#input-device').value;
+    closeModal();
+    try{
+     const video={deviceId:{exact:deviceId},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:fps}};
+     await publishInput(id,await navigator.mediaDevices.getUserMedia({video,audio:false}));
+    }catch(error){inputError(error);}
+   };
+  }catch(error){inputError(error);}
+ };
+}
 function importPicker(){replaceMediaId=null;$('#png-input').click();}
 function assetPicker(){$('#asset-input').click();}
 const assetMime=new Map([['png','image/png'],['jpeg','image/jpeg'],['jpg','image/jpeg'],['webp','image/webp'],['webm','video/webm']]);

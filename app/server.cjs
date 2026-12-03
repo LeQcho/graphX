@@ -6,6 +6,7 @@ const {exportArchive,importArchive,manifest}=require('./archive.cjs');
 const {createClock}=require('./clock.cjs');
 const {Journal}=require('./journal.cjs');
 const {armedPreview}=require('./armed-preview.cjs');
+const {createLiveInputs}=require('./live-inputs.cjs');
 const {pipeline}=require('node:stream/promises');
 const {IMAGE_NAME,VIDEO_NAME,MAX_IMAGE,MAX_VIDEO,imageType,imageHeaderValid,storeAsset}=require('./media.cjs');
 const MAX=40*1024*1024;
@@ -20,7 +21,7 @@ function untilAborted(work,signal){
  });
 }
 function json(res,status,value){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));}
-async function body(req){let n=0,chunks=[];for await(const c of req){n+=c.length;if(n>MAX)throw new Error('Fichier trop volumineux (40 Mo maximum).');chunks.push(c);}return JSON.parse(Buffer.concat(chunks).toString()||'{}');}
+async function body(req,limit=MAX){let n=0,chunks=[];for await(const c of req){n+=c.length;if(n>limit)throw new Error('Requête trop volumineuse.');chunks.push(c);}return JSON.parse(Buffer.concat(chunks).toString()||'{}');}
 const IMAGE_TYPES=new Map([['image/png','png'],['image/jpeg','jpg'],['image/webp','webp']]);
 async function serveVideo(req,res,file){
  const stat=await fs.promises.stat(file).catch(e=>{if(e.code==='ENOENT')return null;throw e;});
@@ -46,16 +47,21 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
  const storage=new Storage(dataDir);const state=createState(storage.load(initialProject));const clients=new Set(),pulseClients=new Set();let transportToken=crypto.randomUUID(),transport=new AbortController();let saveTimer;let shutdown=false;let port=0;const now=createClock(),journal=new Journal(dataDir);let actionChain=Promise.resolve(),saveChain=Promise.resolve(),prepareTimer;const results=new Map();let prepareEpoch=0;
  function exclusive(fn){const next=actionChain.then(fn);actionChain=next.catch(()=>{});return next;}
  const status={mode,output:{running:false,starting:false,message:mode==='web'?'Aperçu web · moteur natif non démarré':'Sortie vidéo arrêtée',stats:{}},render:{fps:0,frames:0},hardware:{driver:false,devices:[]},savedAt:0,saveError:null,recovered:storage.recovered,preparation:{},health:[]};
- function snapshot(){const preview=armedPreview(state);return {...state,armedPreview:preview?{id:preview.id,label:preview.label,key:preview.key}:null,history:historyStatus(state),status,transportToken,serverTime:now()};}
+ const liveInputs=createLiveInputs(()=>{if(!shutdown){schedulePreparation();broadcast();}});
+ function liveInputIds(){return new Set([...state.project.cues,...state.live.map(item=>item.cue)].filter(c=>c.type==='liveInput').map(c=>c.id));}
+ function snapshot(){const preview=armedPreview(state);return {...state,liveInputs:liveInputs.snapshot(),armedPreview:preview?{id:preview.id,label:preview.label,key:preview.key}:null,history:historyStatus(state),status,transportToken,serverTime:now()};}
  function broadcast(){if(shutdown)return;const message=`data: ${JSON.stringify(snapshot())}\n\n`;for(const c of clients){if(c.writableLength>1024*1024){c.destroy();clients.delete(c);pulseClients.delete(c);}else c.write(message);}onChange(snapshot());}
  function saveProject(){const project=structuredClone(state.project);saveChain=saveChain.then(()=>storage.saveAsync(project)).then(()=>{status.savedAt=Date.now();status.saveError=null;}).catch(e=>{status.saveError=e.message;journal.add({kind:'save-error',message:e.message});});return saveChain;}
  function persist(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{saveProject().then(broadcast);},180);}
- function fingerprint(c){return JSON.stringify([c.type,c.media,c.videoDurationMs,c.sceneCueIds,c.type==='scene'?c.sceneCueIds.map(id=>{const x=state.project.cues.find(c=>c.id===id);return x?[x.id,x.type,x.media,x.videoDurationMs,x.layer]:null;}):null]);}
+ function fingerprint(c){return JSON.stringify([c.type,c.media,c.videoDurationMs,c.type==='liveInput'&&liveInputs.has(c.id),c.sceneCueIds,c.type==='scene'?c.sceneCueIds.map(id=>{const x=state.project.cues.find(c=>c.id===id);return x?[x.id,x.type,x.media,x.videoDurationMs,x.layer,x.type==='liveInput'&&liveInputs.has(id)]:null;}):null]);}
+ function requireLiveInputs(cues){for(const c of cues)if(c.type==='liveInput'&&!liveInputs.has(c.id))throw Error('Source vidéo déconnectée · '+c.label);}
  async function prepare(cues,signal){
   const epoch=prepareEpoch,members=[...new Map(cues.flatMap(c=>expandCue(state.project,c)).map(c=>[c.id,c])).values()];
+  requireLiveInputs(members);
   for(const c of members){if(c.type==='image'&&!c.media)throw Error('Image absente : '+c.label);if(c.type==='video'&&(!c.media||!c.videoDurationMs))throw Error('Vidéo absente ou durée invalide : '+c.label);if(c.media)await fs.promises.access(path.join(storage.dir,'media',c.media)).catch(()=>{throw Error('Média absent : '+c.label);});}
   signal?.throwIfAborted();
   const checked=onPrepare?await untilAborted(onPrepare(members,signal),signal):members.map(c=>({id:c.id,state:'ready'}));
+  requireLiveInputs(members);
   signal?.throwIfAborted();
   if(!Array.isArray(checked)||members.some(c=>!checked.some(r=>r.id===c.id)))throw Error('Réponse de préparation incomplète.');
   const failures=checked.filter(r=>r.state!=='ready');
@@ -70,13 +76,14 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
   if(failures.length)throw Error(failures.map(r=>r.message).join(' · '));
  }
  function schedulePreparation(){
+  liveInputs.retain(liveInputIds());
   clearTimeout(prepareTimer);const epoch=++prepareEpoch;
   const ids=new Set(state.project.cues.map(c=>c.id));for(const id of Object.keys(status.preparation))if(!ids.has(id))delete status.preparation[id];
   for(const c of state.project.cues){const old=status.preparation[c.id];if(!old||old.fingerprint!==fingerprint(c))status.preparation[c.id]={state:c.type==='note'?'note':'idle',fingerprint:fingerprint(c)};}
   prepareTimer=setTimeout(async()=>{for(const id of new Set([state.selectedId,state.playback.nextId,state.project.lastAssetId])){if(epoch!==prepareEpoch)return;const c=state.project.cues.find(c=>c.id===id);if(!c||c.type==='note')continue;status.preparation[id]={state:'loading',fingerprint:fingerprint(c)};broadcast();try{await prepare([c]);}catch(e){if(epoch===prepareEpoch)status.preparation[id]={state:'error',message:e.message,fingerprint:fingerprint(c)};}}if(epoch===prepareEpoch)broadcast();},100);
  }
  function assertOffline(){if(state.live.length)throw Error('Retire tous les graphiques avant de charger un projet.');if(status.output.running||status.output.starting)throw Error('Arrête la sortie vidéo avant de charger un projet.');}
- function loadProject(project){invalidateTakes('Le projet a changé.');state.project=project;state.selectedId=project.cues[0]?.id||null;state.live=[];state.playback=createState(project).playback;state.revision++;resetHistory(state);persist();schedulePreparation();broadcast();journal.add({kind:'project-import',project:project.name});}
+ function loadProject(project){liveInputs.retain(new Set());invalidateTakes('Le projet a changé.');state.project=project;state.selectedId=project.cues[0]?.id||null;state.live=[];state.playback=createState(project).playback;state.revision++;resetHistory(state);persist();schedulePreparation();broadcast();journal.add({kind:'project-import',project:project.name});}
  function invalidateTakes(reason){
   transport.abort(Error(reason));transport=new AbortController();transportToken=crypto.randomUUID();
  }
@@ -130,8 +137,10 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
    res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');
    const url=new URL(req.url,'http://127.0.0.1');const p=url.pathname;
    if(req.method==='GET'&&p==='/api/state'){json(res,200,snapshot());return;}
+   if(req.method==='POST'&&p==='/api/live-input'){const result=await liveInputs.signal(await body(req,65536),liveInputIds(),res);json(res,200,result);return;}
    if(req.method==='GET'&&p==='/api/events'){
     if(clients.size>=32){json(res,429,{error:'Trop de connexions.'});return;}
+    liveInputs.attach(url.searchParams.get('studio'),res);
     res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache','Connection':'keep-alive'});res.write(`data: ${JSON.stringify(snapshot())}\n\n`);clients.add(res);if(url.searchParams.get('heartbeat')==='1')pulseClients.add(res);req.on('close',()=>{clients.delete(res);pulseClients.delete(res);});return;
    }
    if(req.method==='POST'&&p==='/api/action'){
@@ -205,7 +214,7 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
   }catch(e){if(!res.headersSent)json(res,400,{error:e.message});else res.end();}
  });
  server.requestTimeout=30000;server.headersTimeout=10000;
- const tick=setInterval(()=>{if(cleanup(state,now())){state.revision++;broadcast();}},50);
+ const tick=setInterval(()=>{if(cleanup(state,now())){liveInputs.retain(liveInputIds());state.revision++;broadcast();}},50);
  const keep=setInterval(()=>{for(const c of clients)c.write(': heartbeat\n\n');},15000);
  const pulse=setInterval(()=>{for(const c of pulseClients){if(c.writableLength>1024*1024)c.destroy();else c.write('event: heartbeat\ndata: {}\n\n');}},1000);
  const health=setInterval(()=>{status.health.push({time:now(),fps:status.render.fps||0,frameAge:(status.render.lastTick||status.render.lastPaint)?Math.max(0,now()-(status.render.lastTick||status.render.lastPaint)):null,output:status.output.running,stats:status.output.stats});if(status.health.length>120)status.health.shift();},1000);

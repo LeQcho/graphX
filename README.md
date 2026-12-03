@@ -51,6 +51,12 @@ npm run package
 
 La compilation du moteur et l’empaquetage nécessitent les outils Apple ainsi que le runtime Electron décrit dans [Architecture](docs/ARCHITECTURE.md). Consulter aussi les [avis de licences tierces](THIRD-PARTY-NOTICES.md).
 
+## Source vidéo en direct
+
+Dans le conducteur, **Ajouter → Source vidéo en direct** crée une couche vidéo. Dans l’inspecteur, **Entrée caméra** permet de choisir une caméra, une carte de capture ou un périphérique vidéo virtuel. **Fenêtre ou écran** ouvre le sélecteur de partage du navigateur. Vérifie l’image en aperçu, puis utilise **GO** et **OUT**. Garde l’onglet de capture du Studio ouvert dans Chrome ou Edge. La page OBS et le moteur se raccordent au même flux. Cette entrée transporte l’image seule. À la réouverture du projet, reconnecte la source dans son inspecteur.
+
+**Sortie Programme de Resolve.** Pour recevoir le master Replay, il faut d’abord une sortie reconnue dans **Preferences → Video and Audio I/O → Monitor Device**. L’entrée graphX ci-dessus ne crée pas de périphérique dans Resolve. Un chemin possible sur Windows utilise **virtualSDI-FlowCaster** comme sortie de monitoring, son émission NDI, puis **NDI Webcam Input** comme entrée caméra de graphX. Le trajet complet avec Resolve Replay reste à valider en régie. [Sortie de monitoring FlowCaster](https://www.drastic.tv/support-59/supporttipstechnical/272-using-the-drastic-flowcaster-plugin-in-resolve) · [NDI Webcam Input](https://ndi.video/tools/webcam-input/)
+
 <details>
 <summary>Essai vidéo avec transparence</summary>
 

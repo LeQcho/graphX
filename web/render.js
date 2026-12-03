@@ -1,4 +1,5 @@
 import {prepareVideo,releaseVideoPlayers,videoFrame} from './video.mjs';
+import {liveFrame,prepareLiveInput} from './live-inputs.mjs';
 import {elapsedClock,matchTime} from './timecode.mjs';
 // Shared scene renderer: identical geometry in preview and the native 1920×1080 output.
 export const WIDTH=1920,HEIGHT=1080;
@@ -18,6 +19,7 @@ export async function prepareCues(cues){
  const keep=new Set(cues.map(c=>c.media).filter(Boolean));
  const results=await Promise.all(cues.map(async c=>{
   try{
+   if(c.type==='liveInput')await prepareLiveInput(c.id);
    if(c.type==='video')return {id:c.id,state:'ready',videoDurationMs:await prepareVideo(c)};
    if(c.type==='image'&&!c.media)throw Error('Aucune image associée.');
    if(c.media)await resource(c.media).promise;
@@ -29,7 +31,7 @@ export async function prepareCues(cues){
  if(required>IMAGE_BUDGET){trimCache();return cues.map(c=>({id:c.id,state:'error',message:'Ressources décodées au-delà du budget de 256 Mio. Réduis la résolution des images.'}));}
  return results;
 }
-export function preloadCues(cues){prepareCues(cues).catch(()=>{});}
+export function preloadCues(cues){prepareCues(cues.filter(c=>c.type!=='liveInput')).catch(()=>{});}
 export function renderNativeFrame(canvas,image,options={}){const ctx=canvas.getContext('2d');ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0,canvas.width,canvas.height);finishFrame(ctx,canvas,options);}
 function finishFrame(ctx,canvas,options){
  if(options.key){const pixels=ctx.getImageData(0,0,canvas.width,canvas.height);for(let i=0;i<pixels.data.length;i+=4){pixels.data[i]=pixels.data[i+1]=pixels.data[i+2]=pixels.data[i+3];pixels.data[i+3]=255;}ctx.putImageData(pixels,0,0);}
@@ -70,8 +72,8 @@ function graphic(ctx,item,now,preview){
  const c=item.cue,accent=c.accent,bg=c.background,white=c.textColor;const p=preview?{alpha:1,move:0}:progress(item,now);if(p.alpha<=0)return;
  ctx.save();ctx.globalAlpha=p.alpha*c.opacity;ctx.translate(c.x||0,c.y||0);if(c.animation==='slide')ctx.translate(p.move,0);
  // Zoom around the frame center for full-frame PNGs, and around each graphic's anchor for template graphics.
- if(c.type==='video'){
-  const video=videoFrame(item,now,preview);
+ if(c.type==='video'||c.type==='liveInput'){
+  const video=c.type==='liveInput'?liveFrame(c.id):videoFrame(item,now,preview);
   if(video){const ratio=Math.min(WIDTH/video.videoWidth,HEIGHT/video.videoHeight)*c.scale,w=video.videoWidth*ratio,h=video.videoHeight*ratio;const [x,y]=anchor(c,w,h);ctx.drawImage(video,x,y,w,h);}
   ctx.restore();return;
  }
