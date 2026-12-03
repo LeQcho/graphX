@@ -1,0 +1,43 @@
+name: Upload graphX 0.4.2 for macOS
+on:
+  push:
+    branches:
+      - codex/upload-graphx-v0.4.2
+permissions:
+  contents: write
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Reconstruct and upload the tested archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o graphX-0.4.1-mac-arm64.zip \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/v0.4.1/graphX-0.4.1-mac-arm64.zip"
+          printf '%s\n' 'a9e3f59c2cb52ac3c0f4e561be9cde1d6a23d95f322387c46dd70bcccfa4f22d  graphX-0.4.1-mac-arm64.zip' | sha256sum --check
+          curl -fsSL --retry 3 -o release-delta.zip \
+            "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_SHA/.github/release-transfer/release-delta.zip"
+          python3 - <<'PY'
+          import json
+          import zipfile
+          from pathlib import Path
+
+          previous = Path("graphX-0.4.1-mac-arm64.zip").read_bytes()
+          with zipfile.ZipFile("release-delta.zip") as delta:
+              operations = json.loads(delta.read("segments.json"))
+              literal = delta.read("literal.bin")
+
+          cursor = 0
+          with open("graphX-0.4.2-mac-arm64.zip", "wb") as result:
+              for literal_count, previous_offset, previous_count in operations:
+                  result.write(literal[cursor:cursor + literal_count])
+                  result.write(previous[previous_offset:previous_offset + previous_count])
+                  cursor += literal_count
+              result.write(literal[cursor:])
+          PY
+          printf '%s\n' 'd28d5872b31c77d98ed2da41959a72379f79d79330b6e0b57d4c109842383d3b  graphX-0.4.2-mac-arm64.zip' | sha256sum --check
+          gh release upload v0.4.2 graphX-0.4.2-mac-arm64.zip --repo "$GITHUB_REPOSITORY"
