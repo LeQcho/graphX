@@ -1,5 +1,6 @@
 'use strict';
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const {version}=require('../package.json');
 const {createState,validateProject,act,cleanup,expandCue,historyStatus,resetHistory}=require('./model.cjs');
 const {Storage}=require('./storage.cjs');
 const {exportArchive,importArchive,manifest}=require('./archive.cjs');
@@ -161,7 +162,7 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
    if(req.method==='GET'&&p==='/api/command-result'){const result=results.get(url.searchParams.get('id'));json(res,result?200:404,result?.result||{error:'Résultat inconnu.'});return;}
    if(req.method==='GET'&&p==='/api/archive'){await exportArchive(res,structuredClone(state.project),storage.dir);return;}
    if(req.method==='POST'&&p==='/api/archive'){await exclusive(async()=>{assertOffline();const project=await importArchive(req,storage.dir);assertOffline();loadProject(project);});json(res,200,{ok:true});return;}
-   if(req.method==='GET'&&p==='/api/journal'){res.setHeader('Content-Disposition','attachment; filename="graphX-diagnostic.json"');json(res,200,{version:'0.4.1',status,events:journal.events,journalError:journal.error});return;}
+   if(req.method==='GET'&&p==='/api/journal'){res.setHeader('Content-Disposition','attachment; filename="graphX-diagnostic.json"');json(res,200,{version,status,events:journal.events,journalError:journal.error});return;}
    if(req.method==='GET'&&p==='/api/backups'){const dir=path.join(storage.dir,'backups');const names=await fs.promises.readdir(dir).catch(()=>[]);json(res,200,names.filter(n=>/^[\dTZ-]+\.json$/.test(n)).sort().reverse());return;}
    if(req.method==='POST'&&p==='/api/restore'){const b=await body(req);if(!/^[\dTZ-]+\.json$/.test(b.name||''))throw Error('Sauvegarde invalide.');await exclusive(async()=>{assertOffline();const project=validateProject(JSON.parse(await fs.promises.readFile(path.join(storage.dir,'backups',b.name),'utf8')));for(const c of project.cues)if(c.media)await fs.promises.access(path.join(storage.dir,'media',c.media));loadProject(project);});json(res,200,{ok:true});return;}
    if(req.method==='GET'&&p==='/api/media-library'){const names=(await fs.promises.readdir(path.join(storage.dir,'media'))).filter(n=>/^[a-f0-9]{64}\.(png|jpg|webp)$/.test(n));const items=await Promise.all(names.map(async name=>{const cues=state.project.cues.filter(c=>c.media===name),stat=await fs.promises.stat(path.join(storage.dir,'media',name));return {name,label:cues[0]?.label||name.slice(0,12),bytes:stat.size,uses:cues.map(c=>c.label)};}));json(res,200,items);return;}
@@ -202,7 +203,7 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
    }
    if(req.method==='GET'&&p==='/api/monitor.png'){if(status.render.error)throw Error(status.render.error);const frame=onMonitor();if(!frame){json(res,503,{error:'Rendu en préparation.'});return;}res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'no-store','X-GraphX-Frame-Time':String(status.render.lastTick||status.render.lastPaint||0)});res.end(frame);return;}
    if(req.method==='GET'&&p==='/api/program.png'){const frame=onFrame();if(!frame){json(res,503,{error:'Rendu en préparation.'});return;}res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'no-store'});res.end(frame);return;}
-   if(req.method==='GET'&&p==='/api/diagnostics'){json(res,200,{app:'graphX',version:'0.4.1',...status,project:{name:state.project.name,cues:state.project.cues.length},settings:state.project.settings,platform:process.platform,arch:process.arch,versions:process.versions});return;}
+   if(req.method==='GET'&&p==='/api/diagnostics'){json(res,200,{app:'graphX',version,...status,project:{name:state.project.name,cues:state.project.cues.length},settings:state.project.settings,platform:process.platform,arch:process.arch,versions:process.versions});return;}
    if(!['GET','HEAD'].includes(req.method)){json(res,405,{error:'Méthode non autorisée.'});return;}
    let file;
    if(p.startsWith('/media/')){const name=p.slice(7);if(!IMAGE_NAME.test(name)&&!VIDEO_NAME.test(name)){json(res,404,{error:'Introuvable'});return;}file=path.join(storage.dir,'media',name);if(VIDEO_NAME.test(name)){await serveVideo(req,res,file);return;}}

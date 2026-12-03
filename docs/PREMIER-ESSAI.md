@@ -1,12 +1,12 @@
 # Nouveautés graphX 0.4
 
-Ouvrez `graphX-0.4.app`. Le guide [LOTS-1-2.md](LOTS-1-2.md) détaille les scènes, CSV, groupes, sauvegardes, états de préparation et Companion 0.2.2. Qualification physique de l’UltraStudio toujours à effectuer.
+Décompressez l’archive macOS téléchargée depuis les [releases de graphX](https://github.com/LeQcho/graphX/releases). Le guide [LOTS-1-2.md](LOTS-1-2.md) détaille les scènes, CSV, groupes, sauvegardes, états de préparation et Companion 0.2.2. Qualification physique de l’UltraStudio toujours à effectuer.
 
 # Premier essai · graphX
 
 ## Sans matériel
 
-Ouvrir `graphX-0.4.app`, puis le studio. Le moteur peut rester ouvert derrière le navigateur.
+Ouvrir l’application graphX extraite de l’archive, puis le studio. Le moteur peut rester ouvert derrière le navigateur.
 
 1. Le conducteur contient sept modèles prêts à jouer. Sélectionner **01 · Présentation** puis **GO**.
 2. Modifier le nom dans l’inspecteur. L’aperçu change ; le programme conserve l’ancien nom. Cliquer **Mettre à jour à l’antenne** pour appliquer le changement.

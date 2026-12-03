@@ -2,7 +2,7 @@
 
 **Un studio de titrage pour les régies vidéo.** Préparez les noms, logos et habillages dans un conducteur web, contrôlez le prochain plan en aperçu, puis envoyez les graphiques à l’antenne depuis le studio ou Companion.
 
-[Télécharger la préversion macOS 0.4.1](https://github.com/LeQcho/graphX/releases/tag/v0.4.1) · [Essayer dans le navigateur](#essayer-dans-le-navigateur) · [Configurer la sortie Blackmagic](docs/ATEM-THUNDERBOLT.md)
+[Télécharger la préversion macOS 0.4.2](https://github.com/LeQcho/graphX/releases/tag/v0.4.2) · [Essayer dans le navigateur](#essayer-dans-le-navigateur) · [Configurer la sortie Blackmagic](docs/ATEM-THUNDERBOLT.md)
 
 ![Conducteur graphX avec les commandes de titrage et l’aperçu du programme](docs/studio-rundown-v02.png)
 
@@ -21,7 +21,7 @@ Pour reconstruire l’exécutable sur Windows x64, prépare le module Companion 
 
 ## Essayer sur Mac
 
-Télécharger l’archive de la [préversion 0.4.1](https://github.com/LeQcho/graphX/releases/tag/v0.4.1) pour **Apple Silicon**. L’application ouvre le studio dans le navigateur et garde le moteur actif dans la barre des menus. Elle est signée ad hoc à ce stade.
+Télécharger l’archive de la [préversion 0.4.2](https://github.com/LeQcho/graphX/releases/tag/v0.4.2) pour **Apple Silicon**. Décompresser l’archive et ouvrir `graphX-0.4.2.app`. L’application ouvre le studio dans le navigateur et garde le moteur actif dans la barre des menus. Elle est signée ad hoc à ce stade.
 
 1. Jouer un modèle du conducteur, puis importer le [titrage PNG](examples/Titrage-transparent-1080.png) ou la [mire alpha](examples/Mire-alpha-1080.png).
 2. Pour OBS, ajouter une source Navigateur transparente en suivant le [guide de premier essai](docs/PREMIER-ESSAI.md).

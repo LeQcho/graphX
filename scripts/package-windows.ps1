@@ -37,6 +37,7 @@ try {
         }
         Add-File $NodeExe 'node.exe'
         Add-File $NodeLicense 'LICENSE-Node.txt'
+        Add-File (Join-Path $root 'package.json') 'package.json'
         foreach ($name in 'windows-host','server','model','media','clock','storage','archive','journal','armed-preview','live-inputs') {
             Add-File (Join-Path $root "app/$name.cjs") "app/$name.cjs"
         }

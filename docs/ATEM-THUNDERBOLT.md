@@ -2,7 +2,7 @@
 
 Depuis graphX 0.4.1, le même moteur Key + Fill prend en charge l’UltraStudio et la liaison Thunderbolt directe de l’ATEM Mini Extreme ISO G2.
 
-1. Quitter l’ancienne version et ouvrir `release/graphX-0.4.1.app`.
+1. Quitter l’ancienne version et ouvrir l’application graphX extraite de l’archive macOS.
 2. Relier le port Thunderbolt de l’ATEM au Mac avec un câble Thunderbolt. Vérifier le périphérique dans Desktop Video Setup.
 3. Dans **Sortie vidéo → Actualiser**, sélectionner **ATEM Mini Extreme ISO G2**. Seules les cadences 1080p acceptées avec alpha sont activées. Choisir la même cadence que celle de la régie ATEM.
 4. Choisir **Prémultiplié**, puis **Activer Key + Fill**. Le statut indique le format réellement retenu, normalement **YUVA 10 bits**. Le réglage SDI Level A/B est masqué pour l’ATEM.
