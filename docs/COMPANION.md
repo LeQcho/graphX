@@ -1,5 +1,9 @@
 # graphX × Companion 5.1.1
 
+## Tournoi · module 0.4.1
+
+La catégorie **13 · Match — chrono et score** rassemble les touches du chrono de match et de correction des buts. Le projet d’exemple fournit les noms des équipes sur les touches. L’installation, la disposition et la répétition sont décrites dans le [guide du tournoi](TOURNOI-BABY-FOOT.md).
+
 ## Bascules et activité — module 0.3.2
 
 Deux presets supplémentaires permettent une mise à jour ciblée des touches : **Dernier média · ON / OFF clignotant** affiche ou retire le dernier média importé ; **OUT dernier · activité clignotante** conserve l’action de retrait du dernier graphique joué. Leur fond alterne entre rouge vif et rouge sombre toutes les 500 ms uniquement quand leur cible est réellement à l’antenne. Le clignotement s’arrête dès le retrait ou la déconnexion. Les anciens presets restent inchangés pour conserver les pages personnalisées.

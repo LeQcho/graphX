@@ -1,14 +1,16 @@
 import {render,previewItem,preloadCues,protectCues,prepareCues,renderNativeFrame} from './render.js';
 import {inspectVideo,videoPosition} from './video.mjs';
 import {parseCSV} from './csv.mjs';
-import {formatTimecode,parseTimecode,elapsedClock} from './timecode.mjs';
+import {formatTimecode,parseTimecode,elapsedClock,matchTime,parseMatchTime} from './timecode.mjs';
+import {setupMatchAudio} from './match-audio.mjs';
 const $=s=>document.querySelector(s);const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TYPES={scene:['Scène multicouche','▦','Un GO pour plusieurs couches'],note:['Note régie','✎','Un repère, sans diffusion'],lowerthird:['Titre intervenant','T','Nom et fonction'],title:['Titre de chapitre','Aa','Annonce et sous-titre'],video:['Vidéo WebM','▶','Habillage animé avec alpha'],image:['Habillage PNG','▧','Votre création, avec alpha'],logo:['Logo / signature','◈','Image ou signature texte'],ticker:['Bandeau défilant','≋','Le fil d’informations'],timer:['Compte à rebours','◷','Un rendez-vous en direct'],score:['Tableau de score','2:1','Deux équipes, un match'],fullscreen:['Plein écran','▣','Pause ou interlude']};
+const TYPES={scene:['Scène multicouche','▦','Un GO pour plusieurs couches'],note:['Note régie','✎','Un repère, sans diffusion'],lowerthird:['Titre intervenant','T','Nom et fonction'],title:['Titre de chapitre','Aa','Annonce et sous-titre'],video:['Vidéo WebM','▶','Habillage animé avec alpha'],image:['Habillage PNG','▧','Votre création, avec alpha'],logo:['Logo / signature','◈','Image ou signature texte'],ticker:['Bandeau défilant','≋','Le fil d’informations'],timer:['Compte à rebours','◷','Un rendez-vous en direct'],stopwatch:['Chronomètre de match','◴','Temps de jeu écoulé'],score:['Tableau de score','2:1','Équipes, joueurs et buts'],fullscreen:['Plein écran','▣','Pause ou interlude']};
 let state,viewMode='alpha',offset=0,toastTimer,connected=false,lastInspectorId=null,lastListKey='',outputDialog=false,replaceMediaId=null,dragDepth=0;
 let lastInspectorKey='',dragCueId=null,dragBeforeId=null,dragScroll=0,dragY=0,transportBusy=false,lastDropAt=0;
 let replaceVideoId=null,assetImportBusy=false,lastVideoControls='',lastAssetView='',clearPending=false;
 const drafts=new Map(),debounces=new Map();let chain=Promise.resolve();
 function toast(message,error=false){$('#toast').textContent=message;$('#toast').className='show'+(error?' error':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').className='',error?6500:3000);}
+const matchAudio=setupMatchAudio($('#match-audio'),message=>toast(message,true));
 async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});const data=await r.json();if(!r.ok)throw new Error(data.error||'Le moteur ne répond pas.');return data;}
 function command(action,transportToken=state?.transportToken){
  const request={...action,requestId:crypto.randomUUID()};
@@ -53,21 +55,44 @@ function inspector(force=false){
  if(!['image','video','scene','note'].includes(c.type)){
   if(c.type==='ticker')content+=`<label class="field"><span>Texte défilant</span><textarea data-field="title">${escape(c.title)}</textarea></label>`;
   else content+=field(c.type==='score'?'Équipe à domicile':c.type==='timer'?'Message':'Texte principal','title',c.title);
-  if(!['ticker','timer'].includes(c.type))content+=field(c.type==='score'?'Équipe visiteuse':'Sous-titre','subtitle',c.subtitle);
+  if(!['ticker','timer','stopwatch'].includes(c.type))content+=field(c.type==='score'?'Équipe visiteuse':'Sous-titre','subtitle',c.subtitle);
  }
- if(c.type==='timer')content+=field('Durée du compte à rebours (secondes)','timerSeconds',c.timerSeconds,'number','min="1" max="86400"')+(live?'<div class="inspector-actions"><button class="button" id="timer-toggle">Pause / Reprendre</button><button class="button" id="timer-reset">Réinitialiser</button></div>':'');
- if(c.type==='score')content+=`<div class="field-grid">${field('Score domicile','scoreHome',c.scoreHome,'number','min="0" max="999"')}${field('Score visiteur','scoreAway',c.scoreAway,'number','min="0" max="999"')}</div>`;
+ if(c.type==='timer'||c.type==='stopwatch'){
+  const countdown=c.type==='timer',key=countdown?'timerSeconds':'stopwatchSeconds';
+  content+=field(countdown?'Durée du minuteur (MM:SS)':'Temps de départ (MM:SS)',key,matchTime(c[key]*1000),'text','data-match-time');
+  if(countdown)content+=fieldSelect('Démarrage du minuteur','timerStart',[
+   ['scene','En attente dans une scène'],['manual','Au bouton Démarrer'],['automatic','Dès le GO']
+  ],c.timerStart||'scene');
+ }
+ if(c.type==='score'){
+  content+=field('Joueurs à domicile','playersHome',c.playersHome,'text','maxlength="120"');
+  content+=field('Joueurs visiteurs','playersAway',c.playersAway,'text','maxlength="120"');
+  content+=`<div class="field-grid">${field('Score domicile','scoreHome',c.scoreHome,'number','min="0" max="999"')}${field('Score visiteur','scoreAway',c.scoreAway,'number','min="0" max="999"')}</div>`;
+ }
  if(!['image','video','scene','note'].includes(c.type))content+=`<div class="inspector-section"><h4>IDENTITÉ VISUELLE</h4><div class="field-grid">${colorField('Accent','accent',c.accent)}${colorField('Fond','background',c.background)}</div>${colorField('Texte','textColor',c.textColor)}</div>`;
- if(!['scene','note'].includes(c.type))content+=`<div class="inspector-section"><h4>POSITION & COUCHE</h4><div class="field-grid">${fieldSelect('Position','position',[['bottom-left','Bas gauche'],['bottom-right','Bas droite'],['top-left','Haut gauche'],['top-right','Haut droite'],['center','Centre']],c.position)}${fieldSelect('Couche','layer',Array.from({length:8},(_,i)=>[i+1,`${i+1} · ${state.project.layerNames?.[i]||''}`]),c.layer)}</div>${range('Taille','scale',c.scale,.5,1.6,.01,'%')}<div class="field-grid">${field('Décalage X (px)','x',c.x,'number','min="-1920" max="1920"')}${field('Décalage Y (px)','y',c.y,'number','min="-1080" max="1080"')}</div>${range('Opacité','opacity',c.opacity,0,1,.01,'%')}</div>`;
+ if(!['scene','note'].includes(c.type))content+=`<div class="inspector-section"><h4>POSITION & COUCHE</h4><div class="field-grid">${fieldSelect('Position','position',[['bottom-left','Bas gauche'],['bottom-right','Bas droite'],['top-left','Haut gauche'],['top-right','Haut droite'],['center','Centre']],c.position)}${fieldSelect('Couche','layer',Array.from({length:8},(_,i)=>[i+1,`${i+1} · ${state.project.layerNames?.[i]||''}`]),c.layer)}</div>${range('Taille','scale',c.scale,['image','logo'].includes(c.type)?.01:.5,1.6,.01,'%')}<div class="field-grid">${field('Décalage X (px)','x',c.x,'number','min="-1920" max="1920"')}${field('Décalage Y (px)','y',c.y,'number','min="-1080" max="1080"')}</div>${range('Opacité','opacity',c.opacity,0,1,.01,'%')}</div>`;
  if(!['scene','note'].includes(c.type))content+=`<div class="inspector-section"><h4>ANIMATION</h4><div class="field-grid">${fieldSelect('Entrée / sortie','animation',[['slide','Glissement'],['fade','Fondu'],['cut','Cut']],c.animation)}${field('Transition (ms)','transition',c.transition,'number','min="0" max="2000" step="50"')}</div>${c.type==='video'?'':field('Retrait automatique (s, 0 = manuel)','duration',c.duration,'number','min="0" max="3600"')}</div>`;
  if(c.type==='scene')content+=`<div class="inspector-section"><h4>COMPOSITION · 8 COUCHES MAXIMUM</h4><p class="footnote">Une couche différente par graphique. Le GO est commun ; les autres couches restent à l’antenne.</p>${state.project.cues.filter(x=>!['scene','note'].includes(x.type)).map(x=>`<label class="scene-member"><input type="checkbox" data-member="${x.id}" ${c.sceneCueIds.includes(x.id)?'checked':''}> <span>C${x.layer} · ${escape(x.label)}</span></label>`).join('')}</div>`;
  content+=`<div class="inspector-section"><h4>CONDUITE</h4>${field('Groupe','group',c.group||'')}<label class="field"><span>Notes pour la régie</span><textarea data-field="notes">${escape(c.notes||'')}</textarea></label><label class="scene-member"><input data-field="skip" type="checkbox" ${c.skip?'checked':''}> Ignorer pendant l’enchaînement (SKIP)</label><label class="scene-member"><input data-field="favorite" type="checkbox" ${c.favorite?'checked':''}> Favori</label></div>`;
  el.innerHTML=`<div class="inspector-kind"><div class="cue-icon">${t[1]}</div><div><h3>${t[0]}</h3><small>${live?'À L’ANTENNE · COPIE DE TRAVAIL':'PRÉPARATION · HORS ANTENNE'}</small></div></div>${field('Nom dans le conducteur','label',c.label)}<label class="field"><span>Repère conducteur · HH:MM:SS:FF</span><input id="cue-timecode" value="${c.timecodeMs==null?'':formatTimecode(c.timecodeMs,state.project.settings.fps)}" placeholder="00:00:00:00" inputmode="numeric" aria-describedby="timecode-hint"><small id="timecode-hint">Repère indicatif, sans déclenchement automatique.</small></label>${content}<div class="inspector-note"><span>↗</span><div>${c.type==='image'?'L’alpha de votre PNG devient le key. Les pixels transparents restent transparents.':'Les modifications restent en préparation. Envoyez le graphique quand vous êtes prêt.'}</div></div>${live?'<button class="button full update" id="update-live">Mettre à jour à l’antenne ↗</button>':''}<div class="inspector-actions"><button class="button" id="duplicate">Dupliquer</button><button class="button delete" id="remove">Supprimer</button></div><div class="inspector-actions"><button class="button" id="move-up">↑ Monter</button><button class="button" id="move-down">↓ Descendre</button></div>`;
  el.querySelectorAll('[data-field]').forEach(input=>input.addEventListener('input',()=>{
-  const key=input.dataset.field;const numeric=['layer','scale','opacity','duration','transition','timerSeconds','scoreHome','scoreAway','x','y'].includes(key);const value=input.type==='checkbox'?input.checked:numeric?Number(input.value):input.value;
+  const key=input.dataset.field;const numeric=['layer','scale','opacity','duration','transition','scoreHome','scoreAway','x','y'].includes(key);
+  let value=input.type==='checkbox'?input.checked:numeric?Number(input.value):input.value;
+  if(input.hasAttribute('data-match-time')){
+   try{value=parseMatchTime(value,c.type==='timer'?1:0);input.setCustomValidity('');}
+   catch(error){input.setCustomValidity(error.message);return;}
+  }
   drafts.set(c.id,{...drafts.get(c.id),[key]:value});if(input.type==='color')input.nextElementSibling.textContent=value.toUpperCase();const range=el.querySelector(`[data-range="${key}"]`);if(range)range.textContent=Math.round(value*100)+'%';
   const k=c.id+key;clearTimeout(debounces.get(k));debounces.set(k,setTimeout(()=>{debounces.delete(k);command({type:'edit',id:c.id,patch:{[key]:value}}).then(()=>{const draft=drafts.get(c.id);if(draft?.[key]===value){delete draft[key];if(!Object.keys(draft).length)drafts.delete(c.id);}}).catch(()=>{});},input.type==='range'?80:220));
  }));
+ el.querySelector('[data-match-time]')?.addEventListener('change',e=>{
+  const input=e.target;
+  if(!input.reportValidity()){
+   toast(input.validationMessage,true);
+   input.setCustomValidity('');
+  }
+  input.value=matchTime(selected()[input.dataset.field]*1000);
+ });
  el.querySelectorAll('[data-member]').forEach(input=>input.onchange=()=>fire({type:'edit',id:c.id,patch:{sceneCueIds:[...el.querySelectorAll('[data-member]:checked')].map(x=>x.dataset.member)}}));
  $('#cue-timecode').oninput=e=>{try{const timecodeMs=parseTimecode(e.target.value,state.project.settings.fps);e.target.setCustomValidity('');drafts.set(c.id,{...drafts.get(c.id),timecodeMs});const k=c.id+'timecodeMs';clearTimeout(debounces.get(k));debounces.set(k,setTimeout(()=>{debounces.delete(k);command({type:'edit',id:c.id,patch:{timecodeMs}}).then(()=>{const draft=drafts.get(c.id);if(draft?.timecodeMs===timecodeMs){delete draft.timecodeMs;if(!Object.keys(draft).length)drafts.delete(c.id);}}).catch(()=>{});},220));}catch{}};
  $('#cue-timecode').onchange=e=>{try{const timecodeMs=parseTimecode(e.target.value,state.project.settings.fps);e.target.setCustomValidity('');fire({type:'edit',id:c.id,patch:{timecodeMs}});}catch(error){e.target.setCustomValidity(error.message);e.target.reportValidity();toast(error.message,true);}};
@@ -83,11 +108,54 @@ function inspector(force=false){
  if($('#replace-video'))$('#replace-video').onclick=()=>videoPicker(c.id);
  if($('#replace-image'))$('#replace-image').onclick=()=>{replaceMediaId=c.id;$('#png-input').click();};
  if($('#update-live'))$('#update-live').onclick=async()=>{const token=state.transportToken;try{await flushDrafts();await command({type:'updateLive',id:c.id},token);toast('Graphique mis à jour à l’antenne.');}catch{}};
- if($('#timer-toggle'))$('#timer-toggle').onclick=()=>fire({type:'timerToggle',id:c.id});if($('#timer-reset'))$('#timer-reset').onclick=()=>fire({type:'timerReset',id:c.id});
 }
 async function flushDrafts(){for(const timer of debounces.values())clearTimeout(timer);debounces.clear();const entries=[...drafts];for(const [id,patch]of entries){await command({type:'edit',id,patch});drafts.delete(id);}await chain;}
 let filterText='',filterGroup='',filterFavorites=false;
 function clipTime(ms){const total=Math.ceil(Math.max(0,ms)/1000);return String(Math.floor(total/60)).padStart(2,'0')+':'+String(total%60).padStart(2,'0');}
+let lastMatchLayout='';
+function updateMatchControls(live){
+ const panel=$('#match-controls');
+ const items=live.filter(x=>['score','stopwatch','timer'].includes(x.cue.type));
+ panel.hidden=!items.length;
+ panel.disabled=!connected;
+ // Keep the same buttons under the operator's fingers as points arrive.
+ const layout=JSON.stringify(items.map(({key,cue,clockMs,clockStartedAt,timerPausedAt,timerBuzzer})=>[key,cue.label,cue.title,cue.subtitle,clockMs,clockStartedAt,timerPausedAt,Boolean(timerBuzzer)]));
+ if(layout!==lastMatchLayout){
+  lastMatchLayout=layout;
+  panel.innerHTML=items.map(({key,cue,clockMs,clockStartedAt,timerPausedAt,timerBuzzer})=>{
+   if(cue.type==='stopwatch'){
+    const running=clockStartedAt!==null;
+    return `<div class="match-row" data-instance="${key}"><strong>${escape(cue.label)}</strong>
+     <button class="button" data-watch="${running?'pause':'start'}">${running?'Pause':clockMs?'Reprendre':'Démarrer'}</button>
+     <button class="button" data-watch="reset" ${running||!clockMs?'disabled':''}>Remettre à zéro</button></div>`;
+   }
+   if(cue.type==='timer')return `<div class="match-row" data-instance="${key}"><strong>${escape(cue.label)}</strong>
+    <button class="button" data-timer="${timerPausedAt===null?'pause':'start'}" ${timerBuzzer?'disabled':''}>${timerPausedAt===null?'Pause':'Démarrer / reprendre'}</button>
+    <button class="button" data-timer="reset">Réarmer le minuteur</button></div>`;
+   const team=(side,name)=>`<div class="match-team"><strong>${escape(name)}</strong>
+    <button class="button" data-side="${side}" data-points="-1" aria-label="Retirer un but · ${escape(name)}">−1</button>
+    <output data-goals="${side}"></output>
+    <button class="button" data-side="${side}" data-points="1" aria-label="Ajouter un but · ${escape(name)}">+1</button></div>`;
+   return `<div class="match-row" data-instance="${key}" data-score-id="${cue.id}">${team('home',cue.title||'Domicile')}${team('away',cue.subtitle||'Visiteur')}</div>`;
+  }).join('');
+ }
+ for(const item of items){
+  if(item.cue.type!=='score')continue;
+  const row=panel.querySelector(`[data-instance="${item.key}"]`);
+  for(const [side,value] of [['home',item.cue.scoreHome],['away',item.cue.scoreAway]]){
+   const score=row.querySelector(`[data-goals="${side}"]`);
+   if(score.value!==String(value))score.value=String(value);
+  }
+ }
+}
+$('#match-controls').onclick=event=>{
+ const button=event.target.closest('button');
+ if(!button||!connected)return;
+ const {instance:key,scoreId:id}=button.closest('[data-instance]').dataset;
+ if(button.dataset.watch)fire({type:'stopwatchTransport',key,operation:button.dataset.watch});
+ else if(button.dataset.timer)fire({type:'timerTransport',key,operation:button.dataset.timer});
+ else fire({type:'scoreAdjust',id,key,side:button.dataset.side,amount:Number(button.dataset.points)});
+};
 function updateVideoControls(live){
  const clips=live.filter(item=>item.cue.type==='video'),panel=$('#video-controls');
  const key=JSON.stringify(clips.map(x=>[x.key,x.cue.label,x.cue.videoLoop,x.videoPausedAt!==null]));
@@ -143,16 +211,16 @@ function renderList(){if(dragCueId)return;const key=JSON.stringify([state.projec
  $('#cue-list').querySelectorAll('.cue-row').forEach(row=>{row.onclick=e=>{if(!dragCueId&&Date.now()-lastDropAt>200&&!e.target.closest('[data-go]'))fire({type:'select',id:row.dataset.id});};row.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fire({type:'select',id:row.dataset.id});}};});
  $('#cue-list').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>launchCue(b.dataset.go));
 }
-function update(value){state=value;offset=value.serverTime-performance.now();const previewCues=expandPreview(selected());protectCues(previewCues);preloadCues(previewCues);
+function update(value){state=value;offset=value.serverTime-performance.now();matchAudio(value);const previewCues=expandPreview(selected());protectCues(previewCues);preloadCues(previewCues);
  const c=selected(),name=state.project.name;$('#project-title').innerHTML=escape(name)+'<span>.</span>';$('#project-breadcrumb').textContent=name;
  $('#cue-count').textContent=String(state.project.cues.length).padStart(2,'0');$('#rundown-count').textContent=state.project.cues.length;
  $('#preview-name').textContent=c?.label||'Aucun graphique';$('#preview-type').textContent=c?TYPES[c.type][0]:'Prévisualisation';$('#ready-label').textContent=c?.label||'Ajoutez un graphique';$('#go-button').disabled=!c||!connected;$('#out-button').disabled=!c||!onAir(c.id);$('#next-button').disabled=!c;
  const live=state.live.filter(x=>!x.exitingAt);$('#live-dot').className='dot'+(live.length?' live':'');$('#program-status').textContent=live.length?`${live.length} GRAPHIQUE${live.length>1?'S':''} EN DIRECT`:'HORS ANTENNE';$('#empty-program').hidden=state.live.length>0;$('#layer-status').textContent=live.length?`Couches ${live.map(x=>x.cue.layer).sort((a,b)=>a-b).join(' · ')} actives`:'Aucune couche active';$('#program-format').textContent='1080p'+state.project.settings.fps;
  const native=state.status.mode==='native';$('#engine-dot').className='dot'+(connected?' mint':'');$('#engine-label').innerHTML=(native?'Engine connecté':'Aperçu web')+`<small>1080p${state.project.settings.fps} · ${state.status.output.error?'DÉFAUT VIDÉO':state.status.output.running?'KEY + FILL ACTIF':native?'SORTIE ARRÊTÉE':'SANS SORTIE MATÉRIELLE'}</small>`;
- $('#save-status').innerHTML='<i></i>'+escape(state.status.saveError?'Sauvegarde impossible':state.status.savedAt?'Enregistré sur ce Mac':'Sauvegarde locale prête');
- updateVideoControls(live);if(!$('#video-controls').hidden)tickVideoControls(value.serverTime);updateWorkflow();updateTransport();updateAssets();renderList();inspector();if(outputDialog)updateOutputStatus();
+ $('#save-status').innerHTML='<i></i>'+escape(state.status.saveError?'Sauvegarde impossible':state.status.savedAt?'Enregistré sur cet ordinateur':'Sauvegarde locale prête');
+ updateMatchControls(live);updateVideoControls(live);if(!$('#video-controls').hidden)tickVideoControls(value.serverTime);updateWorkflow();updateTransport();updateAssets();renderList();inspector();if(outputDialog)updateOutputStatus();
 }
-const events=new EventSource('/api/events');events.onmessage=e=>{connected=true;update(JSON.parse(e.data));};events.onerror=()=>{connected=false;$('#engine-dot').className='dot';$('#engine-label').innerHTML='Moteur déconnecté<small>RECONNEXION EN COURS</small>';$('#go-button').disabled=true;};
+const events=new EventSource('/api/events');events.onmessage=e=>{connected=true;update(JSON.parse(e.data));};events.onerror=()=>{connected=false;$('#engine-dot').className='dot';$('#engine-label').innerHTML='Moteur déconnecté<small>RECONNEXION EN COURS</small>';$('#go-button').disabled=true;$('#match-controls').disabled=true;};
 let lastFrame=0,nativeImage=null,monitorBusy=false,monitorAt=0;
 function expandPreview(c){return !c||c.type==='note'?[]:c.type==='scene'?c.sceneCueIds.map(id=>state.project.cues.find(x=>x.id===id)).filter(x=>x&&!['scene','note'].includes(x.type)):[c];}
 async function pollMonitor(){if(monitorBusy||!connected||state?.status.mode!=='native')return;monitorBusy=true;try{const r=await fetch('/api/monitor.png',{signal:AbortSignal.timeout(2500)});if(!r.ok)throw Error();const bitmap=await createImageBitmap(await r.blob());nativeImage?.close();nativeImage=bitmap;monitorAt=Number(r.headers.get('X-GraphX-Frame-Time'));}catch{}finally{monitorBusy=false;}}
@@ -207,7 +275,7 @@ $('#png-input').onchange=e=>{const files=[...e.target.files],id=replaceMediaId;r
 $('#asset-input').onchange=e=>{const files=[...e.target.files];e.target.value='';importFiles(files,{staged:true});};
 $('#asset-import').onclick=assetPicker;
 function confirmRemove(c){modal('Retirer du conducteur ?',`« ${escape(c.label)} » sera retiré du projet.${onAir(c.id)?' Sa copie à l’antenne continuera jusqu’au retrait global.':''}`,`<div class="modal-actions"><button class="button" id="cancel-remove">Annuler</button><button class="button delete" id="confirm-remove">Retirer</button></div>`);$('#cancel-remove').onclick=closeModal;$('#confirm-remove').onclick=()=>{fire({type:'remove',id:c.id});closeModal();};}
-function projectModal(){modal('Votre production.','Le projet est enregistré automatiquement sur ce Mac. L’export emporte les images et les vidéos avec le conducteur.',`<label class="modal-field"><span>Nom du projet</span><input id="project-name-input" value="${escape(state.project.name)}" maxlength="120"></label><div class="modal-actions"><button class="button" id="show-backups">Sauvegardes datées</button><button class="button" id="load-project">Ouvrir un projet</button><a class="button" href="/api/archive" download="graphX-project.graphx">Exporter .graphx ↗</a><button class="button update" id="save-name">Enregistrer</button></div><p class="footnote">Un projet s’ouvre uniquement hors antenne et sortie SDI arrêtée. Les médias sont inclus dans le fichier exporté.</p>`);$('#save-name').onclick=()=>{fire({type:'rename',name:$('#project-name-input').value});closeModal();};$('#load-project').onclick=()=>$('#project-input').click();$('#show-backups').onclick=backupsModal;}
+function projectModal(){modal('Votre production.','Le projet est enregistré automatiquement sur cet ordinateur. L’export emporte les images et les vidéos avec le conducteur.',`<label class="modal-field"><span>Nom du projet</span><input id="project-name-input" value="${escape(state.project.name)}" maxlength="120"></label><div class="modal-actions"><button class="button" id="show-backups">Sauvegardes datées</button><button class="button" id="load-project">Ouvrir un projet</button><a class="button" href="/api/archive" download="graphX-project.graphx">Exporter .graphx ↗</a><button class="button update" id="save-name">Enregistrer</button></div><p class="footnote">Un projet s’ouvre uniquement hors antenne et sortie SDI arrêtée. Les médias sont inclus dans le fichier exporté.</p>`);$('#save-name').onclick=()=>{fire({type:'rename',name:$('#project-name-input').value});closeModal();};$('#load-project').onclick=()=>$('#project-input').click();$('#show-backups').onclick=backupsModal;}
 $('#project-input').onchange=async()=>{try{const file=$('#project-input').files[0];if(!file)return;const magic=await file.slice(0,8).text();if(magic==='GRAPHX2\n'){const r=await fetch('/api/archive',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:file});const data=await r.json();if(!r.ok)throw Error(data.error);}else await api('/api/import',JSON.parse(await file.text()));closeModal();toast('Projet chargé. Vérification des ressources en cours.');}catch(e){toast(e.message,true);}$('#project-input').value='';};
 async function outputModal(){
  const s=state.project.settings;const devices=state.status.hardware.devices;
@@ -239,7 +307,7 @@ function updateOutputStatus(){if(!$('#output-status'))return;const o=state.statu
 }
 function obsModal(){
  const url=new URL('/obs.html',location.origin).href,fps=state.project.settings.fps;
- modal('graphX dans OBS.','Votre programme avec transparence, directement dans une source Navigateur. OBS et graphX doivent tourner sur ce même Mac.',`
+ modal('graphX dans OBS.','Votre programme avec transparence, directement dans une source Navigateur. OBS et graphX doivent tourner sur le même ordinateur.',`
  <div class="status-banner success">1920 × 1080 · Alpha transparent · Même programme que le Key + Fill</div>
  <label class="modal-field"><span>URL à coller dans OBS</span><input id="obs-url" readonly value="${escape(url)}" spellcheck="false"></label>
  <div class="modal-actions"><button class="button update" id="copy-obs-url">Copier le lien OBS</button><a class="button" href="${escape(url)}" target="_blank" rel="noopener">Ouvrir la sortie ↗</a></div>
@@ -247,10 +315,10 @@ function obsModal(){
  <p class="footnote">La sortie transmet le programme à l’antenne, avec vos PNG et leurs alphas. Aucun fond vert ni filtre chroma key nécessaire. La prévisualisation et les repères du conducteur ne sont pas envoyés.</p>
  <p class="footnote">Gardez graphX Engine ouvert. La sortie OBS fonctionne sans activer les SDI et peut rester ouverte pendant le Key + Fill. Les deux rendus suivent les mêmes commandes ; leur synchronisation image par image n’est pas garantie. Cette adresse locale ne fonctionne pas depuis un autre ordinateur.</p>
  <a class="text-button" href="https://obsproject.com/kb/browser-source" target="_blank" rel="noopener">Documentation officielle OBS ↗</a>`);
- $('#copy-obs-url').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('Lien OBS copié.');$('#copy-obs-url').textContent='Lien copié ✓';}catch{$('#obs-url').focus();$('#obs-url').select();toast('Lien sélectionné : utilisez ⌘C pour le copier.');}};
+ $('#copy-obs-url').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('Lien OBS copié.');$('#copy-obs-url').textContent='Lien copié ✓';}catch{$('#obs-url').focus();$('#obs-url').select();toast('Lien sélectionné : copiez-le avec le raccourci de votre système.');}};
  $('#obs-url').onclick=e=>e.target.select();
 }
-function helpModal(){modal('Les mains sur le direct.','Mode conducteur : Espace joue le prochain élément, puis prépare le suivant. La sélection reste libre. G recale le prochain sur votre sélection. Les raccourcis sont suspendus dans les champs de saisie.',`<ul class="help-list"><li>Jouer / enchaîner en mode conducteur<kbd>ESPACE</kbd></li><li>Recaler le prochain sur la sélection<kbd>G</kbd></li><li>Déplacer la sélection dans le conducteur<kbd>MAJ + ↑ / ↓</kbd></li><li>Démarrer / mettre en pause l’horloge<kbd>T</kbd></li><li>Jouer puis sélectionner le suivant<kbd>MAJ + ESPACE</kbd></li><li>Retirer le dernier envoyé en mode conducteur<kbd>O</kbd></li><li>Naviguer dans le conducteur<kbd>↑ / ↓</kbd></li><li>Tout retirer immédiatement<kbd>ÉCHAP</kbd></li></ul><p class="footnote">Chaque couche accueille un graphique à la fois, avec transition lors du remplacement. Le conducteur reste modifiable sans changer l’antenne : utilisez « Mettre à jour à l’antenne » pour appliquer vos modifications.</p><p class="footnote">Import PNG : les fichiers 1920 × 1080 centrés à 100 % retrouvent leur placement d’origine. L’export .graphx contient les médias. Cette version locale est disponible sur ce Mac uniquement.</p>`);}
+function helpModal(){modal('Les mains sur le direct.','Mode conducteur : Espace joue le prochain élément, puis prépare le suivant. La sélection reste libre. G recale le prochain sur votre sélection. Les raccourcis sont suspendus dans les champs de saisie.',`<ul class="help-list"><li>Jouer / enchaîner en mode conducteur<kbd>ESPACE</kbd></li><li>Recaler le prochain sur la sélection<kbd>G</kbd></li><li>Déplacer la sélection dans le conducteur<kbd>MAJ + ↑ / ↓</kbd></li><li>Démarrer / mettre en pause l’horloge<kbd>T</kbd></li><li>Jouer puis sélectionner le suivant<kbd>MAJ + ESPACE</kbd></li><li>Retirer le dernier envoyé en mode conducteur<kbd>O</kbd></li><li>Naviguer dans le conducteur<kbd>↑ / ↓</kbd></li><li>Tout retirer immédiatement<kbd>ÉCHAP</kbd></li></ul><p class="footnote">Chaque couche accueille un graphique à la fois, avec transition lors du remplacement. Le conducteur reste modifiable sans changer l’antenne : utilisez « Mettre à jour à l’antenne » pour appliquer vos modifications.</p><p class="footnote">Import PNG : les fichiers 1920 × 1080 centrés à 100 % retrouvent leur placement d’origine. L’export .graphx contient les médias. Cette version locale est disponible sur cet ordinateur uniquement.</p>`);}
 function updateTransport(){
  const p=state.playback,next=state.project.cues.find(c=>c.id===p.nextId),last=state.project.cues.find(c=>c.id===p.lastId),c=selected();
  $('#follow-mode').checked=p.enabled;
@@ -377,7 +445,7 @@ function themesModal(){
  $('#save-theme').onclick=async()=>{try{await flushDrafts();const current=selected(),name=$('#theme-name').value.trim();if(!name)throw Error('Donne un nom au thème.');await command({type:'themeSave',theme:{id:crypto.randomUUID(),name,accent:current.accent,background:current.background,textColor:current.textColor}});themesModal();}catch(e){toast(e.message,true);}};
 }
 $('#themes').onclick=themesModal;
-async function backupsModal(){try{const names=await api('/api/backups');modal('Retrouver une préparation.','Les 30 dernières sauvegardes datées sont conservées sur ce Mac, au maximum une par minute. Restauration hors antenne et SDI arrêté.',`<label class="field"><span>Sauvegarde</span><select id="backup-name">${names.map(n=>`<option value="${escape(n)}">${escape(n.replace('.json',''))}</option>`).join('')}</select></label><button class="button update" id="restore-backup" ${names.length?'':'disabled'}>Restaurer cette préparation</button><p class="footnote">Les médias restent dans la médiathèque locale. Exportez une archive .graphx pour une copie transportable.</p>`);$('#restore-backup').onclick=async()=>{try{await api('/api/restore',{name:$('#backup-name').value});closeModal();toast('Sauvegarde restaurée.');}catch(e){toast(e.message,true);}};}catch(e){toast(e.message,true);}}
+async function backupsModal(){try{const names=await api('/api/backups');modal('Retrouver une préparation.','Les 30 dernières sauvegardes datées sont conservées sur cet ordinateur, au maximum une par minute. Restauration hors antenne et SDI arrêté.',`<label class="field"><span>Sauvegarde</span><select id="backup-name">${names.map(n=>`<option value="${escape(n)}">${escape(n.replace('.json',''))}</option>`).join('')}</select></label><button class="button update" id="restore-backup" ${names.length?'':'disabled'}>Restaurer cette préparation</button><p class="footnote">Les médias restent dans la médiathèque locale. Exportez une archive .graphx pour une copie transportable.</p>`);$('#restore-backup').onclick=async()=>{try{await api('/api/restore',{name:$('#backup-name').value});closeModal();toast('Sauvegarde restaurée.');}catch(e){toast(e.message,true);}};}catch(e){toast(e.message,true);}}
 function diagnosticsModal(){
  const s=state.status,health=s.health||[],age=(s.render.lastTick||s.render.lastPaint)?Math.max(0,performance.now()+offset-(s.render.lastTick||s.render.lastPaint)):null,errors=Object.entries(s.preparation||{}).filter(([,r])=>r.state==='error');
  modal('Santé de la production.','Le retour image provient du moteur natif. Il confirme le rendu logiciel ; le contrôle physique des sorties Key + Fill reste à effectuer avec le mélangeur.',`<div class="diagnostic-row"><span>Rendu</span><strong>${s.render.fps||0} nouvelles images/s · ${age===null?'sans image':Math.round(age)+' ms'}</strong></div><div class="diagnostic-row"><span>Retards / pertes vidéo</span><strong>${s.output.stats.late||0} / ${s.output.stats.dropped||0}</strong></div><div class="diagnostic-row"><span>Sauvegarde</span><strong>${escape(s.saveError||'OK')}</strong></div><p class="footnote">${health.length} mesures en mémoire (jusqu’à 2 minutes). ${s.recovered?'Projet récupéré depuis sa sauvegarde de secours.':''}</p>${errors.map(([id,r])=>`<div class="status-banner error">${escape(state.project.cues.find(c=>c.id===id)?.label||id)} : ${escape(r.message)}</div>`).join('')}<div class="modal-actions"><a class="button" href="/api/journal" download>Exporter le diagnostic</a><button class="button" id="refresh-health">Actualiser</button></div>`);$('#refresh-health').onclick=diagnosticsModal;

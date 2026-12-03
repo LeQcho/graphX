@@ -1,12 +1,12 @@
 'use strict';
 const { randomUUID } = require('node:crypto');
 const { IMAGE_NAME, VIDEO_NAME, MAX_VIDEO_MS } = require('./media.cjs');
-const TYPES = ['lowerthird', 'title', 'ticker', 'logo', 'timer', 'score', 'fullscreen', 'image', 'video', 'scene', 'note'];
+const TYPES = ['lowerthird', 'title', 'ticker', 'logo', 'timer', 'stopwatch', 'score', 'fullscreen', 'image', 'video', 'scene', 'note'];
 const FPS = [25, 30, 50, 59.94, 60];
-const DEFAULTS = {scene:['Scène',''],note:['Note régie',''],image: ['Habillage PNG',''], video: ['Vidéo',''], lowerthird: ['Alex Morgan','Direction de production'], title: ['Les idées prennent vie.','RENCONTRES • ÉDITION 2026'], ticker: ['Bienvenue en direct • Retrouvez toutes les informations sur notre site • Merci de votre présence',''], logo: ['graphX','LIVE GRAPHICS'], timer: ['On se retrouve dans',''], score: ['HOME','AWAY'], fullscreen: ['À tout de suite.','Le direct reprend dans quelques instants.']};
+const DEFAULTS = {scene:['Scène',''],note:['Note régie',''],image: ['Habillage PNG',''], video: ['Vidéo',''], lowerthird: ['Alex Morgan','Direction de production'], title: ['Les idées prennent vie.','RENCONTRES • ÉDITION 2026'], ticker: ['Bienvenue en direct • Retrouvez toutes les informations sur notre site • Merci de votre présence',''], logo: ['graphX','LIVE GRAPHICS'], timer: ['On se retrouve dans',''], stopwatch: ['Temps de jeu',''], score: ['HOME','AWAY'], fullscreen: ['À tout de suite.','Le direct reprend dans quelques instants.']};
 function cue(type='lowerthird', overrides={}) {
   if (!TYPES.includes(type)) throw new Error('Type de graphique inconnu.');
-  return {id:randomUUID(),type,label:({scene:'Scène multicouche',note:'Note régie',image:'Habillage PNG',video:'Vidéo',lowerthird:'Titre intervenant',title:'Titre de chapitre',ticker:'Bandeau défilant',logo:'Logo / signature',timer:'Compte à rebours',score:'Tableau de score',fullscreen:'Plein écran'})[type],title:DEFAULTS[type][0],subtitle:DEFAULTS[type][1],accent:'#ff704d',background:'#142328',textColor:'#ffffff',layer:({scene:1,note:1,image:3,video:1,lowerthird:3,title:2,ticker:5,logo:6,timer:2,score:4,fullscreen:1})[type],position:type==='logo'?'top-right':['image','video'].includes(type)?'center':'bottom-left',animation:type==='video'?'cut':'slide',transition:500,duration:0,timerSeconds:300,scoreHome:0,scoreAway:0,opacity:1,scale:1,x:0,y:0,timecodeMs:null,media:'',group:'',notes:'',skip:false,favorite:false,sceneCueIds:[],...(type==='video'?{videoDurationMs:0,videoLoop:false}:{}),...overrides};
+  return {id:randomUUID(),type,label:({scene:'Scène multicouche',note:'Note régie',image:'Habillage PNG',video:'Vidéo',lowerthird:'Titre intervenant',title:'Titre de chapitre',ticker:'Bandeau défilant',logo:'Logo / signature',timer:'Compte à rebours',stopwatch:'Chronomètre de match',score:'Tableau de score',fullscreen:'Plein écran'})[type],title:DEFAULTS[type][0],subtitle:DEFAULTS[type][1],accent:'#ff704d',background:'#142328',textColor:'#ffffff',layer:({scene:1,note:1,image:3,video:1,lowerthird:3,title:2,ticker:5,logo:6,timer:2,stopwatch:2,score:4,fullscreen:1})[type],position:['logo','stopwatch'].includes(type)?'top-right':['image','video'].includes(type)?'center':'bottom-left',animation:type==='video'?'cut':'slide',transition:500,duration:0,timerSeconds:300,scoreHome:0,scoreAway:0,opacity:1,scale:1,x:0,y:0,timecodeMs:null,media:'',group:'',notes:'',skip:false,favorite:false,sceneCueIds:[],...(type==='stopwatch'?{stopwatchSeconds:0}:{}),...(type==='score'?{playersHome:'',playersAway:''}:{}),...(type==='video'?{videoDurationMs:0,videoLoop:false}:{}),...overrides};
 }
 function createProject() {
   return {schema:1,id:randomUUID(),name:'Première lumière',settings:{fps:50,alpha:'premultiplied',deviceId:'',levelA:true},cues:[
@@ -31,9 +31,15 @@ function validateCue(value, ids=new Set()) {
   for(const key of ['accent','background','textColor'])c[key]=color(value[key],c[key]);
   c.layer=Math.round(number(value.layer,1,8,c.layer)); c.transition=number(value.transition,0,2000,500); c.duration=number(value.duration,0,3600,0);
   c.timerSeconds=number(value.timerSeconds,1,86400,300); c.scoreHome=Math.round(number(value.scoreHome,0,999,0)); c.scoreAway=Math.round(number(value.scoreAway,0,999,0));
+  if(c.type==='timer')c.timerStart=['manual','automatic'].includes(value.timerStart)?value.timerStart:'scene';
+  if(c.type==='stopwatch')c.stopwatchSeconds=Math.round(number(value.stopwatchSeconds,0,86400,0));
+  if(c.type==='score'){
+    c.playersHome=text(value.playersHome,120).trim();
+    c.playersAway=text(value.playersAway,120).trim();
+  }
   c.timecodeMs=value.timecodeMs==null?null:number(value.timecodeMs,0,360000000,null);
   c.x=number(value.x,-1920,1920,0); c.y=number(value.y,-1080,1080,0);
-  c.opacity=number(value.opacity,0,1,1); c.scale=number(value.scale,0.5,1.6,1);
+  c.opacity=number(value.opacity,0,1,1); c.scale=number(value.scale,['image','logo'].includes(c.type)?0.01:0.5,1.6,1);
   c.position=['bottom-left','bottom-right','top-left','top-right','center'].includes(value.position)?value.position:c.position;
   c.animation=['slide','fade','cut'].includes(value.animation)?value.animation:c.animation;
   c.media=(c.type==='video'?VIDEO_NAME:IMAGE_NAME).test(value.media||'')?value.media:'';
@@ -72,6 +78,11 @@ function cleanup(state,now=Date.now()) {
   let changed=false;
   for(const item of state.live)if(!item.exitingAt&&item.cue.duration>0&&now>=item.enteredAt+item.cue.duration*1000){item.exitingAt=item.enteredAt+item.cue.duration*1000;changed=true;}
   for(const item of state.live){
+    if(item.cue.type==='timer'&&!item.exitingAt){
+      const remaining=item.timerEndAt-(item.timerPausedAt??now);
+      if(remaining<=0&&!item.timerBuzzer){item.timerBuzzer={id:randomUUID(),at:now};changed=true;}
+      if(remaining>0&&item.timerBuzzer){delete item.timerBuzzer;changed=true;}
+    }
     if(item.cue.type!=='video'||item.cue.videoLoop||item.exitingAt||item.videoPausedAt!==null)continue;
     const endsAt=item.videoStartedAt+item.cue.videoDurationMs;
     if(now>=endsAt){item.exitingAt=endsAt;changed=true;}
@@ -121,7 +132,37 @@ function applyAction(state,action,now=Date.now()) {
       if(members.some(c=>c.type==='video'&&(!c.media||!c.videoDurationMs)))throw Error('Vidéo absente ou durée invalide.');
       state.playback.lastId=found.id;for(const item of state.live)if(layers.has(item.cue.layer)&&!item.exitingAt)item.exitingAt=now;
       const sceneId=found.type==='scene'?found.id:null;
-      for(const c of members)state.live.push({key:randomUUID(),sceneId,cue:structuredClone(c),enteredAt:now,exitingAt:null,timerEndAt:now+c.timerSeconds*1000,timerPausedAt:null,...(c.type==='video'?{videoStartedAt:now,videoPausedAt:null}:{})});save=false;break;
+      for(const c of members){
+        const paused=c.type==='timer'&&(c.timerStart==='manual'||(sceneId&&c.timerStart!=='automatic'));
+        state.live.push({key:randomUUID(),sceneId,cue:structuredClone(c),enteredAt:now,exitingAt:null,
+          timerEndAt:now+c.timerSeconds*1000,timerPausedAt:paused?now:null,
+          ...(c.type==='stopwatch'?{clockMs:c.stopwatchSeconds*1000,clockStartedAt:null}:{}),
+          ...(c.type==='video'?{videoStartedAt:now,videoPausedAt:null}:{})});
+      }save=false;break;
+    }
+    case 'stopwatchTransport':{
+      const watch=state.live.find(item=>item.key===action.key&&item.cue.type==='stopwatch'&&!item.exitingAt);
+      if(!watch)throw Error('Ce chronomètre n’est plus à l’antenne.');
+      switch(action.operation){
+        case 'start':if(watch.clockStartedAt===null)watch.clockStartedAt=now;break;
+        case 'pause':
+          if(watch.clockStartedAt!==null){
+            watch.clockMs+=Math.max(0,now-watch.clockStartedAt);
+            watch.clockStartedAt=null;
+          }
+          break;
+        case 'reset':watch.clockMs=0;watch.clockStartedAt=null;break;
+        case 'adjust':{
+          if(!Number.isInteger(action.seconds)||Math.abs(action.seconds)>86400)throw Error('Correction du chrono invalide.');
+          const running=watch.clockStartedAt!==null;
+          const interval=running?Math.max(0,now-watch.clockStartedAt):0;
+          watch.clockMs=Math.max(0,watch.clockMs+interval+action.seconds*1000);
+          if(running)watch.clockStartedAt=now;
+          break;
+        }
+        default:throw Error('Commande de chronomètre inconnue.');
+      }
+      save=false;break;
     }
     case 'videoTransport':{
       const video=state.live.find(item=>item.key===action.key&&item.cue.type==='video'&&!item.exitingAt);
@@ -177,10 +218,53 @@ function applyAction(state,action,now=Date.now()) {
       for(const item of state.live)if((item.cue.id===id||item.sceneId===id)&&!item.exitingAt){const source=members.find(c=>c.id===item.cue.id);if(source){const previous=item.cue;item.cue=structuredClone(source);item.cue.layer=previous.layer;
         if(previous.type==='video')for(const key of ['media','videoDurationMs','videoLoop'])item.cue[key]=previous[key];}}save=false;break;}
     case 'scoreAdjust':{
-      requireCue();if(found.type!=='score')throw new Error('Choisis un tableau de score.');
       if(!['home','away'].includes(action.side)||!Number.isFinite(action.amount))throw new Error('Équipe ou variation invalide.');
-      const field=action.side==='home'?'scoreHome':'scoreAway';found[field]=Math.round(number(found[field]+action.amount,0,999,0));
-      for(const item of state.live)if(item.cue.id===id&&!item.exitingAt)item.cue[field]=found[field];break;
+      const field=action.side==='home'?'scoreHome':'scoreAway';
+      const adjust=value=>Math.round(number(value+action.amount,0,999,0));
+      const active=state.live.filter(item=>item.cue.id===id&&item.cue.type==='score'&&!item.exitingAt);
+      const targets=action.key===undefined?active:active.filter(item=>item.key===action.key);
+      if(action.key!==undefined&&!targets.length)throw Error('Ce score n’est plus à l’antenne.');
+      if(!targets.length){requireCue();if(found.type!=='score')throw Error('Choisis un tableau de score.');}
+      // Preserve an independently prepared score. Each live adjustment starts from the displayed value.
+      save=found?.type==='score'&&(!targets.length||targets.some(item=>item.cue[field]===found[field]));
+      if(save)found[field]=adjust(found[field]);
+      for(const item of targets){
+        const previous=item.cue[field];
+        item.cue[field]=adjust(previous);
+        // The live match buttons identify the instance. Untargeted score edits are preparation controls.
+        if(action.key!==undefined&&action.amount===1&&item.cue[field]>previous){
+          const team=action.side==='home'?item.cue.title:item.cue.subtitle;
+          item.goal={id:randomUUID(),at:now,team:team||(action.side==='home'?'Domicile':'Visiteur')};
+        }
+      }
+      break;
+    }
+    case 'timerTransport':{
+      const item=state.live.find(x=>x.key===action.key&&x.cue.type==='timer'&&!x.exitingAt);
+      if(!item)throw Error('Ce minuteur n’est plus à l’antenne.');
+      switch(action.operation){
+        case 'start':
+          if(item.timerPausedAt!==null&&item.timerEndAt>item.timerPausedAt){
+            item.timerEndAt+=now-item.timerPausedAt;
+            item.timerPausedAt=null;
+          }
+          break;
+        case 'pause':
+          if(item.timerPausedAt===null&&item.timerEndAt>now)item.timerPausedAt=now;
+          break;
+        case 'reset':
+          item.timerEndAt=now+item.cue.timerSeconds*1000;
+          item.timerPausedAt=now;
+          break;
+        case 'adjust':{
+          if(!Number.isInteger(action.seconds)||Math.abs(action.seconds)>86400)throw Error('Correction du minuteur invalide.');
+          const reference=item.timerPausedAt??now;
+          item.timerEndAt=reference+number(item.timerEndAt-reference+action.seconds*1000,0,86400000,0);
+          break;
+        }
+        default:throw Error('Commande de minuteur inconnue.');
+      }
+      save=false;break;
     }
     case 'timerAdjust':{
       requireCue();if(found.type!=='timer'||!Number.isFinite(action.seconds))throw new Error('Compte à rebours ou durée invalide.');
@@ -188,8 +272,22 @@ function applyAction(state,action,now=Date.now()) {
       if(active.length){for(const item of active){const reference=item.timerPausedAt??now;item.timerEndAt=reference+number(item.timerEndAt-reference+seconds*1000,0,86400000,0);}save=false;}
       else found.timerSeconds=number(found.timerSeconds+seconds,1,86400,300);break;
     }
-    case 'timerToggle':for(const item of state.live)if(item.cue.id===id&&item.cue.type==='timer'&&!item.exitingAt){if(item.timerPausedAt){item.timerEndAt+=now-item.timerPausedAt;item.timerPausedAt=null;}else item.timerPausedAt=now;}save=false;break;
-    case 'timerReset':for(const item of state.live)if(item.cue.id===id&&item.cue.type==='timer'&&!item.exitingAt){item.timerEndAt=now+item.cue.timerSeconds*1000;item.timerPausedAt=null;}save=false;break;
+    case 'timerToggle':
+    case 'timerReset':{
+      const timers=state.live.filter(item=>item.cue.id===id&&item.cue.type==='timer'&&!item.exitingAt&&
+        (action.key===undefined||action.key===item.key));
+      if(action.key!==undefined&&!timers.length)throw Error('Ce minuteur n’est plus à l’antenne.');
+      for(const item of timers){
+        if(action.type==='timerReset'){
+          item.timerEndAt=now+item.cue.timerSeconds*1000;
+          item.timerPausedAt=null;
+        }else if(item.timerPausedAt!==null){
+          item.timerEndAt+=now-item.timerPausedAt;
+          item.timerPausedAt=null;
+        }else item.timerPausedAt=now;
+      }
+      save=false;break;
+    }
     case 'rename':p.name=text(action.name,120).trim()||'Sans titre';break;
     case 'settings':p.settings=validateProject({...p,settings:{...p.settings,...action.settings}}).settings;break;
     case 'next':{const next=p.cues[Math.min(index+1,p.cues.length-1)];state.selectedId=next?.id||null;save=false;break;}

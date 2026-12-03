@@ -1,0 +1,78 @@
+{
+  "schema": 2,
+  "id": "tournoi-baby-foot",
+  "name": "Tournoi de baby-foot",
+  "settings": { "fps": 50, "alpha": "premultiplied" },
+  "layerNames": ["Fond", "Chrono", "Présentations", "Score et joueurs", "Bandeau", "Logo", "Média libre", "Pause plein écran"],
+  "cues": [
+    {
+      "id": "match",
+      "type": "scene",
+      "label": "Match en direct",
+      "sceneCueIds": ["score-match", "chrono-match"],
+      "notes": "GO affiche le score et le chrono arrêté. Au coup d’envoi, cliquer sur Démarrer sous Programme."
+    },
+    {
+      "id": "score-match",
+      "type": "score",
+      "label": "Équipes et joueurs",
+      "title": "Les Rouges",
+      "subtitle": "Les Bleus",
+      "playersHome": "Camille / Alex",
+      "playersAway": "Sam / Lou",
+      "scoreHome": 0,
+      "scoreAway": 0,
+      "layer": 4,
+      "position": "top-left",
+      "background": "#16292d",
+      "accent": "#b5f4d6",
+      "skip": true
+    },
+    {
+      "id": "chrono-match",
+      "type": "stopwatch",
+      "label": "Chrono du match",
+      "title": "TEMPS DE JEU",
+      "layer": 2,
+      "position": "top-right",
+      "background": "#16292d",
+      "accent": "#b5f4d6",
+      "skip": true
+    },
+    {
+      "id": "pause-tournoi",
+      "type": "fullscreen",
+      "label": "Pause plein écran",
+      "title": "Temps mort",
+      "subtitle": "Le match reprend dans un instant.",
+      "background": "#16292d",
+      "accent": "#b5f4d6",
+      "layer": 8,
+      "skip": true,
+      "notes": "Mettre le chrono en pause avant le GO. Retirer uniquement C8 puis reprendre le chrono."
+    },
+    {
+      "id": "minuteur-match",
+      "type": "timer",
+      "label": "Minuteur du match",
+      "title": "TEMPS RESTANT",
+      "timerSeconds": 180,
+      "timerStart": "manual",
+      "layer": 2,
+      "position": "top-right",
+      "scale": 0.5,
+      "background": "#16292d",
+      "accent": "#b5f4d6",
+      "skip": true
+    },
+    {
+      "id": "match-minuteur",
+      "type": "scene",
+      "label": "Match avec minuteur",
+      "sceneCueIds": ["score-match", "minuteur-match"],
+      "skip": true,
+      "notes": "GO affiche la durée choisie. Appuyer sur Démarrer au coup d’envoi. Le buzzer retentit à 00:00."
+    }
+  ],
+  "media": {}
+}

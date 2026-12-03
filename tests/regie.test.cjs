@@ -24,6 +24,48 @@ async function withServer(options, run) {
   }
 }
 
+test('tournament project loads, concurrent goals survive export and stale controls cannot score the next match', async () => {
+  const file = await fs.readFile(path.join(__dirname, '../examples/Tournoi-baby-foot.graphx'), 'utf8');
+  const goals = new Set();
+  await withServer({ onChange({live}) {
+    for (const item of live) if (item.goal) goals.add(item.goal);
+  } }, async ({ server, post, action, url }) => {
+    assert.equal((await post('/api/import', JSON.parse(file))).status, 200);
+    assert.equal((await action({ type: 'go', id: 'match' })).status, 200);
+    const [score, watch] = server.state.live;
+    assert.deepEqual([score.cue.layer, watch.cue.layer], [4, 2]);
+    assert.equal(score.cue.playersAway, 'Sam / Lou');
+    const goal = { type: 'scoreAdjust', id: score.cue.id, key: score.key, side: 'home', amount: 1 };
+    const responses = await Promise.all(['goal1', 'goal1', 'goal2'].map(requestId => action({ ...goal, requestId })));
+    assert.ok(responses.every(r => r.ok));
+    assert.equal(score.cue.scoreHome, 2);
+    assert.equal(score.cue.scoreAway, 0);
+    assert.equal(goals.size, 2);
+    assert.equal(score.goal.team, 'Les Rouges');
+    await action({ type: 'edit', id: score.cue.id, patch: { title: 'Prochain match', scoreHome: 0 } });
+    await action({ ...goal, amount: -1 });
+    assert.equal(score.cue.scoreHome, 1);
+    assert.equal(score.cue.title, 'Les Rouges');
+    assert.equal(goals.size, 2);
+    await action({ ...goal, side: 'away' });
+    assert.equal(score.goal.team, 'Les Bleus');
+    assert.equal(goals.size, 3);
+    assert.equal(server.state.project.cues.find(c => c.id === score.cue.id).scoreHome, 0);
+    await action({ type: 'clear' });
+    const archive = await (await fetch(url + '/api/archive')).arrayBuffer();
+    assert.equal((await post('/api/archive', archive, 'application/octet-stream')).status, 200);
+    await action({ type: 'go', id: 'match' });
+    assert.equal((await action(goal)).status, 400);
+    assert.equal((await action({ type: 'stopwatchTransport', key: watch.key, operation: 'start' })).status, 400);
+    const [nextScore, nextWatch] = server.state.live;
+    assert.equal(nextScore.cue.scoreHome, 0);
+    assert.equal(nextScore.cue.playersHome, 'Camille / Alex');
+    assert.equal(nextScore.goal, undefined);
+    assert.equal(goals.size, 3);
+    assert.equal(nextWatch.clockStartedAt, null);
+  });
+});
+
 test('emergency clear interrupts preparation and invalidates earlier takes without waiting for the renderer', async () => {
   let blockedId, release, entered;
   const gate = new Promise(resolve => { release = resolve; });

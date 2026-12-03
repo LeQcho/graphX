@@ -209,6 +209,65 @@ test('elapsed clock interpolates running time and holds when paused', async () =
   assert.equal(elapsedClock({ clockMs: 5000, clockStartedAt: 3000 }, 2250), 5000);
 });
 
+test('match stopwatch waits for kickoff, counts only playing time and survives edits and covers', async () => {
+  const { elapsedClock, matchTime } = await import('../web/timecode.mjs');
+  const state = createState();
+  act(state, { type: 'add', kind: 'stopwatch' });
+  const id = state.selectedId;
+  act(state, { type: 'go', id }, 100);
+  const watch = state.live[0];
+  const transport = (operation, now) => act(state, { type: 'stopwatchTransport', key: watch.key, operation }, now);
+  assert.equal(matchTime(elapsedClock(watch, 9000)), '00:00');
+  transport('start', 10000);
+  transport('start', 20000);
+  act(state, { type: 'edit', id, patch: {title: 'Finale'} }, 25000);
+  act(state, { type: 'updateLive', id }, 26000);
+  const cover = state.project.cues.find(c => c.type === 'fullscreen').id;
+  act(state, { type: 'edit', id: cover, patch: {layer: 8} }, 29000);
+  act(state, { type: 'go', id: cover }, 30000);
+  transport('pause', 71999);
+  assert.equal(matchTime(elapsedClock(watch, 90000)), '01:01');
+  transport('start', 90000);
+  assert.equal(matchTime(elapsedClock(watch, 90001)), '01:02');
+  assert.equal(state.playback.clockStartedAt, null);
+  assert.equal(state.playback.clockMs, 0);
+  transport('reset', 91000);
+  assert.equal(matchTime(elapsedClock(watch, 121000)), '00:00');
+  assert.equal(matchTime(3600000), '60:00');
+});
+
+test('prepared match times survive a project round trip and each countdown run has one buzzer', async () => {
+  const { parseMatchTime } = await import('../web/timecode.mjs');
+  const { cleanup } = require('../app/model.cjs');
+  const state = createState();
+  act(state, { type: 'add', kind: 'stopwatch' });
+  const id = state.selectedId;
+  act(state, { type: 'edit', id, patch: { stopwatchSeconds: parseMatchTime('02:10', 0) } });
+  const reloaded = createState(state.project);
+  act(reloaded, { type: 'go', id }, 100);
+  assert.equal(reloaded.live[0].clockMs, 130000);
+  assert.equal(reloaded.live[0].clockStartedAt, null);
+  assert.throws(() => parseMatchTime('00:60', 1));
+  assert.throws(() => parseMatchTime('00:00', 1));
+  const timer = state.project.cues.find(c => c.type === 'timer');
+  act(state, { type: 'edit', id: timer.id, patch: { timerSeconds: parseMatchTime('00:03', 1) } });
+  act(state, { type: 'go', id: timer.id }, 1000);
+  const item = state.live[0];
+  act(state, { type: 'timerToggle', id: timer.id, key: item.key }, 2000);
+  assert.equal(cleanup(state, 10000), false);
+  act(state, { type: 'timerToggle', id: timer.id, key: item.key }, 11000);
+  assert.equal(cleanup(state, 12999), false);
+  assert.equal(cleanup(state, 13000), true);
+  const buzzer = item.timerBuzzer;
+  assert.ok(buzzer);
+  assert.equal(cleanup(state, 14000), false);
+  assert.equal(item.timerBuzzer, buzzer);
+  act(state, { type: 'timerReset', id: timer.id, key: item.key }, 15000);
+  assert.equal(item.timerBuzzer, undefined);
+  assert.equal(cleanup(state, 18000), true);
+  assert.notEqual(item.timerBuzzer, buzzer);
+});
+
 test('manual GO updates the last sent cue without moving the sequential playhead',()=>{
  const s=createState();act(s,{type:'followMode',enabled:true});act(s,{type:'advance'});
  const next=s.playback.nextId,manual=s.project.cues[4].id;act(s,{type:'go',id:manual});

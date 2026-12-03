@@ -8,6 +8,17 @@ function resolveCue(s,target){
  if(!found)throw Error('Graphique introuvable : '+target);return found;
 }
 function isLive(s,id){return !!id&&s.live.some(x=>(x.cue.id===id||x.sceneId===id)&&!x.exitingAt);}
+function matchClocks(live,cue){
+ const clocks=live.filter(x=>!x.exitingAt&&x.cue.id===cue.id&&x.cue.type==='stopwatch');
+ if(clocks.length||cue.type!=='stopwatch')return clocks;
+ return live.filter(x=>!x.exitingAt&&x.cue.layer===cue.layer&&x.cue.type==='timer');
+}
+function matchItem(s,target,type){
+ const cue=resolveCue(s,target);
+ const items=type==='stopwatch'?matchClocks(s.live,cue):s.live.filter(x=>x.cue.id===cue.id&&x.cue.type===type&&!x.exitingAt);
+ if(items.length!==1)throw Error(items.length?'Ce graphique occupe plusieurs couches. Choisis la couche dans le Studio.':'Ce graphique de match est hors antenne.');
+ return items[0];
+}
 function assetId(s,slot){return slot==='last'?s.project.lastAssetId:s.project.assetSlots?.[Number(slot)-1];}
 function activeVideo(s,target='@activeVideo'){
  const items=s.live.filter(x=>!x.exitingAt&&x.cue.type==='video');
@@ -49,6 +60,13 @@ async function dispatch(s,send,kind,o={},intent={}){
  else if(kind==='clock')await send({type:o.operation==='reset'?'clockReset':'clockToggle'});
  else if(kind==='timer')await send({type:o.operation==='reset'?'timerReset':'timerToggle',id:c.id});
  else if(kind==='timerAdjust')await send({type:'timerAdjust',id:c.id,seconds:Number(o.seconds)});
+ else if(kind==='stopwatch'||(kind==='score'&&o.liveOnly)){
+  const item=matchItem(s,o.target,kind);
+  if(intent.matchKey!==undefined&&intent.matchKey!==item.key)throw Error('Le match a changé. Vérifie la touche avant de la rejouer.');
+  if(kind==='score')await send({type:'scoreAdjust',id:item.cue.id,key:item.key,side:o.side,amount:Number(o.amount)});
+  else await send({type:item.cue.type==='timer'?'timerTransport':'stopwatchTransport',key:item.key,operation:o.operation,
+   ...(o.operation==='adjust'?{seconds:Number(o.seconds)}:{})});
+ }
  else if(kind==='score')await send({type:'scoreAdjust',id:c.id,side:o.side,amount:Number(o.amount)});
  else if(kind==='text'){
   await send({type:'edit',id:c.id,patch:{[o.field]:String(o.value)}});if(o.live)await send({type:'updateLive',id:c.id});
@@ -66,6 +84,7 @@ async function dispatch(s,send,kind,o={},intent={}){
  else throw Error('Action inconnue.');
 }
 function timecode(ms,fps=50){const rate=Math.round(fps),frames=Math.max(0,Math.floor(ms*fps/1000+1e-6)),sec=Math.floor(frames/rate);return [Math.floor(sec/3600),Math.floor(sec/60)%60,sec%60,frames%rate].map(v=>String(v).padStart(2,'0')).join(':');}
+function shortTime(seconds){return [Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');}
 function variables(s,now){const cues=s.project.cues,p=s.playback,live=s.live.filter(x=>!x.exitingAt),byId=id=>cues.find(c=>c.id===id),ms=p.clockMs+(p.clockStartedAt===null?0:Math.max(0,now-p.clockStartedAt));const result={connected:1,project:s.project.name,selected:byId(s.selectedId)?.label||'—',next:byId(p.nextId)?.label||'FIN',last:byId(p.lastId)?.label||'—',selected_id:s.selectedId||'',next_id:p.nextId||'',live_count:live.length,live_names:live.map(x=>x.cue.label).join(' / '),clock:timecode(ms,s.project.settings.fps),clock_running:p.clockStartedAt!==null?1:0,follow:p.enabled?1:0,fps:s.project.settings.fps,sdi:s.status.output.running?1:0,selected_ready:s.status.preparation?.[s.selectedId]?.state||'unknown',next_ready:s.status.preparation?.[p.nextId]?.state||'unknown',selected_error:s.status.preparation?.[s.selectedId]?.message||'',next_error:s.status.preparation?.[p.nextId]?.message||'',render_fps:s.status.render?.fps||0,render_age_ms:(s.status.render?.lastTick||s.status.render?.lastPaint)?Math.max(0,Math.round(now-(s.status.render.lastTick||s.status.render.lastPaint))):-1,save_error:s.status.saveError||'',undo_count:s.history?.undo||0,redo_count:s.history?.redo||0};
  const video=activeVideo(s);
  Object.assign(result,{video_name:video?.cue.label||'—',video_remaining:videoRemaining(video,now),video_status:video?(video.videoPausedAt!==null?'PAUSE':video.cue.videoLoop?'BOUCLE':'LECTURE'):'HORS ANTENNE',output_status:s.status.output.error?'ERREUR SDI':s.status.output.running?'SDI ACTIF':s.status.mode==='web'?'APERÇU WEB':'SDI ARRÊTÉ'});
@@ -81,8 +100,29 @@ function variables(s,now){const cues=s.project.cues,p=s.playback,live=s.live.fil
  for(const [i,c]of cues.entries()){const item=live.find(x=>x.cue.id===c.id),remaining=item&&c.type==='timer'?Math.max(0,Math.ceil((item.timerEndAt-(item.timerPausedAt??now))/1000)):c.timerSeconds;
   const values={name:c.label,title:c.title,subtitle:c.subtitle,on_air:isLive(s,c.id)?1:0,group:c.group||'',skip:c.skip?1:0,ready:s.status.preparation?.[c.id]?.state||'unknown',error:s.status.preparation?.[c.id]?.message||'',selected:s.selectedId===c.id?1:0,next:p.nextId===c.id?1:0,layer:c.layer,score_home:c.scoreHome,score_away:c.scoreAway,timer_remaining:remaining,timer_text:[Math.floor(remaining/3600),Math.floor(remaining/60)%60,remaining%60].map(n=>String(n).padStart(2,'0')).join(':'),timecode:c.timecodeMs==null?'—':timecode(c.timecodeMs,s.project.settings.fps)};
   if(c.type==='video')values.video_remaining=videoRemaining(item,now);
+  if(c.type==='score'){
+   const score=item?.cue||c;
+   Object.assign(values,{team_home:score.title,team_away:score.subtitle,score_home:score.scoreHome,score_away:score.scoreAway});
+  }
+  if(c.type==='stopwatch'){
+   const ms=item?item.clockMs+(item.clockStartedAt===null?0:Math.max(0,now-item.clockStartedAt)):0;
+   const seconds=Math.floor(ms/1000);
+   values.stopwatch_text=item?shortTime(seconds):'—';
+   values.stopwatch_status=!item?'HORS ANTENNE':item.clockStartedAt!==null?'EN JEU':ms?'PAUSE':'PRÊT';
+   const alternate=matchClocks(live,c).find(x=>x.cue.type==='timer');
+   values.match_clock_mode='CHRONO';
+   values.match_clock_text=values.stopwatch_text;
+   values.match_clock_status=values.stopwatch_status;
+   if(alternate){
+    const remainingMs=Math.max(0,alternate.timerEndAt-(alternate.timerPausedAt??now));
+    values.match_clock_mode='MINUTEUR';
+    values.match_clock_text=shortTime(Math.ceil(remainingMs/1000));
+    values.match_clock_status=remainingMs===0?'TERMINÉ':alternate.timerPausedAt===null?'EN JEU'
+     :remainingMs===alternate.cue.timerSeconds*1000?'PRÊT':'PAUSE';
+   }
+  }
   for(const [key,value]of Object.entries(values)){result[`cue_${c.id}_${key}`]=value;result[`slot_${i+1}_${key}`]=value;}
  }
  return result;
 }
-module.exports={resolveCue,isLive,dispatch,variables,timecode,assetId,activeVideo};
+module.exports={resolveCue,isLive,dispatch,variables,timecode,assetId,activeVideo,matchItem};

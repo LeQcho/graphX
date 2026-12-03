@@ -1,5 +1,5 @@
 'use strict';
-const {resolveCue,isLive,variables,dispatch,assetId,activeVideo}=require('./control');
+const {resolveCue,isLive,variables,dispatch,assetId,activeVideo,matchItem}=require('./control');
 const COLORS={dark:0x182021,mint:0xb5f4d6,red:0xe85839,white:0xffffff,amber:0xf4be61,muted:0x596463};
 function definitions(instance){
  const cues=instance.client?.state?.project.cues||[];
@@ -15,6 +15,7 @@ function definitions(instance){
    else{
     if(state&&kind==='asset')intent.assetId=assetId(state,o.slot)??null;
     if(state&&kind==='video')intent.videoKey=activeVideo(state,o.target)?.key??null;
+    if(state&&(kind==='stopwatch'||(kind==='score'&&o.liveOnly)))intent.matchKey=matchItem(state,o.target,kind).key;
     await instance.client.execute((s,send)=>dispatch(s,send,kind,transform(o),intent),{transportToken:state?.transportToken});
    }
    instance.setVariableValues({last_error:''});
@@ -39,7 +40,8 @@ function definitions(instance){
   clock:action('Horloge conducteur · pause / reprise / zéro',[drop('operation','Opération',[['toggle','Départ / pause / reprise'],['reset','Zéro et arrêt']],'toggle')],'clock'),
   timer:action('Compte à rebours · pause / reprise / réinitialiser',[target(),drop('operation','Opération',[['toggle','Pause / reprise'],['reset','Réinitialiser']],'toggle')],'timer'),
   timerAdjust:action('Compte à rebours · ajouter / retirer du temps (graphX 0.3+)',[target(),number('seconds','Secondes (+ ou −)',30,-86400,86400)],'timerAdjust'),
-  score:action('Score · ajouter / retirer des points (graphX 0.3+)',[target(),drop('side','Équipe',[['home','Domicile'],['away','Visiteur']],'home'),number('amount','Points (+ ou −)',1,-999,999)],'score'),
+  score:action('Score · ajouter / retirer des points',[target(),drop('side','Équipe',[['home','Domicile'],['away','Visiteur']],'home'),number('amount','Points (+ ou −)',1,-999,999),{type:'checkbox',id:'liveOnly',label:'Uniquement sur le score à l’antenne',default:false}],'score'),
+  stopwatch:action('Temps de match · chrono ou minuteur de la même couche',[target(),drop('operation','Opération',[['start','Démarrer / reprendre'],['pause','Pause'],['adjust','Corriger le temps'],['reset','Réinitialiser']],'start'),number('seconds','Correction en secondes',1,-86400,86400)],'stopwatch'),
   text:action('Contenu · remplacer un texte (variables Companion acceptées)',[target(),drop('field','Champ',[['title','Texte principal / équipe domicile'],['subtitle','Sous-titre / équipe visiteuse'],['label','Nom dans le conducteur']],'title'),{type:'textinput',id:'value',label:'Texte',default:'',useVariables:true},live()],'text'),
   transform:action('Aspect · position, taille, opacité',[target(),number('x','Décalage X',0,-1920,1920),number('y','Décalage Y',0,-1080,1080),number('scale','Échelle (1 = 100 %)',1,.5,1.6),number('opacity','Opacité (1 = 100 %)',1,0,1),live()],'appearance'),
   position:action('Aspect · ancrage',[target(),drop('position','Position',[['bottom-left','Bas gauche'],['bottom-right','Bas droite'],['top-left','Haut gauche'],['top-right','Haut droite'],['center','Centre']],'bottom-left'),live()],'appearance'),
@@ -123,7 +125,25 @@ function definitions(instance){
    for(const seconds of [-30,30])button('timer_'+c.id+'_'+seconds,'04 · Comptes à rebours',c.label+' '+seconds+' s',v(`cue_${c.id}_name`)+`\n${seconds>0?'+':''}${seconds}s`,'timerAdjust',{...target,seconds});
    button('timer_reset_'+c.id,'04 · Comptes à rebours',c.label+' · reset','RESET\n'+v(`cue_${c.id}_name`),'timer',{...target,operation:'reset'});
   }
-  if(c.type==='score')for(const side of ['home','away'])for(const amount of [-1,1])button(`score_${c.id}_${side}_${amount}`,'05 · Scores',c.label+' '+side+' '+amount,v(`cue_${c.id}_${side==='home'?'title':'subtitle'}`)+'\n'+v(`cue_${c.id}_score_${side}`)+`\n${amount>0?'+':''}${amount}`,'score',{...target,side,amount});
+  const matchCategory='13 · Match — chrono et score';
+  if(c.type==='stopwatch'){
+   const time=v(`cue_${c.id}_match_clock_text`),prefix='watch_'+c.id+'_';
+   for(const [operation,label,caption] of [['start','Démarrer / reprendre','DÉPART / REPRISE'],['pause','Pause','PAUSE'],['reset','Réinitialiser','RAZ']]){
+    button(prefix+operation,matchCategory,c.label+' · '+label,caption+'\n'+time,'stopwatch',{...target,operation,seconds:0},[],operation==='reset'?0x643923:COLORS.dark);
+   }
+   for(const seconds of [-10,-1,1,10]){
+    const delta=(seconds>0?'+':'')+seconds+' s';
+    button(prefix+seconds,matchCategory,c.label+' · '+delta,delta+'\n'+time,'stopwatch',{...target,operation:'adjust',seconds});
+   }
+   button(prefix+'status',matchCategory,c.label+' · état',v(`cue_${c.id}_match_clock_mode`)+'\n'+time+'\n'+v(`cue_${c.id}_match_clock_status`),null);
+  }
+  if(c.type==='score')for(const side of ['home','away'])for(const amount of [-1,1]){
+   const delta=amount>0?'+1':'−1',id=`score_${c.id}_${side}_${amount}`;
+   const label=c.label+' · '+(side==='home'?'domicile ':'visiteur ')+delta;
+   const text=v(`cue_${c.id}_team_${side}`)+'\n'+v(`cue_${c.id}_score_${side}`)+'\n'+delta;
+   button(id,'05 · Scores',label,text,'score',{...target,side,amount});
+   button('match_'+id,matchCategory,label,text,'score',{...target,side,amount,liveOnly:true},[fb('onAir',target,amount>0?0x245b42:0x643923)]);
+  }
  }
  for(let layer=1;layer<=8;layer++)button('layer_'+layer,'06 · Couches','Retirer couche '+layer,'OUT '+v(`layer_${layer}_name`)+'\n'+v(`layer_${layer}_live`),'outLayer',{layer},[fb('layer',{layer})]);
  for(const group of groupChoices)button('group_'+Buffer.from(group).toString('hex'),'09 · Groupes',group,'ARMER\n'+group,'groupArm',{group});

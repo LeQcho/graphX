@@ -42,8 +42,8 @@ async function serveVideo(req,res,file){
  if(req.method==='HEAD'){res.end();return;}
  await pipeline(fs.createReadStream(file,{start,end}),res).catch(e=>{if(!res.destroyed)throw e;});
 }
-function createServer({dataDir,webDir=path.join(__dirname,'../web'),onChange=()=>{},onOutput=async()=>{},onScan=async()=>({driver:false,devices:[]}),onFrame=()=>null,onMonitor=onFrame,onArmedPreview=null,onPrepare=null,mode='web'}={}){
- const storage=new Storage(dataDir);const state=createState(storage.load());const clients=new Set(),pulseClients=new Set();let transportToken=crypto.randomUUID(),transport=new AbortController();let saveTimer;let shutdown=false;let port=0;const now=createClock(),journal=new Journal(dataDir);let actionChain=Promise.resolve(),saveChain=Promise.resolve(),prepareTimer;const results=new Map();let prepareEpoch=0;
+function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProject,onChange=()=>{},onOutput=async()=>{},onScan=async()=>({driver:false,devices:[]}),onFrame=()=>null,onMonitor=onFrame,onArmedPreview=null,onPrepare=null,mode='web'}={}){
+ const storage=new Storage(dataDir);const state=createState(storage.load(initialProject));const clients=new Set(),pulseClients=new Set();let transportToken=crypto.randomUUID(),transport=new AbortController();let saveTimer;let shutdown=false;let port=0;const now=createClock(),journal=new Journal(dataDir);let actionChain=Promise.resolve(),saveChain=Promise.resolve(),prepareTimer;const results=new Map();let prepareEpoch=0;
  function exclusive(fn){const next=actionChain.then(fn);actionChain=next.catch(()=>{});return next;}
  const status={mode,output:{running:false,starting:false,message:mode==='web'?'Aperçu web · moteur natif non démarré':'Sortie vidéo arrêtée',stats:{}},render:{fps:0,frames:0},hardware:{driver:false,devices:[]},savedAt:0,saveError:null,recovered:storage.recovered,preparation:{},health:[]};
  function snapshot(){const preview=armedPreview(state);return {...state,armedPreview:preview?{id:preview.id,label:preview.label,key:preview.key}:null,history:historyStatus(state),status,transportToken,serverTime:now()};}
@@ -199,7 +199,7 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),onChange=()=
    if(p.startsWith('/media/')){const name=p.slice(7);if(!IMAGE_NAME.test(name)&&!VIDEO_NAME.test(name)){json(res,404,{error:'Introuvable'});return;}file=path.join(storage.dir,'media',name);if(VIDEO_NAME.test(name)){await serveVideo(req,res,file);return;}}
    else {const relative=p==='/'?'index.html':p.slice(1);file=path.resolve(webDir,relative);if(!file.startsWith(path.resolve(webDir)+path.sep)){json(res,403,{error:'Accès refusé'});return;}}
    if(!fs.existsSync(file)||!fs.statSync(file).isFile()){json(res,404,{error:'Introuvable'});return;}
-   const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp'};
+   const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.wav':'audio/wav'};
    res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; font-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'");
    res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});if(req.method==='HEAD')res.end();else fs.createReadStream(file).pipe(res);
   }catch(e){if(!res.headersSent)json(res,400,{error:e.message});else res.end();}

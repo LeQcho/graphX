@@ -18,14 +18,45 @@
  <div class="sidebar-bottom">graphX <span>EARLY ACCESS · 0.4.1</span></div>
 </aside>
 <div class="workspace">
- <header class="topbar"><div class="breadcrumb">STUDIO <span>/</span> <b id="project-breadcrumb">Première lumière</b></div><div class="top-right"><span class="save-status" id="save-status"><i></i> Enregistré sur ce Mac</span><button class="icon-btn" id="shortcuts" title="Raccourcis clavier">⌨</button><span class="avatar">Q</span></div></header>
+ <header class="topbar"><div class="breadcrumb">STUDIO <span>/</span> <b id="project-breadcrumb">Première lumière</b></div><div class="top-right"><span class="save-status" id="save-status"><i></i> Enregistré sur cet ordinateur</span><button class="icon-btn" id="shortcuts" title="Raccourcis clavier">⌨</button><span class="avatar">Q</span></div></header>
  <div class="main-layout"><main>
   <section class="project-heading"><div><div class="eyebrow">VOTRE PROCHAINE PRODUCTION</div><h1 id="project-title">Première lumière<span>.</span></h1><p>Les bons mots. Les bonnes images. Au bon moment.</p></div><button class="button quiet" id="project-menu">Projet <span>↗</span></button></section>
   <section class="monitors">
    <div class="monitor-panel preview-panel"><div class="monitor-bar"><span><i class="dot mint"></i> PRÉVISUALISATION</span><small id="preview-name">01 · Présentation</small></div><div class="monitor-screen studio-bg" id="preview-screen"><div class="stage-scene"><div class="scene-title">LIVE<br><em>STUDIO.</em></div><div class="scene-orbit"></div><div class="scene-caption">DES HISTOIRES QUI PRENNENT VIE.</div></div><canvas id="preview" width="960" height="540"></canvas><div class="safe-area" hidden></div><div class="monitor-corner">PREVIEW</div></div><div class="monitor-bottom"><span id="preview-type">Titre intervenant</span><button class="text-button" id="safe-toggle">▣ Zones de sécurité</button></div></div>
    <div class="monitor-panel program-panel"><div class="monitor-bar"><span><i class="dot" id="live-dot"></i> PROGRAMME</span><small id="program-status">HORS ANTENNE</small></div><div class="monitor-screen checker" id="program-screen"><canvas id="program" width="960" height="540"></canvas><div class="empty-program" id="empty-program"><div>↗</div><strong>Prêt pour le direct.</strong><span>Votre prochain graphique attend son GO.</span></div><div class="monitor-corner" id="program-format">1080p50</div></div><div class="monitor-bottom"><span id="layer-status">Aucune couche active</span><div class="segment" id="view-mode"><button class="selected" data-mode="alpha">Alpha</button><button data-mode="fill">Fill</button><button data-mode="key">Key</button></div></div></div>
   </section>
-  <div class="return-status" id="return-status">Connexion au retour…</div><section id="video-controls" aria-label="Vidéos à l’antenne" hidden></section><details class="live-layers"><summary>Couches à l’antenne <span id="live-layer-count">0</span></summary><div id="live-layers"></div><button class="text-button" id="name-layers">Nommer les couches</button></details>
+  <div class="return-status" id="return-status">Connexion au retour…</div>
+  <fieldset id="match-controls" aria-label="Commandes du match à l’antenne" hidden></fieldset>
+  <details id="match-audio" class="live-layers">
+    <summary>Son du match <span data-audio-status>Désactivé</span></summary>
+    <div class="asset-tools"><button type="button" class="button" data-audio-toggle>Activer le son sur ce poste</button><small>Garde cet onglet ouvert pendant le match.</small></div>
+    <div data-sound="goal" class="asset-row">
+      <strong>Son de but</strong><small data-sound-name>Son d’origine</small>
+      <input type="file" accept=".wav,.mp3,audio/wav,audio/mpeg" hidden>
+      <button type="button" class="button" data-sound-file>Choisir un son…</button><button type="button" class="button" data-sound-test>Écouter</button><button type="button" class="button" data-sound-reset>Rétablir</button>
+      <div class="sound-trim" data-trim-editor></div>
+    </div>
+    <div data-sound="buzzer" class="asset-row">
+      <strong>Buzzer de fin</strong><small data-sound-name>Son d’origine</small>
+      <input type="file" accept=".wav,.mp3,audio/wav,audio/mpeg" hidden>
+      <button type="button" class="button" data-sound-file>Choisir un son…</button><button type="button" class="button" data-sound-test>Écouter</button><button type="button" class="button" data-sound-reset>Rétablir</button>
+      <div class="sound-trim" data-trim-editor></div>
+    </div>
+    <template id="audio-trim-editor">
+      <div class="sound-waveform" data-waveform>
+        <canvas width="720" height="80" aria-hidden="true"></canvas>
+        <div class="sound-region" aria-hidden="true"></div>
+        <input class="sound-marker" type="range" min="0" step="1" value="0" data-mark="in" disabled>
+        <input class="sound-marker" type="range" min="0" step="1" value="0" data-mark="out" disabled>
+      </div>
+      <div class="sound-times">
+        <span>IN <output data-mark-time="in">—</output></span>
+        <small data-trim-duration></small>
+        <span>OUT <output data-mark-time="out">—</output></span>
+      </div>
+    </template>
+  </details>
+  <section id="video-controls" aria-label="Vidéos à l’antenne" hidden></section><details class="live-layers"><summary>Couches à l’antenne <span id="live-layer-count">0</span></summary><div id="live-layers"></div><button class="text-button" id="name-layers">Nommer les couches</button></details>
   <section class="show-controls"><div class="follow-controls"><label class="follow-toggle"><input type="checkbox" id="follow-mode"> Mode conducteur</label><button class="button" id="arm-button" hidden>Recaler ici <kbd>G</kbd></button><small id="last-played"></small></div><div class="show-clock"><div><span>HORLOGE CONDUCTEUR</span><output id="show-timecode">00:00:00:00</output></div><button class="button" id="clock-toggle">▶ Démarrer</button><button class="icon-btn" id="clock-reset" title="Remettre l’horloge à zéro et l’arrêter" aria-label="Remettre l’horloge à zéro">↺</button></div><small id="cue-countdown"></small></section>
   <section class="transport"><div class="next-label"><span id="ready-caption">PRÊT À JOUER</span><strong id="ready-label">01 · Présentation</strong></div><div class="transport-buttons"><button class="button danger" id="clear-button">Tout couper <kbd>ÉCHAP</kbd></button><button class="button" id="out-button">OUT <kbd>O</kbd></button><button class="button go" id="go-button"><b id="go-title">GO</b> <span>↗</span><kbd>ESPACE</kbd></button><button class="button icon-btn" id="next-button" title="Élément suivant">→</button></div></section>
   <details id="asset-bin" class="live-layers"><summary>Bac régie <span id="assets-count">0 / 8</span></summary><div class="asset-tools"><button class="button" id="asset-import">Importer en régie</button><small>Ajoute des images et des WebM hors de l’enchaînement, disponibles sur le Stream Deck.</small></div><div id="asset-rows"></div></details>

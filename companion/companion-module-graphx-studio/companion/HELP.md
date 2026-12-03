@@ -1,8 +1,16 @@
 # graphX Studio — Companion 5.1+
 
+## Tournoi de baby-foot · module 0.4.1
+
+Ouvre le projet de tournoi dans la version de graphX qui inclut le **Chronomètre de match**. Dans **Buttons → Presets → graphx → 13 · Match — chrono et score**, dépose les touches sur une page libre. Joue la scène **Match en direct** pour afficher les deux graphiques.
+
+- **Score**. Les quatre touches affichent le nom et les points de l’équipe à l’antenne. Utilise **+1** après un but et **−1** pour le corriger. Les touches de cette catégorie nécessitent un score à l’antenne. La catégorie **05 · Scores** permet également d’ajuster un graphique en préparation.
+- **Temps du match**. Utilise **Démarrer / reprendre** au coup d’envoi et **Pause** à l’arrêt de jeu. Si le minuteur occupe la couche du chrono, les mêmes touches contrôlent le minuteur. Les corrections **−10 s**, **−1 s**, **+1 s** et **+10 s** agissent sur le temps affiché. **RAZ** arrête le chrono à zéro ou réarme le minuteur à la durée choisie. La touche **État** indique le mode, le temps affiché et l’état.
+- **Cible**. Chaque preset vise un graphique par son identifiant. Un changement de sélection est sans effet sur sa cible. Si le match a été rejoué entre l’appui et son traitement, vérifie le nom de l’équipe et le score avant un nouvel appui.
+
 La build graphX Régie ajoute les catégories **Bac régie — médias dynamiques** et **Vidéo — transport**. Les emplacements 1 à 8 et Dernier import sont alimentés depuis le Studio. Les touches vidéo pilotent pause, reprise, redémarrage et retrait. **TOUT COUPER** reste disponible pendant un GO en attente.
 
-Contrôlez graphX depuis un Stream Deck ou le simulateur Companion. Ce module utilise l’API 2.2 et nécessite Companion 5.1 ou ultérieur. graphX 0.3 ou ultérieur donne accès à toutes les commandes.
+Contrôlez graphX depuis un Stream Deck ou le simulateur Companion. Ce module utilise l’API 2.2 et nécessite Companion 5.1 ou ultérieur. Les fonctions disponibles dépendent de la version du moteur graphX.
 
 ## Connexion
 
@@ -25,11 +33,11 @@ Vert : sélection de travail. Ambre : prochain armé (ou timer en pause). Rouge 
 
 Les champs de Companion 5.1 acceptent expressions et variables. La cible peut être un identifiant, un nom exact unique, `@selected`, `@next` ou `@last`. Les noms identiques sont refusés pour éviter toute ambiguïté.
 
-Actions : conduite séquentielle, affichage/retrait/bascule, sélection/recalage, horloge, minuteurs, scores, textes, ancrage, décalage, échelle, opacité, couleurs, animation et retrait automatique. Les modifications de contenu/aspect restent en préparation sauf si **Appliquer aussi à l’antenne** est coché. Les actions de score modifient immédiatement les valeurs préparées et jouées ; ajouter du temps modifie le timer actif, ou sa durée de préparation s’il est hors antenne.
+Les commandes couvrent la conduite, les graphiques, l’horloge, les minuteurs, le chrono et les scores. Les modifications de texte et d’aspect se publient en cochant **Appliquer aussi à l’antenne**. Chaque correction de score part du total visible et actualise aussi la fiche si elle avait le même total. Un score préparé séparément conserve sa valeur. La correction du compte à rebours agit sur le temps restant à l’antenne ou sur la durée préparée hors antenne.
 
 Variables globales : `connected`, `project`, `selected`, `next`, `last`, `selected_id`, `next_id`, `live_count`, `live_names`, `clock`, `clock_running`, `follow`, `fps`, `sdi`, `last_error`.
 
-Variables de chaque graphique : `cue_<id>_name`, `_title`, `_subtitle`, `_on_air`, `_selected`, `_next`, `_layer`, `_score_home`, `_score_away`, `_timer_remaining`, `_timer_text`, `_timecode`. Des alias `slot_<numéro>_...` suivent la position dans le conducteur. Le contenu affiché est celui de la préparation ; `_on_air` indique l’état de la copie à l’antenne.
+Les variables par graphique utilisent le préfixe `cue_<id>_`. Les noms `title` et `subtitle` viennent de la préparation. Pour un score, `team_home`, `team_away`, `score_home` et `score_away` suivent le tableau diffusé, puis la préparation hors antenne. Le chrono fournit `stopwatch_text` et `stopwatch_status`. Les champs `name`, `on_air`, `selected`, `next`, `layer`, `timer_remaining`, `timer_text` et `timecode` restent disponibles. Des alias `slot_<numéro>_...` suivent la position dans le conducteur.
 
 GO active le mode conducteur si nécessaire. Il joue le prochain attendu et arme le suivant ; un prochain changé par une autre fenêtre annule la commande. En fin de conducteur, aucun rejeu implicite. OUT ALL utilise les transitions ; TOUT COUPER est immédiat.
 

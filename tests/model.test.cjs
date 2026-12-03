@@ -6,3 +6,13 @@ test('pause and resume timer preserve remaining time',()=>{const s=createState()
 test('imports sanitize unsafe media paths, bad numeric values and duplicate ids',()=>{const s=createState();const p=s.project;p.cues.push({...p.cues[0],media:'../../secret',scale:NaN,layer:900});const valid=validateProject(p);assert.notEqual(valid.cues[0].id,valid.cues.at(-1).id);assert.equal(valid.cues.at(-1).media,'');assert.equal(valid.cues.at(-1).scale,1);assert.equal(valid.cues.at(-1).layer,8);});
 test('ready-made PNG uses full-frame center and keeps empty text',()=>{const c=cue('image');assert.equal(c.position,'center');assert.equal(c.scale,1);assert.equal(c.opacity,1);const s=createState();act(s,{type:'add',kind:'image'});act(s,{type:'edit',patch:{title:'',x:-120,y:300}});const found=s.project.cues.find(c=>c.id===s.selectedId);assert.equal(found.title,'');assert.equal(found.x,-120);});
 test('reload starts transparent even when saved project was on air',()=>{const s=createState();act(s,{type:'go'});const reloaded=createState(s.project);assert.deepEqual(reloaded.live,[]);});
+test('images and logos can be shrunk to 1% while other graphics keep their existing bounds', () => {
+ const state = createState();
+ for (const [kind, minimum] of [['image', 0.01], ['logo', 0.01], ['lowerthird', 0.5]]) {
+  act(state, {type: 'add', kind});
+  const id = state.selectedId;
+  act(state, {type: 'edit', id, patch: {scale: 0.01}});
+  assert.equal(state.project.cues.find(cue => cue.id === id).scale, minimum);
+ }
+ assert.equal(createState(state.project).project.cues.find(cue => cue.type === 'image').scale, 0.01);
+});

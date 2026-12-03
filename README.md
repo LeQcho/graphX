@@ -13,6 +13,12 @@
 - **Choisir la sortie** entre une source Navigateur transparente pour OBS et le moteur natif Blackmagic Key + Fill. Le SDK Desktop Video gère les modes exposés par l’UltraStudio ou l’ATEM Mini Extreme ISO G2 en Thunderbolt.
 - **Piloter depuis Companion** avec des actions, retours d’état, variables et presets. La [build d’essai Régie](docs/REGIE.md) ajoute l’import de médias pendant une prestation, trois pages de 15 touches et des commandes vidéo WebM.
 
+## Lancer le tournoi sous Windows
+
+Double-clique sur **graphX-Windows-x64.exe**. Le Studio s’ouvre dans ton navigateur et charge le projet de baby-foot au premier démarrage. La fenêtre **graphX · Moteur Windows** permet de rouvrir le Studio et de retrouver les fichiers Companion du tournoi. Garde cette fenêtre ouverte pendant le direct. Le moteur embarqué sert le Studio, Companion et la sortie OBS sur le port **4317**. [Guide du tournoi et du Stream Deck XL](docs/TOURNOI-BABY-FOOT.md)
+
+Pour reconstruire l’exécutable sur Windows x64, prépare le module Companion selon le [guide de régie](docs/REGIE.md), puis lance `scripts/package-windows.ps1 -NodeExe <chemin-vers-node.exe>` avec une distribution Windows x64 de Node.js 22 ou ultérieur et son fichier `LICENSE`. Le script utilise le compilateur .NET Framework de Windows et écrit l’exécutable dans `release`.
+
 ## Essayer sur Mac
 
 Télécharger l’archive de la [préversion 0.4.1](https://github.com/LeQcho/graphX/releases/tag/v0.4.1) pour **Apple Silicon**. L’application ouvre le studio dans le navigateur et garde le moteur actif dans la barre des menus. Elle est signée ad hoc à ce stade.
@@ -64,6 +70,7 @@ Vérifie la transparence en prévisualisation avant le GO. [WebM avec alpha dans
 
 ## Documentation
 
+- [Tournoi de baby-foot · projet prêt à ouvrir, score, chrono et touches Companion](docs/TOURNOI-BABY-FOOT.md)
 - [Guide de premier essai](docs/PREMIER-ESSAI.md)
 - [Scènes, modèles, CSV et sauvegardes](docs/LOTS-1-2.md)
 - [Companion](docs/COMPANION.md) et [workflow Régie](docs/REGIE.md)

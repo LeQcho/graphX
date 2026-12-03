@@ -13,3 +13,16 @@ export function parseTimecode(value,fps=50){
  return (((h*60+m)*60+s)*rate+f)*1000/fps;
 }
 export function elapsedClock(playback,now){return playback.clockMs+(playback.clockStartedAt===null?0:Math.max(0,now-playback.clockStartedAt));}
+
+export function matchTime(ms){
+ const seconds=Math.floor(ms/1000);
+ return [Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
+}
+
+export function parseMatchTime(value, minimum){
+ const match=/^(\d{1,4}):([0-5]\d)$/.exec(value.trim());
+ if(!match)throw Error('Saisis le temps en minutes et secondes, par exemple 03:30.');
+ const seconds=Number(match[1])*60+Number(match[2]);
+ if(seconds<minimum||seconds>86400)throw Error('Le temps doit être compris entre '+matchTime(minimum*1000)+' et 1440:00.');
+ return seconds;
+}

@@ -1,0 +1,5659 @@
+{
+  "version": 12,
+  "type": "page",
+  "companionBuild": "5.1.3+10036-stable-93ea3fa61c",
+  "page": {
+    "id": "X4mVNu5y4sxVbG3aDlnww",
+    "name": "graphX · BABY-FOOT XL",
+    "controls": {
+      "0": {
+        "0": {
+          "type": "preset-reference",
+          "style": {
+            "layers": [
+              {
+                "id": "canvas",
+                "name": "Canvas",
+                "usage": "auto",
+                "type": "canvas",
+                "decoration": {
+                  "value": "default",
+                  "isExpression": false
+                },
+                "showStatusIcons": {
+                  "value": "default",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "box0",
+                "name": "Background",
+                "usage": "auto",
+                "type": "box",
+                "pinnedProperties": [
+                  "color"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "color": {
+                  "value": 1581089,
+                  "isExpression": false
+                },
+                "cornerRadius": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderWidth": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderColor": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderPosition": {
+                  "value": "inside",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "image0",
+                "name": "Image",
+                "usage": "auto",
+                "type": "image",
+                "pinnedProperties": [
+                  "base64Image",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "base64Image": {
+                  "value": null,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fillMode": {
+                  "value": "fit",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "text0",
+                "name": "Text",
+                "usage": "auto",
+                "type": "text",
+                "pinnedProperties": [
+                  "text",
+                  "fontsize",
+                  "fontsizeAllowShrink",
+                  "color",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "text": {
+                  "isExpression": false,
+                  "value": "SCÈNE\n$(graphx:cue_match_name)"
+                },
+                "color": {
+                  "value": 16777215,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fontsize": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "fontsizeAllowShrink": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "font": {
+                  "value": "companion-sans",
+                  "isExpression": false
+                },
+                "weight": {
+                  "value": "normal",
+                  "isExpression": false
+                },
+                "styles": {
+                  "value": [],
+                  "isExpression": false
+                },
+                "outlineColor": {
+                  "value": 4278190080,
+                  "isExpression": false
+                }
+              }
+            ]
+          },
+          "options": {
+            "stepProgression": "auto",
+            "stepExpression": "",
+            "rotaryActions": false,
+            "canModifyStyleInApis": false,
+            "notes": ""
+          },
+          "feedbacks": [
+            {
+              "type": "feedback",
+              "id": "Jvy1hc5J4EClR72yOYmn2",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "preparation",
+              "options": {
+                "target": {
+                  "value": "match",
+                  "isExpression": false
+                },
+                "state": {
+                  "value": "ready",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "scene_match_7",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "scene_match_8",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 11924694
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "EQxucfc6tep7mraLPHGQZ",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "selected",
+              "options": {
+                "target": {
+                  "value": "match",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "scene_match_9",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "scene_match_10",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 11924694
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "TVVNw82ceu7Bdoki4pqR4",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "next",
+              "options": {
+                "target": {
+                  "value": "match",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "scene_match_11",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "scene_match_12",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 16039521
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "y0Hcyt90mb25RmWDyVf3Q",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "preparation",
+              "options": {
+                "target": {
+                  "value": "match",
+                  "isExpression": false
+                },
+                "state": {
+                  "value": "loading",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "scene_match_13",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "scene_match_14",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 16039521
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "gyVzicvFX6cjPnYHq84Xr",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "preparation",
+              "options": {
+                "target": {
+                  "value": "match",
+                  "isExpression": false
+                },
+                "state": {
+                  "value": "error",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "scene_match_15",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "scene_match_16",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 16039521
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "gh8dDfx1vWSTM3_HozyVq",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "onAir",
+              "options": {
+                "target": {
+                  "value": "match",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "scene_match_17",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "scene_match_18",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 15226937
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "GJCtF6EXX034VAN7TBUDx",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "offline",
+              "options": {},
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "scene_match_19",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "scene_match_20",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 5858403
+                  }
+                }
+              ]
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "type": "action",
+                    "id": "DzheqolVcwbiEBayQp2Ee",
+                    "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+                    "definitionId": "graphic",
+                    "options": {
+                      "target": {
+                        "value": "match",
+                        "isExpression": false
+                      },
+                      "operation": {
+                        "value": "toggle",
+                        "isExpression": false
+                      }
+                    },
+                    "upgradeIndex": -1
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          },
+          "localVariables": [],
+          "presetRef": {
+            "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+            "moduleId": "graphx-studio",
+            "presetId": "scene_match",
+            "variableValues": null
+          },
+          "checksum": "af588f28a16234894b0b59befa19bab3cc3a593c"
+        },
+        "1": {
+          "type": "preset-reference",
+          "style": {
+            "layers": [
+              {
+                "id": "canvas",
+                "name": "Canvas",
+                "usage": "auto",
+                "type": "canvas",
+                "decoration": {
+                  "value": "default",
+                  "isExpression": false
+                },
+                "showStatusIcons": {
+                  "value": "default",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "box0",
+                "name": "Background",
+                "usage": "auto",
+                "type": "box",
+                "pinnedProperties": [
+                  "color"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "color": {
+                  "value": 1581089,
+                  "isExpression": false
+                },
+                "cornerRadius": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderWidth": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderColor": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderPosition": {
+                  "value": "inside",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "image0",
+                "name": "Image",
+                "usage": "auto",
+                "type": "image",
+                "pinnedProperties": [
+                  "base64Image",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "base64Image": {
+                  "value": null,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fillMode": {
+                  "value": "fit",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "text0",
+                "name": "Text",
+                "usage": "auto",
+                "type": "text",
+                "pinnedProperties": [
+                  "text",
+                  "fontsize",
+                  "fontsizeAllowShrink",
+                  "color",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "text": {
+                  "isExpression": false,
+                  "value": "SCÈNE\n$(graphx:cue_match-minuteur_name)"
+                },
+                "color": {
+                  "value": 16777215,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fontsize": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "fontsizeAllowShrink": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "font": {
+                  "value": "companion-sans",
+                  "isExpression": false
+                },
+                "weight": {
+                  "value": "normal",
+                  "isExpression": false
+                },
+                "styles": {
+                  "value": [],
+                  "isExpression": false
+                },
+                "outlineColor": {
+                  "value": 4278190080,
+                  "isExpression": false
+                }
+              }
+            ]
+          },
+          "options": {
+            "stepProgression": "auto",
+            "stepExpression": "",
+            "rotaryActions": false,
+            "canModifyStyleInApis": false,
+            "notes": ""
+          },
+          "feedbacks": [
+            {
+              "type": "feedback",
+              "id": "Tg6PtwXZ47PQ8nbt3Rg_x",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "preparation",
+              "options": {
+                "target": {
+                  "value": "match-minuteur",
+                  "isExpression": false
+                },
+                "state": {
+                  "value": "ready",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "scene_match-minuteur_7",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "scene_match-minuteur_8",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 11924694
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "FAxhQc-VOGE8nB02qnfHH",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "selected",
+              "options": {
+                "target": {
+                  "value": "match-minuteur",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "scene_match-minuteur_9",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "scene_match-minuteur_10",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 11924694
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "YpUc37Scg3ddb8kaqxxmG",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "next",
+              "options": {
+                "target": {
+                  "value": "match-minuteur",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "scene_match-minuteur_11",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "scene_match-minuteur_12",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 16039521
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "R8WNREUTTXXoEBorw2aqV",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "preparation",
+              "options": {
+                "target": {
+                  "value": "match-minuteur",
+                  "isExpression": false
+                },
+                "state": {
+                  "value": "loading",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "scene_match-minuteur_13",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "scene_match-minuteur_14",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 16039521
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "b7IN-0jNpwPvHYbq9Aslr",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "preparation",
+              "options": {
+                "target": {
+                  "value": "match-minuteur",
+                  "isExpression": false
+                },
+                "state": {
+                  "value": "error",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "scene_match-minuteur_15",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "scene_match-minuteur_16",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 16039521
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "NZXYBMnefOcm-wRm9sCIo",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "onAir",
+              "options": {
+                "target": {
+                  "value": "match-minuteur",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "scene_match-minuteur_17",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "scene_match-minuteur_18",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 15226937
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "ZjeUH5iVICDq5rdNmPb6-",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "offline",
+              "options": {},
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "scene_match-minuteur_19",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "scene_match-minuteur_20",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 5858403
+                  }
+                }
+              ]
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "type": "action",
+                    "id": "JKWEecBsapUbBzRlzZg7n",
+                    "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+                    "definitionId": "graphic",
+                    "options": {
+                      "target": {
+                        "value": "match-minuteur",
+                        "isExpression": false
+                      },
+                      "operation": {
+                        "value": "toggle",
+                        "isExpression": false
+                      }
+                    },
+                    "upgradeIndex": -1
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          },
+          "localVariables": [],
+          "presetRef": {
+            "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+            "moduleId": "graphx-studio",
+            "presetId": "scene_match-minuteur",
+            "variableValues": null
+          },
+          "checksum": "53971e21b8f61472488bf624dd3cc97e58957976"
+        },
+        "3": {
+          "type": "preset-reference",
+          "style": {
+            "layers": [
+              {
+                "id": "canvas",
+                "name": "Canvas",
+                "usage": "auto",
+                "type": "canvas",
+                "decoration": {
+                  "value": "default",
+                  "isExpression": false
+                },
+                "showStatusIcons": {
+                  "value": "default",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "box0",
+                "name": "Background",
+                "usage": "auto",
+                "type": "box",
+                "pinnedProperties": [
+                  "color"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "color": {
+                  "value": 1581089,
+                  "isExpression": false
+                },
+                "cornerRadius": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderWidth": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderColor": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderPosition": {
+                  "value": "inside",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "image0",
+                "name": "Image",
+                "usage": "auto",
+                "type": "image",
+                "pinnedProperties": [
+                  "base64Image",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "base64Image": {
+                  "value": null,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fillMode": {
+                  "value": "fit",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "text0",
+                "name": "Text",
+                "usage": "auto",
+                "type": "text",
+                "pinnedProperties": [
+                  "text",
+                  "fontsize",
+                  "fontsizeAllowShrink",
+                  "color",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "text": {
+                  "isExpression": false,
+                  "value": "$(graphx:cue_chrono-match_match_clock_mode)\n$(graphx:cue_chrono-match_match_clock_text)\n$(graphx:cue_chrono-match_match_clock_status)"
+                },
+                "color": {
+                  "value": 16777215,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fontsize": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "fontsizeAllowShrink": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "font": {
+                  "value": "companion-sans",
+                  "isExpression": false
+                },
+                "weight": {
+                  "value": "normal",
+                  "isExpression": false
+                },
+                "styles": {
+                  "value": [],
+                  "isExpression": false
+                },
+                "outlineColor": {
+                  "value": 4278190080,
+                  "isExpression": false
+                }
+              }
+            ]
+          },
+          "options": {
+            "stepProgression": "auto",
+            "stepExpression": "",
+            "rotaryActions": false,
+            "canModifyStyleInApis": false,
+            "notes": ""
+          },
+          "feedbacks": [
+            {
+              "type": "feedback",
+              "id": "cerPPicLOnbdwhOmT_TjR",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "offline",
+              "options": {},
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "watch_chrono-match_status_1",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "watch_chrono-match_status_2",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 5858403
+                  }
+                }
+              ]
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          },
+          "localVariables": [],
+          "presetRef": {
+            "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+            "moduleId": "graphx-studio",
+            "presetId": "watch_chrono-match_status",
+            "variableValues": null
+          },
+          "checksum": "5380e97dc203698e51cadc8729227d2528316155"
+        },
+        "6": {
+          "type": "preset-reference",
+          "style": {
+            "layers": [
+              {
+                "id": "canvas",
+                "name": "Canvas",
+                "usage": "auto",
+                "type": "canvas",
+                "decoration": {
+                  "value": "default",
+                  "isExpression": false
+                },
+                "showStatusIcons": {
+                  "value": "default",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "box0",
+                "name": "Background",
+                "usage": "auto",
+                "type": "box",
+                "pinnedProperties": [
+                  "color"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "color": {
+                  "value": 1581089,
+                  "isExpression": false
+                },
+                "cornerRadius": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderWidth": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderColor": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderPosition": {
+                  "value": "inside",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "image0",
+                "name": "Image",
+                "usage": "auto",
+                "type": "image",
+                "pinnedProperties": [
+                  "base64Image",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "base64Image": {
+                  "value": null,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fillMode": {
+                  "value": "fit",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "text0",
+                "name": "Text",
+                "usage": "auto",
+                "type": "text",
+                "pinnedProperties": [
+                  "text",
+                  "fontsize",
+                  "fontsizeAllowShrink",
+                  "color",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "text": {
+                  "isExpression": false,
+                  "value": "$(graphx:cue_pause-tournoi_name)\n$(graphx:cue_pause-tournoi_ready)"
+                },
+                "color": {
+                  "value": 16777215,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fontsize": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "fontsizeAllowShrink": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "font": {
+                  "value": "companion-sans",
+                  "isExpression": false
+                },
+                "weight": {
+                  "value": "normal",
+                  "isExpression": false
+                },
+                "styles": {
+                  "value": [],
+                  "isExpression": false
+                },
+                "outlineColor": {
+                  "value": 4278190080,
+                  "isExpression": false
+                }
+              }
+            ]
+          },
+          "options": {
+            "stepProgression": "auto",
+            "stepExpression": "",
+            "rotaryActions": false,
+            "canModifyStyleInApis": false,
+            "notes": ""
+          },
+          "feedbacks": [
+            {
+              "type": "feedback",
+              "id": "IczaZ5NTZsCmUTK55qNuP",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "preparation",
+              "options": {
+                "target": {
+                  "value": "pause-tournoi",
+                  "isExpression": false
+                },
+                "state": {
+                  "value": "ready",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "toggle_pause-tournoi_7",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "toggle_pause-tournoi_8",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 11924694
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "EEuooSCOkvgtMZDCx7nq6",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "selected",
+              "options": {
+                "target": {
+                  "value": "pause-tournoi",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "toggle_pause-tournoi_9",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "toggle_pause-tournoi_10",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 11924694
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "4I3qRYiprsCOYINz-pt9m",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "next",
+              "options": {
+                "target": {
+                  "value": "pause-tournoi",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "toggle_pause-tournoi_11",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "toggle_pause-tournoi_12",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 16039521
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "gYqisebzEo0xp0cxdaflI",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "preparation",
+              "options": {
+                "target": {
+                  "value": "pause-tournoi",
+                  "isExpression": false
+                },
+                "state": {
+                  "value": "loading",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "toggle_pause-tournoi_13",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "toggle_pause-tournoi_14",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 16039521
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "06t0UUQZHMmKCGeoh7mao",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "preparation",
+              "options": {
+                "target": {
+                  "value": "pause-tournoi",
+                  "isExpression": false
+                },
+                "state": {
+                  "value": "error",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "toggle_pause-tournoi_15",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "toggle_pause-tournoi_16",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 16039521
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "ID0Q4Od3szWnRCJDDnWLp",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "onAir",
+              "options": {
+                "target": {
+                  "value": "pause-tournoi",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "toggle_pause-tournoi_17",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "toggle_pause-tournoi_18",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 15226937
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "OMjLh6xwGI-mCZ4ghIB0J",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "offline",
+              "options": {},
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "toggle_pause-tournoi_19",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "toggle_pause-tournoi_20",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 5858403
+                  }
+                }
+              ]
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "type": "action",
+                    "id": "NriZIwXo3U6yFGr3oVCs1",
+                    "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+                    "definitionId": "graphic",
+                    "options": {
+                      "target": {
+                        "value": "pause-tournoi",
+                        "isExpression": false
+                      },
+                      "operation": {
+                        "value": "toggle",
+                        "isExpression": false
+                      }
+                    },
+                    "upgradeIndex": -1
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          },
+          "localVariables": [],
+          "presetRef": {
+            "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+            "moduleId": "graphx-studio",
+            "presetId": "toggle_pause-tournoi",
+            "variableValues": null
+          },
+          "checksum": "79656e4f67b2916c4fa72fe2a27cf681e95873f9"
+        },
+        "7": {
+          "type": "preset-reference",
+          "style": {
+            "layers": [
+              {
+                "id": "canvas",
+                "name": "Canvas",
+                "usage": "auto",
+                "type": "canvas",
+                "decoration": {
+                  "value": "default",
+                  "isExpression": false
+                },
+                "showStatusIcons": {
+                  "value": "default",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "box0",
+                "name": "Background",
+                "usage": "auto",
+                "type": "box",
+                "pinnedProperties": [
+                  "color"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "color": {
+                  "value": 1581089,
+                  "isExpression": false
+                },
+                "cornerRadius": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderWidth": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderColor": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderPosition": {
+                  "value": "inside",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "image0",
+                "name": "Image",
+                "usage": "auto",
+                "type": "image",
+                "pinnedProperties": [
+                  "base64Image",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "base64Image": {
+                  "value": null,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fillMode": {
+                  "value": "fit",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "text0",
+                "name": "Text",
+                "usage": "auto",
+                "type": "text",
+                "pinnedProperties": [
+                  "text",
+                  "fontsize",
+                  "fontsizeAllowShrink",
+                  "color",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "text": {
+                  "isExpression": false,
+                  "value": "OUT $(graphx:layer_8_name)\n$(graphx:layer_8_live)"
+                },
+                "color": {
+                  "value": 16777215,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fontsize": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "fontsizeAllowShrink": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "font": {
+                  "value": "companion-sans",
+                  "isExpression": false
+                },
+                "weight": {
+                  "value": "normal",
+                  "isExpression": false
+                },
+                "styles": {
+                  "value": [],
+                  "isExpression": false
+                },
+                "outlineColor": {
+                  "value": 4278190080,
+                  "isExpression": false
+                }
+              }
+            ]
+          },
+          "options": {
+            "stepProgression": "auto",
+            "stepExpression": "",
+            "rotaryActions": false,
+            "canModifyStyleInApis": false,
+            "notes": ""
+          },
+          "feedbacks": [
+            {
+              "type": "feedback",
+              "id": "pxsHnGIK5PNHsqeMfz-nb",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "layer",
+              "options": {
+                "layer": {
+                  "value": 8,
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "layer_8_2",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "layer_8_3",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 15226937
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "vuQNimmcDXB8iBNoGByDd",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "offline",
+              "options": {},
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "layer_8_4",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "layer_8_5",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 5858403
+                  }
+                }
+              ]
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "type": "action",
+                    "id": "t5gICoKHHx_q8jDIM_ifG",
+                    "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+                    "definitionId": "outLayer",
+                    "options": {
+                      "layer": {
+                        "value": 8,
+                        "isExpression": false
+                      }
+                    },
+                    "upgradeIndex": -1
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          },
+          "localVariables": [],
+          "presetRef": {
+            "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+            "moduleId": "graphx-studio",
+            "presetId": "layer_8",
+            "variableValues": null
+          },
+          "checksum": "0cd616d6c6d1a2cf3034ed72ea6eafebae83ff8e"
+        }
+      },
+      "1": {
+        "0": {
+          "type": "preset-reference",
+          "style": {
+            "layers": [
+              {
+                "id": "canvas",
+                "name": "Canvas",
+                "usage": "auto",
+                "type": "canvas",
+                "decoration": {
+                  "value": "default",
+                  "isExpression": false
+                },
+                "showStatusIcons": {
+                  "value": "default",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "box0",
+                "name": "Background",
+                "usage": "auto",
+                "type": "box",
+                "pinnedProperties": [
+                  "color"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "color": {
+                  "value": 1581089,
+                  "isExpression": false
+                },
+                "cornerRadius": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderWidth": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderColor": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderPosition": {
+                  "value": "inside",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "image0",
+                "name": "Image",
+                "usage": "auto",
+                "type": "image",
+                "pinnedProperties": [
+                  "base64Image",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "base64Image": {
+                  "value": null,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fillMode": {
+                  "value": "fit",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "text0",
+                "name": "Text",
+                "usage": "auto",
+                "type": "text",
+                "pinnedProperties": [
+                  "text",
+                  "fontsize",
+                  "fontsizeAllowShrink",
+                  "color",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "text": {
+                  "isExpression": false,
+                  "value": "$(graphx:cue_score-match_team_home)\n$(graphx:cue_score-match_score_home)\n+1"
+                },
+                "color": {
+                  "value": 16777215,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fontsize": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "fontsizeAllowShrink": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "font": {
+                  "value": "companion-sans",
+                  "isExpression": false
+                },
+                "weight": {
+                  "value": "normal",
+                  "isExpression": false
+                },
+                "styles": {
+                  "value": [],
+                  "isExpression": false
+                },
+                "outlineColor": {
+                  "value": 4278190080,
+                  "isExpression": false
+                }
+              }
+            ]
+          },
+          "options": {
+            "stepProgression": "auto",
+            "stepExpression": "",
+            "rotaryActions": false,
+            "canModifyStyleInApis": false,
+            "notes": ""
+          },
+          "feedbacks": [
+            {
+              "type": "feedback",
+              "id": "rxFJHdnBjUybu332yZwAX",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "onAir",
+              "options": {
+                "target": {
+                  "value": "score-match",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "match_score_score-match_home_1_2",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "match_score_score-match_home_1_3",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 2382658
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "m_zeddNlPSQ-EsU5r68fM",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "offline",
+              "options": {},
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "match_score_score-match_home_1_4",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "match_score_score-match_home_1_5",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 5858403
+                  }
+                }
+              ]
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "type": "action",
+                    "id": "uVFJIKWsiTWemfebBsRJc",
+                    "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+                    "definitionId": "score",
+                    "options": {
+                      "target": {
+                        "value": "score-match",
+                        "isExpression": false
+                      },
+                      "side": {
+                        "value": "home",
+                        "isExpression": false
+                      },
+                      "amount": {
+                        "value": 1,
+                        "isExpression": false
+                      },
+                      "liveOnly": {
+                        "value": true,
+                        "isExpression": false
+                      }
+                    },
+                    "upgradeIndex": -1
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          },
+          "localVariables": [],
+          "presetRef": {
+            "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+            "moduleId": "graphx-studio",
+            "presetId": "match_score_score-match_home_1",
+            "variableValues": null
+          },
+          "checksum": "ab12b0d569516d061e098143186f4d4e4eeb9894"
+        },
+        "1": {
+          "type": "preset-reference",
+          "style": {
+            "layers": [
+              {
+                "id": "canvas",
+                "name": "Canvas",
+                "usage": "auto",
+                "type": "canvas",
+                "decoration": {
+                  "value": "default",
+                  "isExpression": false
+                },
+                "showStatusIcons": {
+                  "value": "default",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "box0",
+                "name": "Background",
+                "usage": "auto",
+                "type": "box",
+                "pinnedProperties": [
+                  "color"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "color": {
+                  "value": 1581089,
+                  "isExpression": false
+                },
+                "cornerRadius": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderWidth": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderColor": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderPosition": {
+                  "value": "inside",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "image0",
+                "name": "Image",
+                "usage": "auto",
+                "type": "image",
+                "pinnedProperties": [
+                  "base64Image",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "base64Image": {
+                  "value": null,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fillMode": {
+                  "value": "fit",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "text0",
+                "name": "Text",
+                "usage": "auto",
+                "type": "text",
+                "pinnedProperties": [
+                  "text",
+                  "fontsize",
+                  "fontsizeAllowShrink",
+                  "color",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "text": {
+                  "isExpression": false,
+                  "value": "$(graphx:cue_score-match_team_home)\n$(graphx:cue_score-match_score_home)\n−1"
+                },
+                "color": {
+                  "value": 16777215,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fontsize": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "fontsizeAllowShrink": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "font": {
+                  "value": "companion-sans",
+                  "isExpression": false
+                },
+                "weight": {
+                  "value": "normal",
+                  "isExpression": false
+                },
+                "styles": {
+                  "value": [],
+                  "isExpression": false
+                },
+                "outlineColor": {
+                  "value": 4278190080,
+                  "isExpression": false
+                }
+              }
+            ]
+          },
+          "options": {
+            "stepProgression": "auto",
+            "stepExpression": "",
+            "rotaryActions": false,
+            "canModifyStyleInApis": false,
+            "notes": ""
+          },
+          "feedbacks": [
+            {
+              "type": "feedback",
+              "id": "jdXLyHRRl7xBOUn-xKKZH",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "onAir",
+              "options": {
+                "target": {
+                  "value": "score-match",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "match_score_score-match_home_-1_2",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "match_score_score-match_home_-1_3",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 6568227
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "GBQzNDhrgVYd7wcRRywWD",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "offline",
+              "options": {},
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "match_score_score-match_home_-1_4",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "match_score_score-match_home_-1_5",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 5858403
+                  }
+                }
+              ]
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "type": "action",
+                    "id": "JLtJr1lVznapqlTxSRuz7",
+                    "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+                    "definitionId": "score",
+                    "options": {
+                      "target": {
+                        "value": "score-match",
+                        "isExpression": false
+                      },
+                      "side": {
+                        "value": "home",
+                        "isExpression": false
+                      },
+                      "amount": {
+                        "value": -1,
+                        "isExpression": false
+                      },
+                      "liveOnly": {
+                        "value": true,
+                        "isExpression": false
+                      }
+                    },
+                    "upgradeIndex": -1
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          },
+          "localVariables": [],
+          "presetRef": {
+            "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+            "moduleId": "graphx-studio",
+            "presetId": "match_score_score-match_home_-1",
+            "variableValues": null
+          },
+          "checksum": "9272958506d6714307b51778352d66c37118560b"
+        },
+        "6": {
+          "type": "preset-reference",
+          "style": {
+            "layers": [
+              {
+                "id": "canvas",
+                "name": "Canvas",
+                "usage": "auto",
+                "type": "canvas",
+                "decoration": {
+                  "value": "default",
+                  "isExpression": false
+                },
+                "showStatusIcons": {
+                  "value": "default",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "box0",
+                "name": "Background",
+                "usage": "auto",
+                "type": "box",
+                "pinnedProperties": [
+                  "color"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "color": {
+                  "value": 1581089,
+                  "isExpression": false
+                },
+                "cornerRadius": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderWidth": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderColor": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderPosition": {
+                  "value": "inside",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "image0",
+                "name": "Image",
+                "usage": "auto",
+                "type": "image",
+                "pinnedProperties": [
+                  "base64Image",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "base64Image": {
+                  "value": null,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fillMode": {
+                  "value": "fit",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "text0",
+                "name": "Text",
+                "usage": "auto",
+                "type": "text",
+                "pinnedProperties": [
+                  "text",
+                  "fontsize",
+                  "fontsizeAllowShrink",
+                  "color",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "text": {
+                  "isExpression": false,
+                  "value": "$(graphx:cue_score-match_team_away)\n$(graphx:cue_score-match_score_away)\n−1"
+                },
+                "color": {
+                  "value": 16777215,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fontsize": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "fontsizeAllowShrink": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "font": {
+                  "value": "companion-sans",
+                  "isExpression": false
+                },
+                "weight": {
+                  "value": "normal",
+                  "isExpression": false
+                },
+                "styles": {
+                  "value": [],
+                  "isExpression": false
+                },
+                "outlineColor": {
+                  "value": 4278190080,
+                  "isExpression": false
+                }
+              }
+            ]
+          },
+          "options": {
+            "stepProgression": "auto",
+            "stepExpression": "",
+            "rotaryActions": false,
+            "canModifyStyleInApis": false,
+            "notes": ""
+          },
+          "feedbacks": [
+            {
+              "type": "feedback",
+              "id": "4lb7A1Oz-yFBzzhsoewvV",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "onAir",
+              "options": {
+                "target": {
+                  "value": "score-match",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "match_score_score-match_away_-1_2",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "match_score_score-match_away_-1_3",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 6568227
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "ubMZgxx4nxi1PFxa6mozf",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "offline",
+              "options": {},
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "match_score_score-match_away_-1_4",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "match_score_score-match_away_-1_5",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 5858403
+                  }
+                }
+              ]
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "type": "action",
+                    "id": "CX5F0KZf8fjc7XXCnmq7L",
+                    "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+                    "definitionId": "score",
+                    "options": {
+                      "target": {
+                        "value": "score-match",
+                        "isExpression": false
+                      },
+                      "side": {
+                        "value": "away",
+                        "isExpression": false
+                      },
+                      "amount": {
+                        "value": -1,
+                        "isExpression": false
+                      },
+                      "liveOnly": {
+                        "value": true,
+                        "isExpression": false
+                      }
+                    },
+                    "upgradeIndex": -1
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          },
+          "localVariables": [],
+          "presetRef": {
+            "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+            "moduleId": "graphx-studio",
+            "presetId": "match_score_score-match_away_-1",
+            "variableValues": null
+          },
+          "checksum": "16daebfe8f7a6dbb3298d4cdede35202e6913aa1"
+        },
+        "7": {
+          "type": "preset-reference",
+          "style": {
+            "layers": [
+              {
+                "id": "canvas",
+                "name": "Canvas",
+                "usage": "auto",
+                "type": "canvas",
+                "decoration": {
+                  "value": "default",
+                  "isExpression": false
+                },
+                "showStatusIcons": {
+                  "value": "default",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "box0",
+                "name": "Background",
+                "usage": "auto",
+                "type": "box",
+                "pinnedProperties": [
+                  "color"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "color": {
+                  "value": 1581089,
+                  "isExpression": false
+                },
+                "cornerRadius": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderWidth": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderColor": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderPosition": {
+                  "value": "inside",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "image0",
+                "name": "Image",
+                "usage": "auto",
+                "type": "image",
+                "pinnedProperties": [
+                  "base64Image",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "base64Image": {
+                  "value": null,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fillMode": {
+                  "value": "fit",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "text0",
+                "name": "Text",
+                "usage": "auto",
+                "type": "text",
+                "pinnedProperties": [
+                  "text",
+                  "fontsize",
+                  "fontsizeAllowShrink",
+                  "color",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "text": {
+                  "isExpression": false,
+                  "value": "$(graphx:cue_score-match_team_away)\n$(graphx:cue_score-match_score_away)\n+1"
+                },
+                "color": {
+                  "value": 16777215,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fontsize": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "fontsizeAllowShrink": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "font": {
+                  "value": "companion-sans",
+                  "isExpression": false
+                },
+                "weight": {
+                  "value": "normal",
+                  "isExpression": false
+                },
+                "styles": {
+                  "value": [],
+                  "isExpression": false
+                },
+                "outlineColor": {
+                  "value": 4278190080,
+                  "isExpression": false
+                }
+              }
+            ]
+          },
+          "options": {
+            "stepProgression": "auto",
+            "stepExpression": "",
+            "rotaryActions": false,
+            "canModifyStyleInApis": false,
+            "notes": ""
+          },
+          "feedbacks": [
+            {
+              "type": "feedback",
+              "id": "KQMSgn100bM2ktkBck4gB",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "onAir",
+              "options": {
+                "target": {
+                  "value": "score-match",
+                  "isExpression": false
+                }
+              },
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "match_score_score-match_away_1_2",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "match_score_score-match_away_1_3",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 2382658
+                  }
+                }
+              ]
+            },
+            {
+              "type": "feedback",
+              "id": "F71Gn6cSQj7e7_QMQd2dU",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "offline",
+              "options": {},
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "match_score_score-match_away_1_4",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "match_score_score-match_away_1_5",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 5858403
+                  }
+                }
+              ]
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "type": "action",
+                    "id": "d2dTg99mzsmFAvIwXaEw0",
+                    "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+                    "definitionId": "score",
+                    "options": {
+                      "target": {
+                        "value": "score-match",
+                        "isExpression": false
+                      },
+                      "side": {
+                        "value": "away",
+                        "isExpression": false
+                      },
+                      "amount": {
+                        "value": 1,
+                        "isExpression": false
+                      },
+                      "liveOnly": {
+                        "value": true,
+                        "isExpression": false
+                      }
+                    },
+                    "upgradeIndex": -1
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          },
+          "localVariables": [],
+          "presetRef": {
+            "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+            "moduleId": "graphx-studio",
+            "presetId": "match_score_score-match_away_1",
+            "variableValues": null
+          },
+          "checksum": "0032d35207a397269967fd28858ccc00f237c01e"
+        }
+      },
+      "2": {
+        "0": {
+          "type": "preset-reference",
+          "style": {
+            "layers": [
+              {
+                "id": "canvas",
+                "name": "Canvas",
+                "usage": "auto",
+                "type": "canvas",
+                "decoration": {
+                  "value": "default",
+                  "isExpression": false
+                },
+                "showStatusIcons": {
+                  "value": "default",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "box0",
+                "name": "Background",
+                "usage": "auto",
+                "type": "box",
+                "pinnedProperties": [
+                  "color"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "color": {
+                  "value": 1581089,
+                  "isExpression": false
+                },
+                "cornerRadius": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderWidth": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderColor": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderPosition": {
+                  "value": "inside",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "image0",
+                "name": "Image",
+                "usage": "auto",
+                "type": "image",
+                "pinnedProperties": [
+                  "base64Image",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "base64Image": {
+                  "value": null,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fillMode": {
+                  "value": "fit",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "text0",
+                "name": "Text",
+                "usage": "auto",
+                "type": "text",
+                "pinnedProperties": [
+                  "text",
+                  "fontsize",
+                  "fontsizeAllowShrink",
+                  "color",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "text": {
+                  "isExpression": false,
+                  "value": "DÉPART / REPRISE\n$(graphx:cue_chrono-match_match_clock_text)"
+                },
+                "color": {
+                  "value": 16777215,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fontsize": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "fontsizeAllowShrink": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "font": {
+                  "value": "companion-sans",
+                  "isExpression": false
+                },
+                "weight": {
+                  "value": "normal",
+                  "isExpression": false
+                },
+                "styles": {
+                  "value": [],
+                  "isExpression": false
+                },
+                "outlineColor": {
+                  "value": 4278190080,
+                  "isExpression": false
+                }
+              }
+            ]
+          },
+          "options": {
+            "stepProgression": "auto",
+            "stepExpression": "",
+            "rotaryActions": false,
+            "canModifyStyleInApis": false,
+            "notes": ""
+          },
+          "feedbacks": [
+            {
+              "type": "feedback",
+              "id": "rzMpw3AQQC0ESyj_OXREF",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "offline",
+              "options": {},
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "watch_chrono-match_start_1",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "watch_chrono-match_start_2",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 5858403
+                  }
+                }
+              ]
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "type": "action",
+                    "id": "WITPcFKbNuciDEFCOVhHr",
+                    "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+                    "definitionId": "stopwatch",
+                    "options": {
+                      "target": {
+                        "value": "chrono-match",
+                        "isExpression": false
+                      },
+                      "operation": {
+                        "value": "start",
+                        "isExpression": false
+                      },
+                      "seconds": {
+                        "value": 0,
+                        "isExpression": false
+                      }
+                    },
+                    "upgradeIndex": -1
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          },
+          "localVariables": [],
+          "presetRef": {
+            "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+            "moduleId": "graphx-studio",
+            "presetId": "watch_chrono-match_start",
+            "variableValues": null
+          },
+          "checksum": "218607671ba3ec3d9c4e3b7bd8ba86c4e24192e1"
+        },
+        "1": {
+          "type": "preset-reference",
+          "style": {
+            "layers": [
+              {
+                "id": "canvas",
+                "name": "Canvas",
+                "usage": "auto",
+                "type": "canvas",
+                "decoration": {
+                  "value": "default",
+                  "isExpression": false
+                },
+                "showStatusIcons": {
+                  "value": "default",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "box0",
+                "name": "Background",
+                "usage": "auto",
+                "type": "box",
+                "pinnedProperties": [
+                  "color"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "color": {
+                  "value": 1581089,
+                  "isExpression": false
+                },
+                "cornerRadius": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderWidth": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderColor": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderPosition": {
+                  "value": "inside",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "image0",
+                "name": "Image",
+                "usage": "auto",
+                "type": "image",
+                "pinnedProperties": [
+                  "base64Image",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "base64Image": {
+                  "value": null,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fillMode": {
+                  "value": "fit",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "text0",
+                "name": "Text",
+                "usage": "auto",
+                "type": "text",
+                "pinnedProperties": [
+                  "text",
+                  "fontsize",
+                  "fontsizeAllowShrink",
+                  "color",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "text": {
+                  "isExpression": false,
+                  "value": "PAUSE\n$(graphx:cue_chrono-match_match_clock_text)"
+                },
+                "color": {
+                  "value": 16777215,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fontsize": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "fontsizeAllowShrink": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "font": {
+                  "value": "companion-sans",
+                  "isExpression": false
+                },
+                "weight": {
+                  "value": "normal",
+                  "isExpression": false
+                },
+                "styles": {
+                  "value": [],
+                  "isExpression": false
+                },
+                "outlineColor": {
+                  "value": 4278190080,
+                  "isExpression": false
+                }
+              }
+            ]
+          },
+          "options": {
+            "stepProgression": "auto",
+            "stepExpression": "",
+            "rotaryActions": false,
+            "canModifyStyleInApis": false,
+            "notes": ""
+          },
+          "feedbacks": [
+            {
+              "type": "feedback",
+              "id": "OZna1sPY7jgibA5kFYA-T",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "offline",
+              "options": {},
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "watch_chrono-match_pause_1",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "watch_chrono-match_pause_2",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 5858403
+                  }
+                }
+              ]
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "type": "action",
+                    "id": "FyoZB9MJ8H59r3phPUM8E",
+                    "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+                    "definitionId": "stopwatch",
+                    "options": {
+                      "target": {
+                        "value": "chrono-match",
+                        "isExpression": false
+                      },
+                      "operation": {
+                        "value": "pause",
+                        "isExpression": false
+                      },
+                      "seconds": {
+                        "value": 0,
+                        "isExpression": false
+                      }
+                    },
+                    "upgradeIndex": -1
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          },
+          "localVariables": [],
+          "presetRef": {
+            "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+            "moduleId": "graphx-studio",
+            "presetId": "watch_chrono-match_pause",
+            "variableValues": null
+          },
+          "checksum": "7d7b8bd12938cf271b6c7276798fa2ea1df4c7b3"
+        },
+        "3": {
+          "type": "preset-reference",
+          "style": {
+            "layers": [
+              {
+                "id": "canvas",
+                "name": "Canvas",
+                "usage": "auto",
+                "type": "canvas",
+                "decoration": {
+                  "value": "default",
+                  "isExpression": false
+                },
+                "showStatusIcons": {
+                  "value": "default",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "box0",
+                "name": "Background",
+                "usage": "auto",
+                "type": "box",
+                "pinnedProperties": [
+                  "color"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "color": {
+                  "value": 1581089,
+                  "isExpression": false
+                },
+                "cornerRadius": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderWidth": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderColor": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderPosition": {
+                  "value": "inside",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "image0",
+                "name": "Image",
+                "usage": "auto",
+                "type": "image",
+                "pinnedProperties": [
+                  "base64Image",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "base64Image": {
+                  "value": null,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fillMode": {
+                  "value": "fit",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "text0",
+                "name": "Text",
+                "usage": "auto",
+                "type": "text",
+                "pinnedProperties": [
+                  "text",
+                  "fontsize",
+                  "fontsizeAllowShrink",
+                  "color",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "text": {
+                  "isExpression": false,
+                  "value": "-10 s\n$(graphx:cue_chrono-match_match_clock_text)"
+                },
+                "color": {
+                  "value": 16777215,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fontsize": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "fontsizeAllowShrink": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "font": {
+                  "value": "companion-sans",
+                  "isExpression": false
+                },
+                "weight": {
+                  "value": "normal",
+                  "isExpression": false
+                },
+                "styles": {
+                  "value": [],
+                  "isExpression": false
+                },
+                "outlineColor": {
+                  "value": 4278190080,
+                  "isExpression": false
+                }
+              }
+            ]
+          },
+          "options": {
+            "stepProgression": "auto",
+            "stepExpression": "",
+            "rotaryActions": false,
+            "canModifyStyleInApis": false,
+            "notes": ""
+          },
+          "feedbacks": [
+            {
+              "type": "feedback",
+              "id": "-vmKscXERUlMmQ6-iPxUg",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "offline",
+              "options": {},
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "watch_chrono-match_-10_1",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "watch_chrono-match_-10_2",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 5858403
+                  }
+                }
+              ]
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "type": "action",
+                    "id": "dTTRLl3ELPL9LMWC7BWxT",
+                    "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+                    "definitionId": "stopwatch",
+                    "options": {
+                      "target": {
+                        "value": "chrono-match",
+                        "isExpression": false
+                      },
+                      "operation": {
+                        "value": "adjust",
+                        "isExpression": false
+                      },
+                      "seconds": {
+                        "value": -10,
+                        "isExpression": false
+                      }
+                    },
+                    "upgradeIndex": -1
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          },
+          "localVariables": [],
+          "presetRef": {
+            "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+            "moduleId": "graphx-studio",
+            "presetId": "watch_chrono-match_-10",
+            "variableValues": null
+          },
+          "checksum": "6f01fff5245b826bc2e6ca4a4df9761c01860236"
+        },
+        "4": {
+          "type": "preset-reference",
+          "style": {
+            "layers": [
+              {
+                "id": "canvas",
+                "name": "Canvas",
+                "usage": "auto",
+                "type": "canvas",
+                "decoration": {
+                  "value": "default",
+                  "isExpression": false
+                },
+                "showStatusIcons": {
+                  "value": "default",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "box0",
+                "name": "Background",
+                "usage": "auto",
+                "type": "box",
+                "pinnedProperties": [
+                  "color"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "color": {
+                  "value": 1581089,
+                  "isExpression": false
+                },
+                "cornerRadius": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderWidth": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderColor": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderPosition": {
+                  "value": "inside",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "image0",
+                "name": "Image",
+                "usage": "auto",
+                "type": "image",
+                "pinnedProperties": [
+                  "base64Image",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "base64Image": {
+                  "value": null,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fillMode": {
+                  "value": "fit",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "text0",
+                "name": "Text",
+                "usage": "auto",
+                "type": "text",
+                "pinnedProperties": [
+                  "text",
+                  "fontsize",
+                  "fontsizeAllowShrink",
+                  "color",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "text": {
+                  "isExpression": false,
+                  "value": "-1 s\n$(graphx:cue_chrono-match_match_clock_text)"
+                },
+                "color": {
+                  "value": 16777215,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fontsize": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "fontsizeAllowShrink": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "font": {
+                  "value": "companion-sans",
+                  "isExpression": false
+                },
+                "weight": {
+                  "value": "normal",
+                  "isExpression": false
+                },
+                "styles": {
+                  "value": [],
+                  "isExpression": false
+                },
+                "outlineColor": {
+                  "value": 4278190080,
+                  "isExpression": false
+                }
+              }
+            ]
+          },
+          "options": {
+            "stepProgression": "auto",
+            "stepExpression": "",
+            "rotaryActions": false,
+            "canModifyStyleInApis": false,
+            "notes": ""
+          },
+          "feedbacks": [
+            {
+              "type": "feedback",
+              "id": "EHuGu7vPwimcg6On8D37a",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "offline",
+              "options": {},
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "watch_chrono-match_-1_1",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "watch_chrono-match_-1_2",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 5858403
+                  }
+                }
+              ]
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "type": "action",
+                    "id": "PNYpe63ucc6W8x7k8Ozjz",
+                    "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+                    "definitionId": "stopwatch",
+                    "options": {
+                      "target": {
+                        "value": "chrono-match",
+                        "isExpression": false
+                      },
+                      "operation": {
+                        "value": "adjust",
+                        "isExpression": false
+                      },
+                      "seconds": {
+                        "value": -1,
+                        "isExpression": false
+                      }
+                    },
+                    "upgradeIndex": -1
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          },
+          "localVariables": [],
+          "presetRef": {
+            "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+            "moduleId": "graphx-studio",
+            "presetId": "watch_chrono-match_-1",
+            "variableValues": null
+          },
+          "checksum": "dcfe4076cc73d8acd28bc6b6e63564c9031eb33f"
+        },
+        "5": {
+          "type": "preset-reference",
+          "style": {
+            "layers": [
+              {
+                "id": "canvas",
+                "name": "Canvas",
+                "usage": "auto",
+                "type": "canvas",
+                "decoration": {
+                  "value": "default",
+                  "isExpression": false
+                },
+                "showStatusIcons": {
+                  "value": "default",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "box0",
+                "name": "Background",
+                "usage": "auto",
+                "type": "box",
+                "pinnedProperties": [
+                  "color"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "color": {
+                  "value": 1581089,
+                  "isExpression": false
+                },
+                "cornerRadius": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderWidth": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderColor": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderPosition": {
+                  "value": "inside",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "image0",
+                "name": "Image",
+                "usage": "auto",
+                "type": "image",
+                "pinnedProperties": [
+                  "base64Image",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "base64Image": {
+                  "value": null,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fillMode": {
+                  "value": "fit",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "text0",
+                "name": "Text",
+                "usage": "auto",
+                "type": "text",
+                "pinnedProperties": [
+                  "text",
+                  "fontsize",
+                  "fontsizeAllowShrink",
+                  "color",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "text": {
+                  "isExpression": false,
+                  "value": "+1 s\n$(graphx:cue_chrono-match_match_clock_text)"
+                },
+                "color": {
+                  "value": 16777215,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fontsize": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "fontsizeAllowShrink": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "font": {
+                  "value": "companion-sans",
+                  "isExpression": false
+                },
+                "weight": {
+                  "value": "normal",
+                  "isExpression": false
+                },
+                "styles": {
+                  "value": [],
+                  "isExpression": false
+                },
+                "outlineColor": {
+                  "value": 4278190080,
+                  "isExpression": false
+                }
+              }
+            ]
+          },
+          "options": {
+            "stepProgression": "auto",
+            "stepExpression": "",
+            "rotaryActions": false,
+            "canModifyStyleInApis": false,
+            "notes": ""
+          },
+          "feedbacks": [
+            {
+              "type": "feedback",
+              "id": "PbEOUFRan3l9tzvYlPdek",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "offline",
+              "options": {},
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "watch_chrono-match_1_1",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "watch_chrono-match_1_2",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 5858403
+                  }
+                }
+              ]
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "type": "action",
+                    "id": "bQNbX62-d5EKmv5Afk9G8",
+                    "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+                    "definitionId": "stopwatch",
+                    "options": {
+                      "target": {
+                        "value": "chrono-match",
+                        "isExpression": false
+                      },
+                      "operation": {
+                        "value": "adjust",
+                        "isExpression": false
+                      },
+                      "seconds": {
+                        "value": 1,
+                        "isExpression": false
+                      }
+                    },
+                    "upgradeIndex": -1
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          },
+          "localVariables": [],
+          "presetRef": {
+            "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+            "moduleId": "graphx-studio",
+            "presetId": "watch_chrono-match_1",
+            "variableValues": null
+          },
+          "checksum": "5eda0c6d6ee5ead53167a816aad03d9944dc7a52"
+        },
+        "6": {
+          "type": "preset-reference",
+          "style": {
+            "layers": [
+              {
+                "id": "canvas",
+                "name": "Canvas",
+                "usage": "auto",
+                "type": "canvas",
+                "decoration": {
+                  "value": "default",
+                  "isExpression": false
+                },
+                "showStatusIcons": {
+                  "value": "default",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "box0",
+                "name": "Background",
+                "usage": "auto",
+                "type": "box",
+                "pinnedProperties": [
+                  "color"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "color": {
+                  "value": 1581089,
+                  "isExpression": false
+                },
+                "cornerRadius": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderWidth": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderColor": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderPosition": {
+                  "value": "inside",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "image0",
+                "name": "Image",
+                "usage": "auto",
+                "type": "image",
+                "pinnedProperties": [
+                  "base64Image",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "base64Image": {
+                  "value": null,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fillMode": {
+                  "value": "fit",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "text0",
+                "name": "Text",
+                "usage": "auto",
+                "type": "text",
+                "pinnedProperties": [
+                  "text",
+                  "fontsize",
+                  "fontsizeAllowShrink",
+                  "color",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "text": {
+                  "isExpression": false,
+                  "value": "+10 s\n$(graphx:cue_chrono-match_match_clock_text)"
+                },
+                "color": {
+                  "value": 16777215,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fontsize": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "fontsizeAllowShrink": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "font": {
+                  "value": "companion-sans",
+                  "isExpression": false
+                },
+                "weight": {
+                  "value": "normal",
+                  "isExpression": false
+                },
+                "styles": {
+                  "value": [],
+                  "isExpression": false
+                },
+                "outlineColor": {
+                  "value": 4278190080,
+                  "isExpression": false
+                }
+              }
+            ]
+          },
+          "options": {
+            "stepProgression": "auto",
+            "stepExpression": "",
+            "rotaryActions": false,
+            "canModifyStyleInApis": false,
+            "notes": ""
+          },
+          "feedbacks": [
+            {
+              "type": "feedback",
+              "id": "KUYf9sPtTcOAuL_t-qYso",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "offline",
+              "options": {},
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "watch_chrono-match_10_1",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "watch_chrono-match_10_2",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 5858403
+                  }
+                }
+              ]
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "type": "action",
+                    "id": "thRGghNoxpuWNgPlt0pZO",
+                    "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+                    "definitionId": "stopwatch",
+                    "options": {
+                      "target": {
+                        "value": "chrono-match",
+                        "isExpression": false
+                      },
+                      "operation": {
+                        "value": "adjust",
+                        "isExpression": false
+                      },
+                      "seconds": {
+                        "value": 10,
+                        "isExpression": false
+                      }
+                    },
+                    "upgradeIndex": -1
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          },
+          "localVariables": [],
+          "presetRef": {
+            "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+            "moduleId": "graphx-studio",
+            "presetId": "watch_chrono-match_10",
+            "variableValues": null
+          },
+          "checksum": "bef8c5c65b0843534916fa47a5d4153229ac8540"
+        }
+      },
+      "3": {
+        "7": {
+          "type": "preset-reference",
+          "style": {
+            "layers": [
+              {
+                "id": "canvas",
+                "name": "Canvas",
+                "usage": "auto",
+                "type": "canvas",
+                "decoration": {
+                  "value": "default",
+                  "isExpression": false
+                },
+                "showStatusIcons": {
+                  "value": "default",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "box0",
+                "name": "Background",
+                "usage": "auto",
+                "type": "box",
+                "pinnedProperties": [
+                  "color"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "color": {
+                  "value": 6568227,
+                  "isExpression": false
+                },
+                "cornerRadius": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderWidth": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderColor": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "borderPosition": {
+                  "value": "inside",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "image0",
+                "name": "Image",
+                "usage": "auto",
+                "type": "image",
+                "pinnedProperties": [
+                  "base64Image",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "base64Image": {
+                  "value": null,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fillMode": {
+                  "value": "fit",
+                  "isExpression": false
+                }
+              },
+              {
+                "id": "text0",
+                "name": "Text",
+                "usage": "auto",
+                "type": "text",
+                "pinnedProperties": [
+                  "text",
+                  "fontsize",
+                  "fontsizeAllowShrink",
+                  "color",
+                  "halign",
+                  "valign"
+                ],
+                "enabled": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "opacity": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "x": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "y": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "width": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "height": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "rotation": {
+                  "value": 0,
+                  "isExpression": false
+                },
+                "text": {
+                  "isExpression": false,
+                  "value": "RAZ\n$(graphx:cue_chrono-match_match_clock_text)"
+                },
+                "color": {
+                  "value": 16777215,
+                  "isExpression": false
+                },
+                "halign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "valign": {
+                  "value": "center",
+                  "isExpression": false
+                },
+                "fontsize": {
+                  "value": 100,
+                  "isExpression": false
+                },
+                "fontsizeAllowShrink": {
+                  "value": true,
+                  "isExpression": false
+                },
+                "font": {
+                  "value": "companion-sans",
+                  "isExpression": false
+                },
+                "weight": {
+                  "value": "normal",
+                  "isExpression": false
+                },
+                "styles": {
+                  "value": [],
+                  "isExpression": false
+                },
+                "outlineColor": {
+                  "value": 4278190080,
+                  "isExpression": false
+                }
+              }
+            ]
+          },
+          "options": {
+            "stepProgression": "auto",
+            "stepExpression": "",
+            "rotaryActions": false,
+            "canModifyStyleInApis": false,
+            "notes": ""
+          },
+          "feedbacks": [
+            {
+              "type": "feedback",
+              "id": "2eFbqJ71-k-7kjgUq1V8n",
+              "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+              "definitionId": "offline",
+              "options": {},
+              "isInverted": {
+                "value": false,
+                "isExpression": false
+              },
+              "upgradeIndex": -1,
+              "styleOverrides": [
+                {
+                  "overrideId": "watch_chrono-match_reset_1",
+                  "elementId": "text0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 1581089
+                  }
+                },
+                {
+                  "overrideId": "watch_chrono-match_reset_2",
+                  "elementId": "box0",
+                  "elementProperty": "color",
+                  "override": {
+                    "isExpression": false,
+                    "value": 5858403
+                  }
+                }
+              ]
+            }
+          ],
+          "steps": {
+            "0": {
+              "action_sets": {
+                "down": [
+                  {
+                    "type": "action",
+                    "id": "vG6NZHKlI9Fg7LIvx6xq_",
+                    "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+                    "definitionId": "stopwatch",
+                    "options": {
+                      "target": {
+                        "value": "chrono-match",
+                        "isExpression": false
+                      },
+                      "operation": {
+                        "value": "reset",
+                        "isExpression": false
+                      },
+                      "seconds": {
+                        "value": 0,
+                        "isExpression": false
+                      }
+                    },
+                    "upgradeIndex": -1
+                  }
+                ],
+                "up": []
+              },
+              "options": {
+                "runWhileHeld": []
+              }
+            }
+          },
+          "localVariables": [],
+          "presetRef": {
+            "connectionId": "kDLjRiNxzvdl-S71gXZ_R",
+            "moduleId": "graphx-studio",
+            "presetId": "watch_chrono-match_reset",
+            "variableValues": null
+          },
+          "checksum": "f63ec88829146562173f9158442a1bcb03e7e0ea"
+        }
+      }
+    },
+    "gridSize": {
+      "minColumn": 0,
+      "maxColumn": 7,
+      "minRow": 0,
+      "maxRow": 3
+    },
+    "pageVariables": []
+  },
+  "instances": {
+    "kDLjRiNxzvdl-S71gXZ_R": {
+      "moduleInstanceType": "connection",
+      "moduleId": "graphx-studio",
+      "moduleVersionId": "0.4.1",
+      "updatePolicy": "stable",
+      "sortOrder": 3,
+      "label": "graphx",
+      "isFirstInit": false,
+      "config": {
+        "port": 4317
+      },
+      "lastUpgradeIndex": -1,
+      "enabled": true
+    }
+  },
+  "connectionCollections": [],
+  "oldPageNumber": 2,
+  "imageLibrary": [],
+  "imageLibraryCollections": []
+}

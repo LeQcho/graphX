@@ -10,6 +10,7 @@ test('preview follows actual first GO, then the armed cue independently of selec
 });
 test('scene thumbnail contains every member and changes when a member changes',()=>{
  const s=createState();act(s,{type:'add',kind:'scene'},0);const scene=s.project.cues.find(c=>c.id===s.selectedId);
+ assert.equal(armedPreview(s),null);
  scene.sceneCueIds=s.project.cues.filter(c=>c.type!=='scene').slice(0,2).map(c=>c.id);
  const p=armedPreview(s);assert.equal(p.id,scene.id);assert.equal(p.cues.length,2);
  s.project.cues[0].title='Member edited';assert.notEqual(armedPreview(s).key,p.key);
