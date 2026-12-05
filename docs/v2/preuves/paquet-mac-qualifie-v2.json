@@ -1,0 +1,40 @@
+{
+  "result": "PASS",
+  "version": "2.0.0-rc.1",
+  "build": "4",
+  "bundleId": "ch.graphx.engine.v2",
+  "engineModules": {
+    "files": 84,
+    "sha256": "a91ce01131adbdf1617293c48956cbc679f96289e460e1cfeaa310aaac229fb3"
+  },
+  "reference": "0.4.2",
+  "fixtureSha256": "1311e78f2f50f3e8961f9d1a31bc14cba5fd7f1e36edfad8243b8706e85ed62f",
+  "graphicsFrameSha256": [
+    "0f919687ec4cc34670b2c0e7c0dfe85748582612a9b1d953662fad9fcb3f8cb6",
+    "2862d193a72a035dfe41bd23e18d4d43d0bdf65cd8fdecec094faf0c9722c263"
+  ],
+  "media": {
+    "1ff32325b76d7b21dce6238f293c140917c4b2003371443d720563ca27e41374.webm": "1ff32325b76d7b21dce6238f293c140917c4b2003371443d720563ca27e41374",
+    "8e79e9593c540bc23c6a8fcc9982d21a47d4806e56c762f7e4b0ff6f5f1d41be.png": "8e79e9593c540bc23c6a8fcc9982d21a47d4806e56c762f7e4b0ff6f5f1d41be"
+  },
+  "firstFrame": {
+    "requestedMs": 505,
+    "heldPtsMs": 480,
+    "stepForwardPtsMs": 520,
+    "stepBackPtsMs": 480
+  },
+  "proResFrames": 25,
+  "exitToObservedTransparentPNGMs": 89,
+  "restartToVerifiedProfileMs": 1657,
+  "hardwareOutputsStarted": false,
+  "checks": [
+    "Cold start, separate profiles and code signatures",
+    "Unprepared GO rejected and physical ATEM disarmed",
+    "Graphics and asset hashes preserved",
+    "Four operator pages in bundle",
+    "Bundled 4444 decoder, native program and full entry/exit",
+    "Complete show exported and restored by the archive CLI inside the bundle",
+    "Original witness restored with 0.4.2",
+    "Edited portable V1 export reopened by 0.4.2"
+  ]
+}

@@ -2,909 +2,981 @@ TAP version 13
 # Subtest: media toggle alternates show and hide; activity pulses only while its media is on air
 ok 1 - media toggle alternates show and hide; activity pulses only while its media is on air
   ---
-  duration_ms: 21.926833
+  duration_ms: 24.234625
   type: 'test'
   ...
 # Subtest: OUT last pulses for its actual on-air target, not an unrelated live cue
 ok 2 - OUT last pulses for its actual on-air target, not an unrelated live cue
   ---
-  duration_ms: 1.638875
+  duration_ms: 1.168042
   type: 'test'
   ...
 # Subtest: late thumbnail cannot overwrite a newly armed cue and disconnect clears the image
 ok 3 - late thumbnail cannot overwrite a newly armed cue and disconnect clears the image
   ---
-  duration_ms: 39.55425
+  duration_ms: 39.238958
   type: 'test'
   ...
 # Subtest: mismatched response key or non-PNG body is never displayed
 ok 4 - mismatched response key or non-PNG body is never displayed
   ---
-  duration_ms: 0.607083
+  duration_ms: 0.885416
   type: 'test'
   ...
 # Subtest: tournament presets operate the on-air match through the Companion client
 ok 5 - tournament presets operate the on-air match through the Companion client
   ---
-  duration_ms: 281.565542
+  duration_ms: 292.094084
   type: 'test'
   ...
 # Subtest: RUN arms selected on first press, follows order and rejects a stale expected cue
 ok 6 - RUN arms selected on first press, follows order and rejects a stale expected cue
   ---
-  duration_ms: 7.03175
+  duration_ms: 2.586917
   type: 'test'
   ...
 # Subtest: graphic toggle targets stable ID after reorder, leaves the next cue alone
 ok 7 - graphic toggle targets stable ID after reorder, leaves the next cue alone
   ---
-  duration_ms: 0.781708
+  duration_ms: 0.853
   type: 'test'
   ...
 # Subtest: duplicate names and removed IDs fail instead of playing a different graphic
 ok 8 - duplicate names and removed IDs fail instead of playing a different graphic
   ---
-  duration_ms: 0.545083
+  duration_ms: 0.348875
   type: 'test'
   ...
 # Subtest: content edits remain in preview unless live update explicitly requested
 ok 9 - content edits remain in preview unless live update explicitly requested
   ---
-  duration_ms: 0.855292
+  duration_ms: 0.337208
   type: 'test'
   ...
 # Subtest: per-layer OUT leaves other layers active
 ok 10 - per-layer OUT leaves other layers active
   ---
-  duration_ms: 0.6715
+  duration_ms: 0.177041
   type: 'test'
   ...
 # Subtest: timer variables hold on pause and score actions update on-air and prepared values
 ok 11 - timer variables hold on pause and score actions update on-air and prepared values
   ---
-  duration_ms: 1.181041
+  duration_ms: 0.683625
   type: 'test'
   ...
 # Subtest: all API 2 presets refer to defined actions, feedbacks and variables
 ok 12 - all API 2 presets refer to defined actions, feedbacks and variables
   ---
-  duration_ms: 15.889167
+  duration_ms: 12.899792
   type: 'test'
   ...
 # Subtest: real SSE follows live changes, rejects offline commands and reconnects without replay
 ok 13 - real SSE follows live changes, rejects offline commands and reconnects without replay
   ---
-  duration_ms: 1648.329583
+  duration_ms: 1733.173167
   type: 'test'
   ...
 # Subtest: a lost mutation response is never retried automatically
 ok 14 - a lost mutation response is never retried automatically
   ---
-  duration_ms: 7.445792
+  duration_ms: 12.596083
   type: 'test'
   ...
 # Subtest: scene toggle, group arm and skip expose the same state as Studio
 ok 15 - scene toggle, group arm and skip expose the same state as Studio
   ---
-  duration_ms: 2.561542
+  duration_ms: 3.385875
   type: 'test'
   ...
 # Subtest: new presets retain existing action IDs and expose loading/error feedback for scenes
 ok 16 - new presets retain existing action IDs and expose loading/error feedback for scenes
   ---
-  duration_ms: 2.372709
+  duration_ms: 3.856458
   type: 'test'
   ...
 # Subtest: first RUN from a skipped selection plays the next eligible cue in one press
 ok 17 - first RUN from a skipped selection plays the next eligible cue in one press
   ---
-  duration_ms: 0.26475
+  duration_ms: 0.904
   type: 'test'
   ...
 # Subtest: static native image stays healthy while render heartbeat advances
 ok 18 - static native image stays healthy while render heartbeat advances
   ---
-  duration_ms: 2.616125
+  duration_ms: 5.790583
   type: 'test'
   ...
 # Subtest: dynamic media pads keep the press target and video controls track the live instance
 ok 19 - dynamic media pads keep the press target and video controls track the live instance
   ---
-  duration_ms: 1.889333
+  duration_ms: 3.853834
   type: 'test'
   ...
 # Subtest: Companion can clear during an in-flight take
 ok 20 - Companion can clear during an in-flight take
   ---
-  duration_ms: 21.901167
+  duration_ms: 22.825166
   type: 'test'
   ...
 # Subtest: Companion and the HTTP operator share the cue generation and first-frame gate
 ok 21 - Companion and the HTTP operator share the cue generation and first-frame gate
   ---
-  duration_ms: 249.556
+  duration_ms: 249.839917
   type: 'test'
   ...
 # Subtest: V1 and offline sessions have no video GO or misleading ready feedback
 ok 22 - V1 and offline sessions have no video GO or misleading ready feedback
   ---
-  duration_ms: 0.281667
+  duration_ms: 0.7185
   type: 'test'
   ...
 # Subtest: mixed rundown GO from Companion keeps the armed row identity, session and epoch
 ok 23 - mixed rundown GO from Companion keeps the armed row identity, session and epoch
   ---
-  duration_ms: 0.188167
+  duration_ms: 0.454916
   type: 'test'
   ...
 # Subtest: preview follows actual first GO, then the armed cue independently of selection
 ok 24 - preview follows actual first GO, then the armed cue independently of selection
   ---
-  duration_ms: 2.981958
+  duration_ms: 4.051917
   type: 'test'
   ...
 # Subtest: scene thumbnail contains every member and changes when a member changes
 ok 25 - scene thumbnail contains every member and changes when a member changes
   ---
-  duration_ms: 1.130417
+  duration_ms: 0.360917
   type: 'test'
   ...
 # Subtest: preview endpoint rejects stale frames and never changes program, transport or output
 ok 26 - preview endpoint rejects stale frames and never changes program, transport or output
   ---
-  duration_ms: 99.152375
+  duration_ms: 98.805375
   type: 'test'
   ...
 # Subtest: rehearsal CUT uses one write across duplicate requests and survives restart
 ok 27 - rehearsal CUT uses one write across duplicate requests and survives restart
   ---
-  duration_ms: 80.368667
+  duration_ms: 120.600292
   type: 'test'
   ...
 # Subtest: missing confirmation keeps durable inhibit; refusal before writing allows a new explicit intention
 ok 28 - missing confirmation keeps durable inhibit; refusal before writing allows a new explicit intention
   ---
-  duration_ms: 164.193375
+  duration_ms: 132.84175
   type: 'test'
   ...
 # Subtest: expired, same-bus or incomplete rehearsal profiles never invoke the SDK
 ok 29 - expired, same-bus or incomplete rehearsal profiles never invoke the SDK
   ---
-  duration_ms: 16.03175
+  duration_ms: 10.606625
   type: 'test'
   ...
 # Subtest: qualified transport verifies presentation callbacks, confirms a single SDK exchange and returns to the current Preview
 ok 30 - qualified transport verifies presentation callbacks, confirms a single SDK exchange and returns to the current Preview
   ---
-  duration_ms: 130.669625
+  duration_ms: 134.72025
   type: 'test'
   ...
 # Subtest: modified capture, mismatched SDI group and stale hardware frame deny physical CUT
 ok 31 - modified capture, mismatched SDI group and stale hardware frame deny physical CUT
   ---
-  duration_ms: 43.332541
+  duration_ms: 78.815083
   type: 'test'
   ...
 # Subtest: qualified end returns once to the live Preview through the normal cover and SDK guards
 ok 32 - qualified end returns once to the live Preview through the normal cover and SDK guards
   ---
-  duration_ms: 237.085541
+  duration_ms: 226.754667
   type: 'test'
   ...
 # Subtest: both the local capture and operator request are required to leave manual return
 ok 33 - both the local capture and operator request are required to leave manual return
   ---
-  duration_ms: 231.711334
+  duration_ms: 262.241416
+  type: 'test'
+  ...
+# Subtest: a pinned or previous destination only narrows the existing qualified CUT to the operator’s Preview
+ok 34 - a pinned or previous destination only narrows the existing qualified CUT to the operator’s Preview
+  ---
+  duration_ms: 198.602833
+  type: 'test'
+  ...
+# Subtest: missing fixed source and panel retarget during coverage both prevent physical CUT
+ok 35 - missing fixed source and panel retarget during coverage both prevent physical CUT
+  ---
+  duration_ms: 103.154833
   type: 'test'
   ...
 # Subtest: manual takeover, pause, or reconnect before the end forfeits the automatic return
-ok 34 - manual takeover, pause, or reconnect before the end forfeits the automatic return
+ok 36 - manual takeover, pause, or reconnect before the end forfeits the automatic return
   ---
-  duration_ms: 481.714709
+  duration_ms: 587.686458
   type: 'test'
   ...
 # Subtest: loss of cover or DSK guard while the automatic return prepares leaves clip held
-ok 35 - loss of cover or DSK guard while the automatic return prepares leaves clip held
+ok 37 - loss of cover or DSK guard while the automatic return prepares leaves clip held
   ---
-  duration_ms: 178.681
+  duration_ms: 184.983917
   type: 'test'
   ...
 # Subtest: a panel round trip between two observer snapshots revokes the arm
-ok 36 - a panel round trip between two observer snapshots revokes the arm
+ok 38 - a panel round trip between two observer snapshots revokes the arm
   ---
-  duration_ms: 2.060875
+  duration_ms: 20.451875
   type: 'test'
   ...
 # Subtest: decoder loss on Program retains SDI, rejects ordinary release and honours explicit shutdown
-ok 37 - decoder loss on Program retains SDI, rejects ordinary release and honours explicit shutdown
+ok 39 - decoder loss on Program retains SDI, rejects ordinary release and honours explicit shutdown
   ---
-  duration_ms: 38.869625
+  duration_ms: 49.252458
   type: 'test'
   ...
 # Subtest: a panel-only take protects Program before any GraphX TAKE, across observer loss and an unrelated mixer
-ok 38 - a panel-only take protects Program before any GraphX TAKE, across observer loss and an unrelated mixer
+ok 40 - a panel-only take protects Program before any GraphX TAKE, across observer loss and an unrelated mixer
   ---
-  duration_ms: 2.251709
+  duration_ms: 14.657
   type: 'test'
   ...
 # Subtest: a reconnect to the same address without a hardware ID cannot prove a return to the same mixer
-ok 39 - a reconnect to the same address without a hardware ID cannot prove a return to the same mixer
+ok 41 - a reconnect to the same address without a hardware ID cannot prove a return to the same mixer
   ---
-  duration_ms: 1.57
+  duration_ms: 19.333
   type: 'test'
   ...
 # Subtest: explicit shutdown releases every physical output even when software mute fails
-ok 40 - explicit shutdown releases every physical output even when software mute fails
+ok 42 - explicit shutdown releases every physical output even when software mute fails
   ---
-  duration_ms: 1.666167
+  duration_ms: 9.971459
   type: 'test'
   ...
 # Subtest: loss during an uncertain CUT preserves the clean image and bounds the frozen graphic cover
-ok 41 - loss during an uncertain CUT preserves the clean image and bounds the frozen graphic cover
+ok 43 - loss during an uncertain CUT preserves the clean image and bounds the frozen graphic cover
   ---
-  duration_ms: 218.740167
+  duration_ms: 264.0475
   type: 'test'
   ...
 # Subtest: a late callback after abort or a takeover never cuts; unknown outcome retains coverage within its calibrated bound
-ok 42 - a late callback after abort or a takeover never cuts; unknown outcome retains coverage within its calibrated bound
+ok 44 - a late callback after abort or a takeover never cuts; unknown outcome retains coverage within its calibrated bound
   ---
-  duration_ms: 259.830083
+  duration_ms: 257.741959
   type: 'test'
   ...
 # Subtest: standby decode and cancellation never acquire the qualified M/E, promotion waits for confirmed return
-ok 43 - standby decode and cancellation never acquire the qualified M/E, promotion waits for confirmed return
+ok 45 - standby decode and cancellation never acquire the qualified M/E, promotion waits for confirmed return
   ---
-  duration_ms: 98.573084
+  duration_ms: 117.147209
   type: 'test'
   ...
 # Subtest: une paire audio différente de la fiche ou une capacité insuffisante garde le CUT désarmé
-ok 44 - une paire audio différente de la fiche ou une capacité insuffisante garde le CUT désarmé
+ok 46 - une paire audio différente de la fiche ou une capacité insuffisante garde le CUT désarmé
   ---
-  duration_ms: 8.442375
+  duration_ms: 7.135834
   type: 'test'
   ...
 # Subtest: external display retains its last Program frame across SSE, decoder and hidden-bitmap losses
-ok 45 - external display retains its last Program frame across SSE, decoder and hidden-bitmap losses
+ok 47 - external display retains its last Program frame across SSE, decoder and hidden-bitmap losses
   ---
-  duration_ms: 13.835
+  duration_ms: 9.58525
   type: 'test'
   ...
 # Subtest: reusable sports scene adds independent copies, updates the live title without restarting the logo, score or clock
-ok 46 - reusable sports scene adds independent copies, updates the live title without restarting the logo, score or clock
+ok 48 - reusable sports scene adds independent copies, updates the live title without restarting the logo, score or clock
   ---
-  duration_ms: 149.202667
+  duration_ms: 165.160334
   type: 'test'
   ...
 # Subtest: exported model carries its PNG to a fresh profile and rejects an invalid package without a partial cue
-ok 47 - exported model carries its PNG to a fresh profile and rejects an invalid package without a partial cue
+ok 49 - exported model carries its PNG to a fresh profile and rejects an invalid package without a partial cue
   ---
-  duration_ms: 106.406958
+  duration_ms: 103.508167
   type: 'test'
   ...
 # Subtest: JSON graphics import validates every typed row before adding the batch
-ok 48 - JSON graphics import validates every typed row before adding the batch
+ok 50 - JSON graphics import validates every typed row before adding the batch
   ---
-  duration_ms: 2.936834
+  duration_ms: 1.748208
   type: 'test'
   ...
 # Subtest: la copie de modèle et le fichier .graphx conservent les animations facultatives
-ok 49 - la copie de modèle et le fichier .graphx conservent les animations facultatives
+ok 51 - la copie de modèle et le fichier .graphx conservent les animations facultatives
   ---
-  duration_ms: 35.834208
+  duration_ms: 57.054625
   type: 'test'
   ...
 # Subtest: one Studio owns a capture and a late output receives its answer
-ok 50 - one Studio owns a capture and a late output receives its answer
+ok 52 - one Studio owns a capture and a late output receives its answer
   ---
-  duration_ms: 2.113583
+  duration_ms: 2.930625
   type: 'test'
   ...
 # Subtest: goal sound trimming removes quiet edges and keeps the whole span between channels
-ok 51 - goal sound trimming removes quiet edges and keeps the whole span between channels
+ok 53 - goal sound trimming removes quiet edges and keeps the whole span between channels
   ---
-  duration_ms: 39.27175
+  duration_ms: 32.2365
   type: 'test'
   ...
 # Subtest: sound trimming keeps audio at the file boundaries and recognizes silent files
-ok 52 - sound trimming keeps audio at the file boundaries and recognizes silent files
+ok 54 - sound trimming keeps audio at the file boundaries and recognizes silent files
   ---
-  duration_ms: 0.250708
+  duration_ms: 0.271709
   type: 'test'
   ...
 # Subtest: manual IN and OUT points apply the same playback length without exceeding the file
-ok 53 - manual IN and OUT points apply the same playback length without exceeding the file
+ok 55 - manual IN and OUT points apply the same playback length without exceeding the file
   ---
-  duration_ms: 0.28375
+  duration_ms: 0.246167
   type: 'test'
   ...
 # Subtest: edits never alter on-air snapshot until explicit update
-ok 54 - edits never alter on-air snapshot until explicit update
+ok 56 - edits never alter on-air snapshot until explicit update
   ---
-  duration_ms: 2.05825
+  duration_ms: 6.584334
   type: 'test'
   ...
 # Subtest: replacing a layer transitions old item; other layers survive
-ok 55 - replacing a layer transitions old item; other layers survive
+ok 57 - replacing a layer transitions old item; other layers survive
   ---
-  duration_ms: 0.667708
+  duration_ms: 0.719958
   type: 'test'
   ...
 # Subtest: automatic out uses scheduled expiry, not polling time
-ok 56 - automatic out uses scheduled expiry, not polling time
+ok 58 - automatic out uses scheduled expiry, not polling time
   ---
-  duration_ms: 0.193166
+  duration_ms: 0.430833
   type: 'test'
   ...
 # Subtest: pause and resume timer preserve remaining time
-ok 57 - pause and resume timer preserve remaining time
+ok 59 - pause and resume timer preserve remaining time
   ---
-  duration_ms: 0.186292
+  duration_ms: 0.3955
   type: 'test'
   ...
 # Subtest: imports sanitize unsafe media paths, bad numeric values and duplicate ids
-ok 58 - imports sanitize unsafe media paths, bad numeric values and duplicate ids
+ok 60 - imports sanitize unsafe media paths, bad numeric values and duplicate ids
   ---
-  duration_ms: 0.210042
+  duration_ms: 0.49375
   type: 'test'
   ...
 # Subtest: ready-made PNG uses full-frame center and keeps empty text
-ok 59 - ready-made PNG uses full-frame center and keeps empty text
+ok 61 - ready-made PNG uses full-frame center and keeps empty text
   ---
-  duration_ms: 0.251167
+  duration_ms: 0.539708
   type: 'test'
   ...
 # Subtest: reload starts transparent even when saved project was on air
-ok 60 - reload starts transparent even when saved project was on air
+ok 62 - reload starts transparent even when saved project was on air
   ---
-  duration_ms: 0.483708
+  duration_ms: 0.667667
   type: 'test'
   ...
 # Subtest: images and logos can be shrunk to 1% while other graphics keep their existing bounds
-ok 61 - images and logos can be shrunk to 1% while other graphics keep their existing bounds
+ok 63 - images and logos can be shrunk to 1% while other graphics keep their existing bounds
   ---
-  duration_ms: 1.804792
+  duration_ms: 3.6985
   type: 'test'
   ...
 # Subtest: les mouvements de données conservent le chrono et la durée de sortie personnalisée
-ok 62 - les mouvements de données conservent le chrono et la durée de sortie personnalisée
+ok 64 - les mouvements de données conservent le chrono et la durée de sortie personnalisée
   ---
-  duration_ms: 0.91075
+  duration_ms: 4.160083
   type: 'test'
   ...
 # Subtest: native Blackmagic negotiation and YUVA pixel contract
-ok 63 - native Blackmagic negotiation and YUVA pixel contract
+ok 65 - native Blackmagic negotiation and YUVA pixel contract
   ---
-  duration_ms: 1033.945
+  duration_ms: 2534.4285
   type: 'test'
   ...
 # Subtest: la trame taguée ne correspond qu’aux octets BGRA attendus; EOF invalide la confirmation
-ok 64 - la trame taguée ne correspond qu’aux octets BGRA attendus; EOF invalide la confirmation
+ok 66 - la trame taguée ne correspond qu’aux octets BGRA attendus; EOF invalide la confirmation
   ---
-  duration_ms: 29.448917
+  duration_ms: 20.815125
   type: 'test'
   ...
 # Subtest: la confirmation de couverture du périphérique expire sans acquittement du SDK
-ok 65 - la confirmation de couverture du périphérique expire sans acquittement du SDK
+ok 67 - la confirmation de couverture du périphérique expire sans acquittement du SDK
   ---
-  duration_ms: 10.691708
+  duration_ms: 11.211958
   type: 'test'
   ...
 # Subtest: un callback de perte ou de retard révoque le marqueur même quand le compteur progresse
-ok 66 - un callback de perte ou de retard révoque le marqueur même quand le compteur progresse
+ok 68 - un callback de perte ou de retard révoque le marqueur même quand le compteur progresse
   ---
-  duration_ms: 0.6165
+  duration_ms: 0.876125
   type: 'test'
   ...
 # Subtest: library HTTP serves immutable asset ranges and refuses GO from absent, stale or counterfeit decoders
-ok 67 - library HTTP serves immutable asset ranges and refuses GO from absent, stale or counterfeit decoders
+ok 69 - library HTTP serves immutable asset ranges and refuses GO from absent, stale or counterfeit decoders
   ---
-  duration_ms: 172.979292
+  duration_ms: 151.328958
   type: 'test'
   ...
 # Subtest: V2 archive restores all assets and playlists into a blank profile; corruption and live restoration leave the catalogue untouched
-ok 68 - V2 archive restores all assets and playlists into a blank profile; corruption and live restoration leave the catalogue untouched
+ok 70 - V2 archive restores all assets and playlists into a blank profile; corruption and live restoration leave the catalogue untouched
   ---
-  duration_ms: 122.742041
+  duration_ms: 150.985583
   type: 'test'
   ...
 # Subtest: catalog metadata, filing and exact relink preserve a duplicated playlist through a portable archive
-ok 69 - catalog metadata, filing and exact relink preserve a duplicated playlist through a portable archive
+ok 71 - catalog metadata, filing and exact relink preserve a duplicated playlist through a portable archive
   ---
-  duration_ms: 97.531166
+  duration_ms: 84.658875
   type: 'test'
   ...
 # Subtest: GO is gated on a held frame for the current decoder, session, generation and IN
-ok 70 - GO is gated on a held frame for the current decoder, session, generation and IN
+ok 72 - GO is gated on a held frame for the current decoder, session, generation and IN
   ---
-  duration_ms: 44.632709
+  duration_ms: 42.374834
   type: 'test'
   ...
 # Subtest: an early GO is not replayed after ready; decoder timeouts and replacement fail closed
-ok 71 - an early GO is not replayed after ready; decoder timeouts and replacement fail closed
+ok 73 - an early GO is not replayed after ready; decoder timeouts and replacement fail closed
   ---
-  duration_ms: 45.66425
+  duration_ms: 55.407959
   type: 'test'
   ...
 # Subtest: playlists persist independently and advance only through another confirmed decoded frame
-ok 72 - playlists persist independently and advance only through another confirmed decoded frame
+ok 74 - playlists persist independently and advance only through another confirmed decoded frame
   ---
-  duration_ms: 39.573875
+  duration_ms: 44.6955
   type: 'test'
   ...
 # Subtest: on-air tally holds the last frame over a configured clear, loop or auto-next
-ok 73 - on-air tally holds the last frame over a configured clear, loop or auto-next
+ok 75 - on-air tally holds the last frame over a configured clear, loop or auto-next
   ---
-  duration_ms: 50.456459
+  duration_ms: 92.192833
   type: 'test'
   ...
 # Subtest: decoder errors on an exposed Program mute the deck and retain its pixels
-ok 74 - decoder errors on an exposed Program mute the deck and retain its pixels
+ok 76 - decoder errors on an exposed Program mute the deck and retain its pixels
   ---
-  duration_ms: 6.650333
+  duration_ms: 7.848167
   type: 'test'
   ...
 # Subtest: stop invalidates automatic loop and missing asset never reaches the decoder
-ok 75 - stop invalidates automatic loop and missing asset never reaches the decoder
+ok 77 - stop invalidates automatic loop and missing asset never reaches the decoder
   ---
-  duration_ms: 15.601208
+  duration_ms: 11.165791
   type: 'test'
   ...
 # Subtest: audio is muted until explicitly routed and resets on device loss
-ok 76 - audio is muted until explicitly routed and resets on device loss
+ok 78 - audio is muted until explicitly routed and resets on device loss
   ---
-  duration_ms: 25.4125
+  duration_ms: 4.829958
   type: 'test'
   ...
 # Subtest: same-length changes after CUE invalidate GO; a cold copy is rehashed before decode
-ok 77 - same-length changes after CUE invalidate GO; a cold copy is rehashed before decode
+ok 79 - same-length changes after CUE invalidate GO; a cold copy is rehashed before decode
   ---
-  duration_ms: 21.509208
+  duration_ms: 11.521792
   type: 'test'
   ...
 # Subtest: a corrupt index recovers its last good playlist and starts idle
-ok 78 - a corrupt index recovers its last good playlist and starts idle
+ok 80 - a corrupt index recovers its last good playlist and starts idle
   ---
-  duration_ms: 30.976292
+  duration_ms: 7.802875
   type: 'test'
   ...
 # Subtest: audio calibration is recalled per destination; PFL is isolated and session-free after restart
-ok 79 - audio calibration is recalled per destination; PFL is isolated and session-free after restart
+ok 81 - audio calibration is recalled per destination; PFL is isolated and session-free after restart
   ---
-  duration_ms: 9.752625
+  duration_ms: 2.594292
   type: 'test'
   ...
 # Subtest: private CUE rejects stale or invalid proofs and leaves the active transport and audio intact
-ok 80 - private CUE rejects stale or invalid proofs and leaves the active transport and audio intact
+ok 82 - private CUE rejects stale or invalid proofs and leaves the active transport and audio intact
   ---
-  duration_ms: 8.470625
+  duration_ms: 4.653042
   type: 'test'
   ...
 # Subtest: promotion rechecks file identity and refuses a late GO when routing changed after adoption
-ok 81 - promotion rechecks file identity and refuses a late GO when routing changed after adoption
+ok 83 - promotion rechecks file identity and refuses a late GO when routing changed after adoption
   ---
-  duration_ms: 8.705709
+  duration_ms: 29.883125
   type: 'test'
   ...
 # Subtest: la paire audio suit le matériel déclaré et les crêtes restent lisibles après le Stop
-ok 82 - la paire audio suit le matériel déclaré et les crêtes restent lisibles après le Stop
+ok 84 - la paire audio suit le matériel déclaré et les crêtes restent lisibles après le Stop
   ---
-  duration_ms: 14.123916
+  duration_ms: 17.47375
   type: 'test'
   ...
 # Subtest: clean SDI keeps the scheduled picture over decoder reload and flushes embedded PCM on transport changes
-ok 83 - clean SDI keeps the scheduled picture over decoder reload and flushes embedded PCM on transport changes
+ok 85 - clean SDI keeps the scheduled picture over decoder reload and flushes embedded PCM on transport changes
   ---
-  duration_ms: 10.662333
+  duration_ms: 14.484625
   type: 'test'
   ...
 # Subtest: la simulation refuse GO prématuré, respecte Preview courant et ne rejoue jamais le CUT
-ok 84 - la simulation refuse GO prématuré, respecte Preview courant et ne rejoue jamais le CUT
+ok 86 - la simulation refuse GO prématuré, respecte Preview courant et ne rejoue jamais le CUT
   ---
-  duration_ms: 16.213209
+  duration_ms: 19.452875
   type: 'test'
   ...
 # Subtest: la perte du mélangeur, la reprise manuelle et un ancien callback annulent le CUT
-ok 85 - la perte du mélangeur, la reprise manuelle et un ancien callback annulent le CUT
+ok 87 - la perte du mélangeur, la reprise manuelle et un ancien callback annulent le CUT
   ---
-  duration_ms: 6.080167
+  duration_ms: 6.080458
+  type: 'test'
+  ...
+# Subtest: la source précédente et la source prédéfinie exigent le Preview opérateur, y compris pendant le stinger
+ok 88 - la source précédente et la source prédéfinie exigent le Preview opérateur, y compris pendant le stinger
+  ---
+  duration_ms: 23.3665
+  type: 'test'
+  ...
+# Subtest: une fin automatique avec la mauvaise destination demande un GO manuel même après correction du Preview
+ok 89 - une fin automatique avec la mauvaise destination demande un GO manuel même après correction du Preview
+  ---
+  duration_ms: 237.837875
+  type: 'test'
+  ...
+# Subtest: profils anciens et nouveaux gardent un retour explicite et redémarrent hors antenne
+ok 90 - profils anciens et nouveaux gardent un retour explicite et redémarrent hors antenne
+  ---
+  duration_ms: 9.787625
   type: 'test'
   ...
 # Subtest: la composition B attend la couverture et les pixels du clip avant de révéler le programme
-ok 86 - la composition B attend la couverture et les pixels du clip avant de révéler le programme
+ok 91 - la composition B attend la couverture et les pixels du clip avant de révéler le programme
   ---
-  duration_ms: 3.281
+  duration_ms: 3.855917
   type: 'test'
   ...
 # Subtest: une nouvelle session reprend le profil sauvegardé avec sorties et automatisme désarmés
-ok 87 - une nouvelle session reprend le profil sauvegardé avec sorties et automatisme désarmés
+ok 92 - une nouvelle session reprend le profil sauvegardé avec sorties et automatisme désarmés
   ---
-  duration_ms: 3.605084
+  duration_ms: 5.10925
   type: 'test'
   ...
 # Subtest: les politiques en Split ciblent les instances à l’entrée et laissent les interventions de régie intactes
-ok 88 - les politiques en Split ciblent les instances à l’entrée et laissent les interventions de régie intactes
+ok 93 - les politiques en Split ciblent les instances à l’entrée et laissent les interventions de régie intactes
   ---
-  duration_ms: 6.725417
+  duration_ms: 15.173916
   type: 'test'
   ...
 # Subtest: tournament project loads, concurrent goals survive export and stale controls cannot score the next match
-ok 89 - tournament project loads, concurrent goals survive export and stale controls cannot score the next match
+ok 94 - tournament project loads, concurrent goals survive export and stale controls cannot score the next match
   ---
-  duration_ms: 130.874208
+  duration_ms: 141.943792
   type: 'test'
   ...
 # Subtest: emergency clear interrupts preparation and invalidates earlier takes without waiting for the renderer
-ok 90 - emergency clear interrupts preparation and invalidates earlier takes without waiting for the renderer
+ok 95 - emergency clear interrupts preparation and invalidates earlier takes without waiting for the renderer
   ---
-  duration_ms: 26.231708
+  duration_ms: 18.459708
   type: 'test'
   ...
 # Subtest: live import is atomic, preserves the armed cue and reserves stable media slots
-ok 91 - live import is atomic, preserves the armed cue and reserves stable media slots
+ok 96 - live import is atomic, preserves the armed cue and reserves stable media slots
   ---
-  duration_ms: 32.02625
+  duration_ms: 59.098042
   type: 'test'
   ...
 # Subtest: SDI health distinguishes missing stats from a stalled completion counter
-ok 92 - SDI health distinguishes missing stats from a stalled completion counter
+ok 97 - SDI health distinguishes missing stats from a stalled completion counter
   ---
-  duration_ms: 0.292292
+  duration_ms: 19.55825
   type: 'test'
   ...
 # Subtest: native prepare failure preserves on-air snapshot and the next pointer
-ok 93 - native prepare failure preserves on-air snapshot and the next pointer
+ok 98 - native prepare failure preserves on-air snapshot and the next pointer
   ---
-  duration_ms: 94.290292
+  duration_ms: 82.484458
   type: 'test'
   ...
 # Subtest: concurrent duplicate request IDs execute once; stale advance never skips a cue
-ok 94 - concurrent duplicate request IDs execute once; stale advance never skips a cue
+ok 99 - concurrent duplicate request IDs execute once; stale advance never skips a cue
   ---
-  duration_ms: 22.727667
+  duration_ms: 24.037334
   type: 'test'
   ...
 # Subtest: missing media is rejected before GO and incomplete native ack is not ready
-ok 95 - missing media is rejected before GO and incomplete native ack is not ready
+ok 100 - missing media is rejected before GO and incomplete native ack is not ready
   ---
-  duration_ms: 15.192792
+  duration_ms: 8.568709
   type: 'test'
   ...
 # Subtest: binary archive over 40 MiB roundtrips into a fresh data directory and detects corruption
-ok 96 - binary archive over 40 MiB roundtrips into a fresh data directory and detects corruption
+ok 101 - binary archive over 40 MiB roundtrips into a fresh data directory and detects corruption
   ---
-  duration_ms: 436.497208
+  duration_ms: 896.837417
   type: 'test'
   ...
 # Subtest: dated backups are listed, restore offline, and never replace an active program
-ok 97 - dated backups are listed, restore offline, and never replace an active program
+ok 102 - dated backups are listed, restore offline, and never replace an active program
   ---
-  duration_ms: 8.970083
+  duration_ms: 149.128208
+  type: 'test'
+  ...
+# Subtest: mixed automation starts with a manual GO, observes row times and manual barriers, and skips notes and muted rows
+ok 103 - mixed automation starts with a manual GO, observes row times and manual barriers, and skips notes and muted rows
+  ---
+  duration_ms: 258.230208
+  type: 'test'
+  ...
+# Subtest: connection loss, lease expiry and reconnect never repeat an armed GO; HOLD and Stop preempt without automatic resume
+ok 104 - connection loss, lease expiry and reconnect never repeat an armed GO; HOLD and Stop preempt without automatic resume
+  ---
+  duration_ms: 3191.11775
+  type: 'test'
+  ...
+# Subtest: a pending clip waits for a new frame and for actual decoder end; pause from another surface wins
+ok 105 - a pending clip waits for a new frame and for actual decoder end; pause from another surface wins
+  ---
+  duration_ms: 67.137
+  type: 'test'
+  ...
+# Subtest: manual graphic takeover, loss of project identity and a blocking duration stop further actions
+ok 106 - manual graphic takeover, loss of project identity and a blocking duration stop further actions
+  ---
+  duration_ms: 14.430875
+  type: 'test'
+  ...
+# Subtest: HOLD cancels a graphic preparing asynchronously before it can reach program
+ok 107 - HOLD cancels a graphic preparing asynchronously before it can reach program
+  ---
+  duration_ms: 25.906417
+  type: 'test'
+  ...
+# Subtest: a previously opened console route must be muted before an automatic run, meter-only routing remains available
+ok 108 - a previously opened console route must be muted before an automatic run, meter-only routing remains available
+  ---
+  duration_ms: 7.613291
+  type: 'test'
+  ...
+# Subtest: a live score correction returns an automated score graphic to manual control
+ok 109 - a live score correction returns an automated score graphic to manual control
+  ---
+  duration_ms: 8.797583
   type: 'test'
   ...
 # Subtest: mixed rundown keeps stable targets, rejects edits after arming and persists only drafts
-ok 98 - mixed rundown keeps stable targets, rejects edits after arming and persists only drafts
+ok 110 - mixed rundown keeps stable targets, rejects edits after arming and persists only drafts
   ---
-  duration_ms: 87.086666
+  duration_ms: 59.2235
   type: 'test'
   ...
 # Subtest: mixed video GO requires real target generation and first-frame ACK; re-cue from another surface disarms it logically
-ok 99 - mixed video GO requires real target generation and first-frame ACK; re-cue from another surface disarms it logically
+ok 111 - mixed video GO requires real target generation and first-frame ACK; re-cue from another surface disarms it logically
   ---
-  duration_ms: 71.620583
+  duration_ms: 90.456291
   type: 'test'
   ...
 # Subtest: mixed transition tops delegate both stingers to the switcher, revoke a pending take and return via current Preview
-ok 100 - mixed transition tops delegate both stingers to the switcher, revoke a pending take and return via current Preview
+ok 112 - mixed transition tops delegate both stingers to the switcher, revoke a pending take and return via current Preview
   ---
-  duration_ms: 69.010916
+  duration_ms: 97.359375
   type: 'test'
   ...
 # Subtest: groups move as blocks; audio uses the chosen output, local marks and the hold clock never start a clip
-ok 101 - groups move as blocks; audio uses the chosen output, local marks and the hold clock never start a clip
+ok 113 - groups move as blocks; audio uses the chosen output, local marks and the hold clock never start a clip
   ---
-  duration_ms: 49.805584
+  duration_ms: 64.356709
   type: 'test'
   ...
 # Subtest: dragging a live cue preserves its on-air snapshot, selection and armed cue
-ok 102 - dragging a live cue preserves its on-air snapshot, selection and armed cue
+ok 114 - dragging a live cue preserves its on-air snapshot, selection and armed cue
   ---
-  duration_ms: 5.726125
+  duration_ms: 6.067667
   type: 'test'
   ...
 # Subtest: reordering before an earlier or later item is based on stable cue IDs
-ok 103 - reordering before an earlier or later item is based on stable cue IDs
+ok 115 - reordering before an earlier or later item is based on stable cue IDs
   ---
-  duration_ms: 0.72025
+  duration_ms: 0.556125
   type: 'test'
   ...
 # Subtest: invalid reorder destination leaves the entire state unchanged
-ok 104 - invalid reorder destination leaves the entire state unchanged
+ok 116 - invalid reorder destination leaves the entire state unchanged
   ---
-  duration_ms: 0.73725
+  duration_ms: 1.27375
   type: 'test'
   ...
 # Subtest: browsing the rundown does not replace the cue armed for sequential playback
-ok 105 - browsing the rundown does not replace the cue armed for sequential playback
+ok 117 - browsing the rundown does not replace the cue armed for sequential playback
   ---
-  duration_ms: 0.490334
+  duration_ms: 0.228334
   type: 'test'
   ...
 # Subtest: advance follows the current order after moving the armed cue
-ok 106 - advance follows the current order after moving the armed cue
+ok 118 - advance follows the current order after moving the armed cue
   ---
-  duration_ms: 0.663875
+  duration_ms: 0.694792
   type: 'test'
   ...
 # Subtest: last cue plays once; advancing at the end cannot silently replay it
-ok 107 - last cue plays once; advancing at the end cannot silently replay it
+ok 119 - last cue plays once; advancing at the end cannot silently replay it
   ---
-  duration_ms: 0.364791
+  duration_ms: 1.549125
   type: 'test'
   ...
 # Subtest: sequential playback is rejected while follow mode is disabled
-ok 108 - sequential playback is rejected while follow mode is disabled
+ok 120 - sequential playback is rejected while follow mode is disabled
   ---
-  duration_ms: 0.201208
+  duration_ms: 0.232667
   type: 'test'
   ...
 # Subtest: removing the armed cue arms its successor; removing the last reaches the end
-ok 109 - removing the armed cue arms its successor; removing the last reaches the end
+ok 121 - removing the armed cue arms its successor; removing the last reaches the end
   ---
-  duration_ms: 0.670458
+  duration_ms: 0.731667
   type: 'test'
   ...
 # Subtest: show clock accumulates running intervals only and resets without changing program
-ok 110 - show clock accumulates running intervals only and resets without changing program
+ok 122 - show clock accumulates running intervals only and resets without changing program
   ---
-  duration_ms: 0.969875
+  duration_ms: 0.334792
   type: 'test'
   ...
 # Subtest: older projects load with optional timecode markers and restart with clock paused
-ok 111 - older projects load with optional timecode markers and restart with clock paused
+ok 123 - older projects load with optional timecode markers and restart with clock paused
   ---
-  duration_ms: 1.16325
+  duration_ms: 1.239792
   type: 'test'
   ...
 # Subtest: stale advance expectation is rejected before program or playhead changes
-ok 112 - stale advance expectation is rejected before program or playhead changes
+ok 124 - stale advance expectation is rejected before program or playhead changes
   ---
-  duration_ms: 0.771834
+  duration_ms: 0.723917
   type: 'test'
   ...
 # Subtest: selection follows the playhead only when it was on the armed cue
-ok 113 - selection follows the playhead only when it was on the armed cue
+ok 125 - selection follows the playhead only when it was on the armed cue
   ---
-  duration_ms: 0.175
+  duration_ms: 0.616875
   type: 'test'
   ...
 # Subtest: invalid imported cue IDs are regenerated before initial selection and arming
-ok 114 - invalid imported cue IDs are regenerated before initial selection and arming
+ok 126 - invalid imported cue IDs are regenerated before initial selection and arming
   ---
-  duration_ms: 0.160208
+  duration_ms: 0.395292
   type: 'test'
   ...
 # Subtest: timecode roundtrips frame, second, minute and hour boundaries at every supported rate
-ok 115 - timecode roundtrips frame, second, minute and hour boundaries at every supported rate
+ok 127 - timecode roundtrips frame, second, minute and hour boundaries at every supported rate
   ---
-  duration_ms: 2.330208
+  duration_ms: 0.846458
   type: 'test'
   ...
 # Subtest: timecode rejects malformed and out-of-range markers while allowing an empty marker
-ok 116 - timecode rejects malformed and out-of-range markers while allowing an empty marker
+ok 128 - timecode rejects malformed and out-of-range markers while allowing an empty marker
   ---
-  duration_ms: 0.232458
+  duration_ms: 0.489209
   type: 'test'
   ...
 # Subtest: elapsed clock interpolates running time and holds when paused
-ok 117 - elapsed clock interpolates running time and holds when paused
+ok 129 - elapsed clock interpolates running time and holds when paused
   ---
-  duration_ms: 0.109708
+  duration_ms: 0.119833
   type: 'test'
   ...
 # Subtest: match stopwatch waits for kickoff, counts only playing time and survives edits and covers
-ok 118 - match stopwatch waits for kickoff, counts only playing time and survives edits and covers
+ok 130 - match stopwatch waits for kickoff, counts only playing time and survives edits and covers
   ---
-  duration_ms: 0.866708
+  duration_ms: 1.106334
   type: 'test'
   ...
 # Subtest: prepared match times survive a project round trip and each countdown run has one buzzer
-ok 119 - prepared match times survive a project round trip and each countdown run has one buzzer
+ok 131 - prepared match times survive a project round trip and each countdown run has one buzzer
   ---
-  duration_ms: 1.11775
+  duration_ms: 1.592625
   type: 'test'
   ...
 # Subtest: manual GO updates the last sent cue without moving the sequential playhead
-ok 120 - manual GO updates the last sent cue without moving the sequential playhead
+ok 132 - manual GO updates the last sent cue without moving the sequential playhead
   ---
-  duration_ms: 0.612334
+  duration_ms: 1.581583
   type: 'test'
   ...
 # Subtest: Companion score changes are atomic, bounded, and update the matching on-air score
-ok 121 - Companion score changes are atomic, bounded, and update the matching on-air score
+ok 133 - Companion score changes are atomic, bounded, and update the matching on-air score
   ---
-  duration_ms: 0.206375
+  duration_ms: 0.697125
   type: 'test'
   ...
 # Subtest: Companion timer adjustment preserves pause and never goes below zero
-ok 122 - Companion timer adjustment preserves pause and never goes below zero
+ok 134 - Companion timer adjustment preserves pause and never goes below zero
   ---
-  duration_ms: 0.165333
+  duration_ms: 0.387166
   type: 'test'
   ...
 # Subtest: project with PNG survives export, fresh import and reload
-ok 123 - project with PNG survives export, fresh import and reload
+ok 135 - project with PNG survives export, fresh import and reload
   ---
-  duration_ms: 113.963292
+  duration_ms: 128.548667
   type: 'test'
   ...
 # Subtest: cross-site mutation and DNS rebinding are rejected
-ok 124 - cross-site mutation and DNS rebinding are rejected
+ok 136 - cross-site mutation and DNS rebinding are rejected
   ---
-  duration_ms: 17.985834
+  duration_ms: 14.266583
   type: 'test'
   ...
 # Subtest: cannot replace project on air or change settings during SDI output
-ok 125 - cannot replace project on air or change settings during SDI output
+ok 137 - cannot replace project on air or change settings during SDI output
   ---
-  duration_ms: 21.451791
+  duration_ms: 21.553334
   type: 'test'
   ...
 # Subtest: non-image uploads rejected, static path traversal blocked
-ok 126 - non-image uploads rejected, static path traversal blocked
+ok 138 - non-image uploads rejected, static path traversal blocked
   ---
-  duration_ms: 11.2315
+  duration_ms: 19.843292
   type: 'test'
   ...
 # Subtest: OBS page is accessible and a new output subscriber joins the current program without changing SDI
-ok 127 - OBS page is accessible and a new output subscriber joins the current program without changing SDI
+ok 139 - OBS page is accessible and a new output subscriber joins the current program without changing SDI
   ---
-  duration_ms: 18.52575
+  duration_ms: 15.003667
   type: 'test'
   ...
 # Subtest: complete show restores real V1 media, playout, templates and mixed rows on an isolated idle profile
-ok 128 - complete show restores real V1 media, playout, templates and mixed rows on an isolated idle profile
+ok 140 - complete show restores real V1 media, playout, templates and mixed rows on an isolated idle profile
   ---
-  duration_ms: 161.743625
+  duration_ms: 184.177708
   type: 'test'
   ...
 # Subtest: damaged show and occupied destination preserve existing user data and leave no partial restore
-ok 129 - damaged show and occupied destination preserve existing user data and leave no partial restore
+ok 141 - damaged show and occupied destination preserve existing user data and leave no partial restore
   ---
-  duration_ms: 39.34175
+  duration_ms: 86.171917
   type: 'test'
   ...
 # Subtest: une règle de clip peut désactiver la transition de playlist indépendamment du retour
-ok 130 - une règle de clip peut désactiver la transition de playlist indépendamment du retour
+ok 142 - une règle de clip peut désactiver la transition de playlist indépendamment du retour
   ---
-  duration_ms: 2.821625
+  duration_ms: 3.128416
   type: 'test'
   ...
 # Subtest: bornes de stinger, identifiants, édition périmée et ancien format
-ok 131 - bornes de stinger, identifiants, édition périmée et ancien format
+ok 143 - bornes de stinger, identifiants, édition périmée et ancien format
   ---
-  duration_ms: 1.161416
+  duration_ms: 1.433792
   type: 'test'
   ...
 # Subtest: published V1 fixtures, media and Companion pages match their frozen bytes
-ok 132 - published V1 fixtures, media and Companion pages match their frozen bytes
+ok 144 - published V1 fixtures, media and Companion pages match their frozen bytes
   ---
-  duration_ms: 14.780792
+  duration_ms: 13.167542
   type: 'test'
   ...
 # Subtest: V1 normalized project and initial transport match the reference: Première lumière
-ok 133 - V1 normalized project and initial transport match the reference: Première lumière
+ok 145 - V1 normalized project and initial transport match the reference: Première lumière
   ---
-  duration_ms: 3.552166
+  duration_ms: 2.805667
   type: 'test'
   ...
 # Subtest: V1 normalized project and initial transport match the reference: Tournoi de baby-foot
-ok 134 - V1 normalized project and initial transport match the reference: Tournoi de baby-foot
+ok 146 - V1 normalized project and initial transport match the reference: Tournoi de baby-foot
   ---
-  duration_ms: 1.03375
+  duration_ms: 1.469833
   type: 'test'
   ...
 # Subtest: V1 normalized project and initial transport match the reference: Régie — médias partagés
-ok 135 - V1 normalized project and initial transport match the reference: Régie — médias partagés
+ok 147 - V1 normalized project and initial transport match the reference: Régie — médias partagés
   ---
-  duration_ms: 13.666416
+  duration_ms: 20.655708
   type: 'test'
   ...
 # Subtest: V1 normalized project and initial transport match the reference: Régie — 250 repères
-ok 136 - V1 normalized project and initial transport match the reference: Régie — 250 repères
+ok 148 - V1 normalized project and initial transport match the reference: Régie — 250 repères
   ---
-  duration_ms: 4.808833
+  duration_ms: 32.451125
   type: 'test'
   ...
 # Subtest: the 250-cue reference refuses an extra cue without changing the rundown
-ok 137 - the 250-cue reference refuses an extra cue without changing the rundown
+ok 149 - the 250-cue reference refuses an extra cue without changing the rundown
   ---
-  duration_ms: 6.605208
+  duration_ms: 9.872833
   type: 'test'
   ...
 # Subtest: V1 refuses nested and dangling scene targets while the valid title stays live
-ok 138 - V1 refuses nested and dangling scene targets while the valid title stays live
+ok 150 - V1 refuses nested and dangling scene targets while the valid title stays live
   ---
-  duration_ms: 1.253667
+  duration_ms: 1.996166
   type: 'test'
   ...
 # Subtest: a project with a missing media file cannot export a portable archive
-ok 139 - a project with a missing media file cannot export a portable archive
+ok 151 - a project with a missing media file cannot export a portable archive
   ---
-  duration_ms: 2.719375
+  duration_ms: 4.498292
   type: 'test'
   ...
 # Subtest: video playback keeps remaining time through pause and expires without removing other layers
-ok 140 - video playback keeps remaining time through pause and expires without removing other layers
+ok 152 - video playback keeps remaining time through pause and expires without removing other layers
   ---
-  duration_ms: 4.24825
+  duration_ms: 5.350042
   type: 'test'
   ...
 # Subtest: WebM streaming, byte ranges and portable archives preserve the media and duration
-ok 141 - WebM streaming, byte ranges and portable archives preserve the media and duration
+ok 153 - WebM streaming, byte ranges and portable archives preserve the media and duration
   ---
-  duration_ms: 84.550667
+  duration_ms: 130.892917
   type: 'test'
   ...
 # Subtest: scene launches all members atomically and out does not remove unrelated layers
-ok 142 - scene launches all members atomically and out does not remove unrelated layers
+ok 154 - scene launches all members atomically and out does not remove unrelated layers
   ---
-  duration_ms: 2.224291
+  duration_ms: 8.428958
   type: 'test'
   ...
 # Subtest: invalid scene cannot partly replace the program
-ok 143 - invalid scene cannot partly replace the program
+ok 155 - invalid scene cannot partly replace the program
   ---
-  duration_ms: 2.359166
+  duration_ms: 3.972375
   type: 'test'
   ...
 # Subtest: scene update preserves live layers and rejects changed membership
-ok 144 - scene update preserves live layers and rejects changed membership
+ok 156 - scene update preserves live layers and rejects changed membership
   ---
-  duration_ms: 1.288666
+  duration_ms: 0.969958
   type: 'test'
   ...
 # Subtest: follow skips notes and skipped cues; group arm finds the first playable member
-ok 145 - follow skips notes and skipped cues; group arm finds the first playable member
+ok 157 - follow skips notes and skipped cues; group arm finds the first playable member
   ---
-  duration_ms: 0.458333
+  duration_ms: 1.202458
   type: 'test'
   ...
 # Subtest: undo coalesces slider edits and preserves program, settings, clock and end of rundown
-ok 146 - undo coalesces slider edits and preserves program, settings, clock and end of rundown
+ok 158 - undo coalesces slider edits and preserves program, settings, clock and end of rundown
   ---
-  duration_ms: 0.580333
+  duration_ms: 3.039583
   type: 'test'
   ...
 # Subtest: deleted live cue remains independently removable by instance
-ok 147 - deleted live cue remains independently removable by instance
+ok 159 - deleted live cue remains independently removable by instance
   ---
-  duration_ms: 0.246042
+  duration_ms: 2.464083
   type: 'test'
   ...
 # Subtest: batch import is atomic and applying a group theme does not alter the program
-ok 148 - batch import is atomic and applying a group theme does not alter the program
+ok 160 - batch import is atomic and applying a group theme does not alter the program
   ---
-  duration_ms: 0.541333
+  duration_ms: 1.676083
   type: 'test'
   ...
 # Subtest: show clock ignores wall clock changes after initialization
-ok 149 - show clock ignores wall clock changes after initialization
+ok 161 - show clock ignores wall clock changes after initialization
   ---
-  duration_ms: 0.090083
+  duration_ms: 0.108167
   type: 'test'
   ...
 # Subtest: CSV accepts quoted delimiters, multiline notes, BOM and rejects partial invalid imports
-ok 150 - CSV accepts quoted delimiters, multiline notes, BOM and rejects partial invalid imports
+ok 162 - CSV accepts quoted delimiters, multiline notes, BOM and rejects partial invalid imports
   ---
-  duration_ms: 3.737667
+  duration_ms: 3.195459
   type: 'test'
   ...
-1..150
-# tests 150
+1..162
+# tests 162
 # suites 0
-# pass 150
+# pass 162
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 2035.549542
+# duration_ms 4139.709208

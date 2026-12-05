@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-05T22:18:26.316Z",
+  "date": "2026-12-05T22:35:17.185Z",
   "result": "PASS",
   "checks": [
     "Transparent startup: full HD, alpha zero.",
@@ -58,11 +58,11 @@
   ],
   "renderUnderFourLayers": {
     "fps": 50,
-    "frames": 908,
+    "frames": 906,
     "width": 1920,
     "height": 1080,
-    "lastPaint": 1796509088076.5127,
-    "lastTick": 1796509088072.7556
+    "lastPaint": 1796510097906.213,
+    "lastTick": 1796510097760.788
   },
   "hardware": {
     "driver": true,

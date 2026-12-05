@@ -1,0 +1,9 @@
+{
+  "result": "PASS",
+  "electron": "45.1.0",
+  "checks": [
+    "Le rechargement du poste révoque le premier armement. Le moteur reste au repos.",
+    "Le premier GO manuel lance le repère. Après les 450 ms prévues, la préparation graphique dure 3,4 s. Le poste confirme sa présence et le GO aboutit.",
+    "Le top audio demande un GO manuel et le programme reste muet. Le graphique actif interdit tout nouvel armement automatique."
+  ]
+}

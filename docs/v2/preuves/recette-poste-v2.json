@@ -2,6 +2,7 @@
   "result": "PASS",
   "application": "Electron 45.1.0",
   "checks": [
+    "Régie en mode C. Destination prédéfinie entrée 7 enregistrée, affichée et retrouvée après rechargement.",
     "Lanceur macOS → Studio. Les liens Régie, Conducteur mixte et Lecteur vidéo ouvrent leur poste.",
     "Import et ajout à la playlist depuis le Studio sans préparation ni diffusion.",
     "Source MP4 analysée et vignette privée, dossier et catégorie enregistrés, playlist dupliquée sans armer le GO.",

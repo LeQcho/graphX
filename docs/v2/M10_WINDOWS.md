@@ -2,12 +2,12 @@
 
 Le kit Windows contient le lanceur WinForms, le runtime Windows de Node.js 22.23.4, la page Companion XL, le module GraphX 2.0.0 et le tournoi de démonstration. La fenêtre **GraphX 2 · Moteur Windows** démarre le serveur et ouvre le Studio dans le navigateur par défaut. **Fichiers du tournoi** donne accès aux exemples et aux fichiers Companion. Le moteur Windows sert les graphiques et la page OBS. Le GO du lecteur indépendant requiert le décodeur de l’application macOS.
 
-Le kit ZIP fait 33 295 297 octets. Après transfert, vérifier son empreinte avec `Get-FileHash .\GraphX-2.0.0-rc.1-Windows-x64.zip -Algorithm SHA256` dans PowerShell, puis extraire le kit et ouvrir le lanceur.
+Le kit ZIP fait 33 301 453 octets. Après transfert, vérifier son empreinte avec `Get-FileHash .\GraphX-2.0.0-rc.1-Windows-x64.zip -Algorithm SHA256` dans PowerShell, puis extraire le kit et ouvrir le lanceur.
 
 | Fichier | SHA-256 |
 | --- | --- |
-| `GraphX-2.0.0-rc.1-Windows-x64.zip` | `f8a572d69743494bd3fc9aacc290f13c9265a6679a82752f0eddf82f4c1396da` |
-| `GraphX-2.0.0-rc.1-Windows-x64.exe` | `206331f28ff8725543d848507fa61d57a3b9c7a973295de8ffe12ab48ed1f458` |
+| `GraphX-2.0.0-rc.1-Windows-x64.zip` | `14c89b4cf936b355b117290073064afb6908d2a6d38d929c996298482d858c82` |
+| `GraphX-2.0.0-rc.1-Windows-x64.exe` | `7c7aef5a0dc0e41d6813d708d1b74a94c62cf71355da39ef55cc4f8d61b90c70` |
 
 ## Reprise d’un tournoi
 
@@ -21,7 +21,7 @@ Le compilateur Roslyn du SDK Microsoft .NET 8.0.428 pour macOS ARM64 a produit u
 | --- | --- |
 | Exécutable Windows | En-tête PE32+ AMD64, sous-système Windows GUI, métadonnées CLR v4.0.30319, version d’assembly 2.0.0.0, référence à `System.Windows.Forms`, ressources d’icône et de version présentes. Candidate fournie sans signature Authenticode. |
 | Ressource embarquée | L’inspecteur .NET a extrait le ZIP intégré à l’assembly et contrôlé son nom, calculé à partir du SHA-256. Chaque fichier extrait correspond à sa source. `node.exe` est lui-même un binaire PE32+ AMD64. Sa licence est incluse. |
-| Reproductibilité | Deux compilations dans des dossiers distincts ont reproduit les 77 fichiers embarqués, l’EXE et le ZIP à l’octet près. |
+| Reproductibilité | Deux compilations dans des dossiers distincts ont reproduit les 78 fichiers embarqués, l’EXE et le ZIP à l’octet près. |
 | Démarrage du moteur extrait | `app/windows-host.cjs` a servi le Studio avec Node 22.23.4 sur macOS ARM64. Le tournoi démarre hors antenne. Une fermeture sur EOF puis une relance retrouvent le projet modifié et le conducteur désarmé. |
 | Actions du tournoi | La connexion au module Companion a joué la scène Match, vérifié le retour, ajouté un but au tableau et retiré la scène. L’hôte a signalé `READY`, `LIVE`, puis `IDLE`. Un export `.graphx` du tournoi a été réimporté et relu après redémarrage. |
 | Arrivée de l’opérateur | Chromium sous macOS a suivi les liens du Studio servi par le moteur Windows vers le lecteur, le conducteur et la régie. Le lecteur signale l’absence de décodeur et conserve le GO vidéo verrouillé. |

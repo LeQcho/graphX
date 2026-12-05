@@ -4,6 +4,8 @@ Candidate locale pour les répétitions sur Mac Apple Silicon, macOS 13 ou ulté
 
 ## Premier essai hors antenne
 
+Le dossier de distribution contient le ZIP Apple Silicon et son fichier `.zip.sha256`. Dans ce dossier, `shasum -a 256 -c GraphX-2.0.0-rc.1-macOS-arm64.zip.sha256` vérifie les octets avant extraction. Cette candidate est signée localement et distribuée sans notarisation Apple.
+
 1. Décompresser le kit, garder l’ensemble des exemples, puis ouvrir **GraphX-2.0.0-rc.1.app**. Le nouveau profil macOS s’appelle **GraphX 2**. Le lanceur indique l’adresse locale et le port à renseigner dans Companion. Recharger les onglets Studio après un changement de version.
 2. Dans **Lecteur vidéo**, importer **Clip-noir-rouge.mp4**. Le clip démarre au noir et contient du son. Dans **Audio**, choisir le **bus de mesure 48 kHz** pour une répétition silencieuse. Choisir le clip puis **CUE**. L’afficheur présente la première image retenue. Un GO trop tôt est refusé avec sa raison. Au GO, la sortie indépendante affiche le noir initial puis le rouge.
 3. Dans **Graphics**, envoyer un titre, puis manipuler le lecteur. Pauser, chercher un point et relancer la vidéo. Le titre reste une instance indépendante. Les graphiques V1, leurs raccourcis et les quatre profils Companion historiques conservent leurs identifiants.

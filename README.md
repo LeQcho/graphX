@@ -15,7 +15,7 @@
 
 ## Lancer le tournoi sous Windows
 
-Double-clique sur **graphX-Windows-x64.exe**. Le Studio s’ouvre dans ton navigateur et charge le projet de baby-foot au premier démarrage. La fenêtre **graphX · Moteur Windows** permet de rouvrir le Studio et de retrouver les fichiers Companion du tournoi. Garde cette fenêtre ouverte pendant le direct. Le moteur embarqué sert le Studio, Companion et la sortie OBS sur le port **4317**. [Guide du tournoi et du Stream Deck XL](docs/TOURNOI-BABY-FOOT.md)
+Extraire le ZIP Windows, puis ouvrir **GraphX-2.0.0-rc.1-Windows-x64.exe**. Sur un profil vierge, le Studio charge le tournoi de démonstration dans le navigateur. La fenêtre **GraphX 2 · Moteur Windows** donne accès aux fichiers Companion et reste ouverte pendant la conduite. Le moteur du tournoi sert le Studio et la page OBS sur le port **4317**. Le lecteur vidéo indépendant est livré dans le kit Mac. [Installation et portée Windows](docs/v2/M10_WINDOWS.md) · [Conduite du tournoi](docs/TOURNOI-BABY-FOOT.md)
 
 Pour reconstruire l’exécutable sur Windows x64, prépare le module Companion selon le [guide de régie](docs/REGIE.md), puis lance `scripts/package-windows.ps1 -NodeExe <chemin-vers-node.exe>` avec une distribution Windows x64 de Node.js 22 ou ultérieur et son fichier `LICENSE`. Le script utilise le compilateur .NET Framework de Windows et écrit l’exécutable dans `release`.
 

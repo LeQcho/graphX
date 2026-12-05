@@ -7,7 +7,7 @@ const assert=require('node:assert/strict');
 
 async function waitFor(fn,message) {
   const end=performance.now()+8000;
-  while(performance.now()<end){if(await fn())return;await delay(35);}
+  while(performance.now()<end){const result=await fn();if(result)return result;await delay(35);}
   assert.fail(message);
 }
 function digest(part){return createHash('sha256').update(part).digest('hex');}
@@ -27,17 +27,21 @@ async function checkStudioTemplates({server,url,getImage,action}) {
     const title=server.state.project.cues.find(c=>c.title==='Titre de recette');
     const scene=server.state.project.cues.find(c=>c.type==='scene'&&c.sceneCueIds.includes(title.id));
     await action({type:'go',id:scene.id});
-    await delay(850);
-    const buffer=getImage().toBitmap(),half=1920*540*4;
-    const top=digest(buffer.subarray(0,half)),lower=digest(buffer.subarray(half));
-    function hasPixels(x,y,w,h){
+    assert.equal(server.state.live.length,4);
+    function hasPixels(buffer,x,y,w,h){
       for(let j=y;j<y+h;j+=3)for(let i=x;i<x+w;i+=3)if(buffer[(j*1920+i)*4+3]>100)return true;
       return false;
     }
-    assert.ok(hasPixels(1450,0,470,220),'Logo visible en haut à droite');
-    assert.ok(hasPixels(0,50,1000,130),'Score visible');
-    assert.ok(hasPixels(0,205,600,190),'Chronomètre visible sous le score');
-    assert.ok(hasPixels(0,750,1400,320),'Titre visible');
+    const zones=[[1450,0,470,220],[0,50,1000,130],[0,205,600,190],[0,750,1400,320]];
+    let previous='',since=0;
+    const buffer=await waitFor(()=>{
+      const current=getImage()?.toBitmap();
+      if(!current || !zones.every(zone=>hasPixels(current,...zone)))return;
+      const fingerprint=digest(current);
+      if(fingerprint!==previous){previous=fingerprint;since=performance.now();return;}
+      if(performance.now()-since>=150)return current;
+    },'La sortie HD doit montrer simultanément le logo, le score, le chronomètre et le titre après leurs animations.');
+    const half=1920*540*4,top=digest(buffer.subarray(0,half)),lower=digest(buffer.subarray(half));
     const instances=server.state.live.map(i=>[i.key,i.enteredAt]);
     await action({type:'edit',id:title.id,patch:{title:'Correction au programme'}});
     await delay(150);

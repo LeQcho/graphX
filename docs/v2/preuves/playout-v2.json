@@ -1,6 +1,6 @@
 {
   "result": "PASS",
-  "date": "2026-12-05T22:16:21.334Z",
+  "date": "2026-12-05T22:32:43.749Z",
   "backend": "Electron 45.1.0",
   "checks": [
     "GO refusé pendant un CUE réellement retenu en entrée HTTP, programme transparent et élément audio muet.",
@@ -36,8 +36,8 @@
     "audio": {
       "route": "graphx:meter",
       "gain": 0.5,
-      "peak": 0.07201114296913147,
-      "rms": 0.0446188332830223
+      "peak": 0.07155860215425491,
+      "rms": 0.04449542048514885
     },
     "alpha": [
       0,
@@ -80,7 +80,7 @@
         "rmsAfter": 0
       },
       "out": {
-        "pcmBeforeCut": 23,
+        "pcmBeforeCut": 22,
         "pcmAfterCut": 28,
         "maxInt16": 1538,
         "rmsAfter": 0

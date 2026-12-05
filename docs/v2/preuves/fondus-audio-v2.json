@@ -1,0 +1,92 @@
+{
+  "result": "PASS",
+  "date": "2026-12-05T22:25:03.296Z",
+  "runtime": "45.1.0",
+  "sha256": "7bcd70e0d362fba52bb93b46da36a65fb65e6fbf22f7e25e853e8329010f0e39",
+  "sampleRate": 48000,
+  "packetFrames": 960,
+  "defaultPath": {
+    "samples": 16384,
+    "different": 0
+  },
+  "referencePackets": 49,
+  "referenceRMS": 0.08828732794663853,
+  "fadePackets": 49,
+  "inOut": {
+    "clipInMs": 100,
+    "clipOutMs": 1100,
+    "fadeInMs": 400,
+    "fadeOutMs": 400,
+    "windowsMs": [
+      [
+        40,
+        80
+      ],
+      [
+        150,
+        190
+      ],
+      [
+        445,
+        520
+      ],
+      [
+        720,
+        760
+      ],
+      [
+        890,
+        930
+      ]
+    ],
+    "rmsRelative": [
+      0.153,
+      0.424,
+      0.998,
+      0.65,
+      0.224
+    ]
+  },
+  "naturalEndOverlap": {
+    "durationMs": 1200,
+    "fadeInMs": 900,
+    "fadeOutMs": 900,
+    "windowsMs": [
+      [
+        90,
+        140
+      ],
+      [
+        555,
+        620
+      ],
+      [
+        1030,
+        1080
+      ]
+    ],
+    "rmsRelative": [
+      0.127,
+      0.644,
+      0.161
+    ]
+  },
+  "pauseResume": {
+    "beforePause": 0.331,
+    "afterPause": 0.582
+  },
+  "seekIntoExit": {
+    "positionMs": 900,
+    "rmsRelative": [
+      0.683,
+      0.423
+    ]
+  },
+  "checks": [
+    "CUE et maintien en silence",
+    "Pause et reprise au niveau du PTS courant",
+    "MUTE et STOP immédiats sans queue de fondu",
+    "Durée du fondu vérifiée sur le fichier lorsque OUT est ouvert",
+    "PCM récupéré en mémoire avant le périphérique"
+  ]
+}
