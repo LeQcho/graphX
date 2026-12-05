@@ -1,5 +1,12 @@
 # Journal du programme GraphX 2.0
 
+## Candidate locale 2.0.0-rc.1
+
+- Le CUE prépare un clip en silence et conserve son image au point IN. Les dossiers, les catégories de médias, les playlists et leurs points sont portables.
+- Les modèles graphiques typés, le conducteur mixte et les commandes Companion partagent les mêmes instances que les postes de conduite.
+- La régie propose la composition sous stinger et une sortie vidéo indépendante. L’automatisme vérifie la présentation des images et le Preview courant sur un profil physique qualifié.
+- Le kit Mac Apple Silicon comporte son propre profil, les quatre helpers natifs, le module Companion et des exemples. [Notes opérateur](VERSION_2.md) · [État des validations](RECETTE_2.md)
+
 ## 5 décembre 2026 — M1, candidate locale 0.4.3
 
 - Architecture M0 approuvée. Échap respecte désormais la saisie et les dialogues du Studio. Le Studio et le lanceur indiquent la version servie par le moteur.

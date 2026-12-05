@@ -1,6 +1,6 @@
 # GraphX 2.0 — dossier de décision et état de reprise
 
-**5 décembre 2026 · architecture M0 approuvée.** Le correctif Échap, le corpus M1 et la répétition de retour arrière sont livrés sur la branche `feat/m1-stabilisation-v1`. La candidate locale est en version 0.4.3. Les paramètres propres à la régie (patch, audio, surface, seuils et acceptation opérateur) restent à relever sur place. [Bilan M1 et procédure de repli](M1_STABILISATION.md)
+**Candidate macOS 2.0.0-rc.1.** Quentin a validé M1 côté logiciel. La branche `feat/graphx-2-playout` poursuit le travail depuis `92d9561`. Le nouveau lecteur, les sorties, les stingers, le son, le conducteur et les commandes Companion sont intégrés. Les observations faites sur le mélangeur sont en lecture seule. La qualification de prestation dépend des enregistrements à réaliser sur le patch réel. [Résultats par lot et par scénario](RECETTE_2.md) · [Notice de la candidate](VERSION_2.md)
 
 ## Référence historique 0.4.2 au jalon M0
 
@@ -49,4 +49,4 @@
 
 1. Vérifier `git status --short --branch` puis `git log -1 --oneline`. Le cadrage approuvé est au commit `56905b5` ; la référence de retour reste le tag `v0.4.2`. Les preuves M0 et M1 portent des noms distincts.
 2. Lire le [bilan M1](M1_STABILISATION.md) et rejouer le script de retour avant un nouveau changement de format, de persistance ou de packaging. Aucun export client anonymisé n’était disponible pour cette campagne.
-3. Avant de qualifier la première régie, relever les affectations matérielles et organiser la répétition opérateur. Suivre ensuite les dépendances M2 Graphics et M3 Output Manager avant le playout M4. [Roadmap](DEVELOPMENT_ROADMAP.md)
+3. Avant de qualifier la première régie, relever les affectations matérielles et organiser la répétition opérateur. Commencer par le profil effectivement câblé, les vingt scénarios et les écarts à la livraison. [Recette de la candidate](RECETTE_2.md) · [Feuille de banc](HARDWARE_VALIDATION.md)

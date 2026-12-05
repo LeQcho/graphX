@@ -1,0 +1,80 @@
+{
+  "dateUTC": "2026-12-05",
+  "resultat": "PASS",
+  "hote": "5.1.1+10000-stable-1e2454ae78",
+  "runtimeHote": "Node.js 26.12.1, macOS ARM64",
+  "workerConnexion": "Node.js 22.23.4 fourni par Companion",
+  "graphx": "2.0.0-rc.1, Electron 45.1.0, décodeur du lecteur GraphX",
+  "profilDeBase": "Page graphX · BABY-FOOT XL et tournoi de démonstration ; quatre boutons de transport dédiés ajoutés au profil de recette.",
+  "empreintesSHA256": {
+    "main.js": "54c739516e147eed7b9449bccf0cc1e05a8884ee5aaff8f94a51333827979e34",
+    "ConnectionThread.js": "1f31fffa7c5ae9e490cf070af50ddb84583a1744d5beb62bbc6734e043f2fc92"
+  },
+  "module": {
+    "nom": "graphx-studio-2.0.0.tgz",
+    "sha256": "12dfac823f1fc14f9e92974180a516d6da55a778fe8c5b7e6aad36902aa32b2e",
+    "connexion": {
+      "category": "good",
+      "level": "ok",
+      "message": null
+    }
+  },
+  "boutons": "Appuis émis via POST /api/location/1/{ligne}/{colonne}/press du serveur Companion, retour via ses variables et état réel du moteur GraphX.",
+  "observations": [
+    {
+      "phase": "Au repos",
+      "playout_ready": "0",
+      "commande": "GO",
+      "resultat": "Refus affiché dans last_error. Lecteur au repos."
+    },
+    {
+      "phase": "Tournoi",
+      "commande": "Scène match puis +1 domicile",
+      "resultat": "Deux couches actives. Score domicile augmenté de 1."
+    },
+    {
+      "phase": "CUE",
+      "commande": "GO pendant la retenue de l’acquittement du premier cadre décodé du MP4",
+      "playout_ready": "0",
+      "resultat": "Refus dans last_error. GraphX conserve Preparing."
+    },
+    {
+      "phase": "Après livraison de l’acquittement",
+      "playout_ready": "1",
+      "etatGraphX": "Cued",
+      "firstFrameReady": true
+    },
+    {
+      "phase": "Transport",
+      "commande": "GO, pause puis arrêt",
+      "étatsGraphX": [
+        "Playing",
+        "Paused",
+        "Idle"
+      ],
+      "couchesGraphiquesRetenues": 2
+    },
+    {
+      "phase": "Retrait du tournoi",
+      "couchesGraphiques": 0
+    }
+  ],
+  "journalCompanion": [
+    "2026-12-05T21:53:29.655Z info Instance/Modules Connection: graphx-studio@2.0.0: graphX Studio ",
+    "2026-12-05T21:53:29.882Z debug Instance/ProcessManager Registered module client \"graphx\" ",
+    "2026-12-05T21:53:29.981Z info Instance/Connection/graphx/Entrypoint Module initialized successfully ",
+    "2026-12-05T21:53:30.006Z info Service/HttpApi Got HTTP control press 1/3/0 ",
+    "2026-12-05T21:53:30.008Z warn Instance/Connection/graphx GO vidéo verrouillé. Attendre la première image du clip cué. ",
+    "2026-12-05T21:53:30.052Z info Service/HttpApi Got HTTP control press 1/0/0 ",
+    "2026-12-05T21:53:30.096Z info Service/HttpApi Got HTTP control press 1/1/0 ",
+    "2026-12-05T21:53:30.146Z info Service/HttpApi Got HTTP control press 1/3/1 ",
+    "2026-12-05T21:53:30.242Z info Service/HttpApi Got HTTP control press 1/3/0 ",
+    "2026-12-05T21:53:30.243Z warn Instance/Connection/graphx GO vidéo verrouillé. Attendre la première image du clip cué. ",
+    "2026-12-05T21:53:30.342Z info Service/HttpApi Got HTTP control press 1/3/0 ",
+    "2026-12-05T21:53:30.386Z info Service/HttpApi Got HTTP control press 1/3/2 ",
+    "2026-12-05T21:53:30.433Z info Service/HttpApi Got HTTP control press 1/3/3 ",
+    "2026-12-05T21:53:30.476Z info Service/HttpApi Got HTTP control press 1/0/0 "
+  ],
+  "isolation": "Base SQLite neuve et répertoires temporaires distincts. Backend et worker officiels vérifiés par SHA-256. Catalogue de surfaces USB vide, accès IOKit interdit, TCP Satellite bloqué et ports HTTP locaux éphémères. Les sockets UDP de découverte et OSC ont été redirigés vers des ports de test sur loopback. Réseau extérieur fermé par le profil sandbox-exec. Le banc a retenu puis libéré le rapport de première image émis par le décodeur.",
+  "limite": "Résultat logiciel. L’affichage, la latence et les contacts d’un Stream Deck physique, ainsi que l’import via la fenêtre Companion de l’opérateur, restent à exercer sur le poste de prestation."
+}

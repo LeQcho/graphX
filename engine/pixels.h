@@ -4,6 +4,22 @@
 #include <cstring>
 
 namespace graphx {
+// Studio-range BT.709 UYVY, opaque video on a dedicated output.
+inline void bgraToUYVY(const uint8_t* src,uint8_t* dst,int width,int height,int stride) {
+    for (int y=0;y<height;++y) {
+        auto* row=dst+size_t(y)*stride;
+        for (int x=0;x<width;x+=2) {
+            const auto* p=src+(size_t(y)*width+x)*4;
+            const double b=(p[0]+p[4])/510.0,g=(p[1]+p[5])/510.0,r=(p[2]+p[6])/510.0;
+            auto luma=[](const uint8_t* v){return uint8_t(16.5+219.0/255*(0.2126*v[2]+0.7152*v[1]+0.0722*v[0]));};
+            row[x*2]=uint8_t(128.5+224*(-0.114572*r-0.385428*g+0.5*b));
+            row[x*2+1]=luma(p);
+            row[x*2+2]=uint8_t(128.5+224*(0.5*r-0.454153*g-0.045847*b));
+            row[x*2+3]=luma(p+4);
+        }
+        std::memset(row+width*2,0,stride-width*2);
+    }
+}
 // SDK Ay10: big-endian A(10), Cb/Cr(10), Y(10), with two unused high bits.
 // Rec.709 video range for YCbCr, full range alpha. Input is already in the
 // requested premultiplied/straight convention; conversion never changes alpha.

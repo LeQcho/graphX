@@ -2,7 +2,7 @@
 const { randomUUID } = require('node:crypto');
 const { IMAGE_NAME, VIDEO_NAME, MAX_VIDEO_MS } = require('./media.cjs');
 const TYPES = ['lowerthird', 'title', 'ticker', 'logo', 'timer', 'stopwatch', 'score', 'fullscreen', 'image', 'video', 'liveInput', 'scene', 'note'];
-const FPS = [25, 30, 50, 59.94, 60];
+const FPS = [25, 29.97, 30, 50, 59.94, 60];
 const DEFAULTS = {scene:['Scène',''],note:['Note régie',''],image: ['Habillage PNG',''], video: ['Vidéo',''], liveInput: ['',''], lowerthird: ['Alex Morgan','Direction de production'], title: ['Les idées prennent vie.','RENCONTRES • ÉDITION 2026'], ticker: ['Bienvenue en direct • Retrouvez toutes les informations sur notre site • Merci de votre présence',''], logo: ['graphX','LIVE GRAPHICS'], timer: ['On se retrouve dans',''], stopwatch: ['Temps de jeu',''], score: ['HOME','AWAY'], fullscreen: ['À tout de suite.','Le direct reprend dans quelques instants.']};
 function cue(type='lowerthird', overrides={}) {
   if (!TYPES.includes(type)) throw new Error('Type de graphique inconnu.');
@@ -22,6 +22,30 @@ function createProject() {
 function number(value,min,max,fallback) {const n=Number(value);return Number.isFinite(n)?Math.max(min,Math.min(max,n)):fallback;}
 function text(value,max=300) {return typeof value==='string'?value.slice(0,max):'';}
 function color(value,fallback) {return /^#[\da-fA-F]{6}$/.test(value)?value:fallback;}
+function motionSettings(value,cue) {
+  if(!value || typeof value!=='object' || Array.isArray(value) || ['scene','note'].includes(cue.type))return;
+  const normalize=transition=>({
+    effect:['cut','fade','slide'].includes(transition?.effect)?transition.effect:cue.animation,
+    durationMs:Math.round(number(transition?.durationMs,0,5000,cue.transition)),
+    curve:['linear','ease-in','ease-out','ease-in-out'].includes(transition?.curve)?transition.curve:'ease-out'
+  });
+  return {enter:normalize(value.enter),exit:normalize(value.exit),
+    updateMs:['video','liveInput','image'].includes(cue.type)?0:Math.round(number(value.updateMs,0,3000,0))};
+}
+function startGraphicUpdate(item,previous,now) {
+  const durationMs=item.cue.motion?.updateMs;
+  if(!durationMs){delete item.graphicUpdate;return;}
+  const fields=['title','subtitle','playersHome','playersAway','scoreHome','scoreAway','accent','background','textColor','x','y','position','opacity','scale','media'];
+  if(!fields.some(key=>previous[key]!==item.cue[key]))return;
+  const last=item.graphicUpdate;
+  const t=last?Math.max(0,Math.min(1,(now-last.at)/last.durationMs)):1;
+  const from=t<1?last.from.map(v=>({cue:v.cue,weight:v.weight*(1-t)})):[];
+  from.push({cue:previous,weight:t});
+  // Freeze an in-progress dissolve at its displayed mix. Keep rapid repeated edits bounded.
+  const visible=from.filter(v=>v.weight>0).sort((a,b)=>b.weight-a.weight).slice(0,4);
+  const total=visible.reduce((sum,v)=>sum+v.weight,0);
+  item.graphicUpdate={at:now,durationMs,from:visible.map(v=>({cue:v.cue,weight:v.weight/total}))};
+}
 function validateCue(value, ids=new Set()) {
   if (!value || typeof value!=='object' || !TYPES.includes(value.type)) throw new Error('Graphique invalide.');
   const c=cue(value.type); c.id=/^[\w-]{1,80}$/.test(value.id||'')&&!ids.has(value.id)?value.id:randomUUID(); ids.add(c.id);
@@ -42,6 +66,7 @@ function validateCue(value, ids=new Set()) {
   c.opacity=number(value.opacity,0,1,1); c.scale=number(value.scale,['image','logo','liveInput'].includes(c.type)?0.01:0.5,1.6,1);
   c.position=['bottom-left','bottom-right','top-left','top-right','center'].includes(value.position)?value.position:c.position;
   c.animation=['slide','fade','cut'].includes(value.animation)?value.animation:c.animation;
+  const motion=motionSettings(value.motion,c);if(motion)c.motion=motion;
   c.media=(c.type==='video'?VIDEO_NAME:IMAGE_NAME).test(value.media||'')?value.media:'';
   if(c.type==='liveInput')c.media='';
   if(c.type==='video'){
@@ -79,6 +104,7 @@ function cleanup(state,now=Date.now()) {
   let changed=false;
   for(const item of state.live)if(!item.exitingAt&&item.cue.duration>0&&now>=item.enteredAt+item.cue.duration*1000){item.exitingAt=item.enteredAt+item.cue.duration*1000;changed=true;}
   for(const item of state.live){
+    if(item.graphicUpdate && now>=item.graphicUpdate.at+item.graphicUpdate.durationMs){delete item.graphicUpdate;changed=true;}
     if(item.cue.type==='timer'&&!item.exitingAt){
       const remaining=item.timerEndAt-(item.timerPausedAt??now);
       if(remaining<=0&&!item.timerBuzzer){item.timerBuzzer={id:randomUUID(),at:now};changed=true;}
@@ -88,7 +114,11 @@ function cleanup(state,now=Date.now()) {
     const endsAt=item.videoStartedAt+item.cue.videoDurationMs;
     if(now>=endsAt){item.exitingAt=endsAt;changed=true;}
   }
-  const before=state.live.length;state.live=state.live.filter(x=>!x.exitingAt||now<x.exitingAt+(x.cue.animation==='cut'?0:x.cue.transition));
+  const before=state.live.length;state.live=state.live.filter(x=>{
+    const exit=x.cue.motion?.exit;
+    const duration=(exit?.effect??x.cue.animation)==='cut'?0:(exit?.durationMs??x.cue.transition);
+    return !x.exitingAt || now<x.exitingAt+duration;
+  });
   return changed||before!==state.live.length;
 }
 function applyAction(state,action,now=Date.now()) {
@@ -178,6 +208,23 @@ function applyAction(state,action,now=Date.now()) {
     case 'outInstance':for(const item of state.live)if(item.key===action.key&&!item.exitingAt)item.exitingAt=now;save=false;break;
     case 'outLayer':for(const item of state.live)if(item.cue.layer===Number(action.layer)&&!item.exitingAt)item.exitingAt=now;save=false;break;
     case 'groupArm':{const first=p.cues.find(c=>c.group===action.group&&playable(c));if(!first)throw Error('Aucun départ disponible dans ce groupe.');state.playback.nextId=first.id;state.selectedId=first.id;save=false;break;}
+    case 'insertTemplate': {
+      const pack=validateProject(action.project), root=pack.cues[0];
+      if(!root || p.cues.length+pack.cues.length>250)throw Error('Le conducteur est limité à 250 éléments.');
+      expandCue(pack,root);
+      const ids=new Map(pack.cues.map(c=>[c.id,randomUUID()]));
+      const entries=pack.cues.map(c=>({...c,id:ids.get(c.id),sceneCueIds:c.sceneCueIds.map(ref=>ids.get(ref)),
+        skip:c!==root || (state.live.length>0 || action.staged===true)}));
+      const themes=[...p.themes];
+      for(const source of pack.themes){
+        if(themes.some(t=>['name','accent','background','textColor'].every(key=>t[key]===source[key])))continue;
+        if(themes.length>=30)throw Error('Le projet est limité à 30 thèmes. Libère un emplacement.');
+        themes.push({...source,id:themes.some(t=>t.id===source.id)?randomUUID():source.id});
+      }
+      p.cues.push(...entries);p.themes=themes;
+      if(!state.live.length && !state.playback.enabled && !action.staged)state.selectedId=entries[0].id;
+      break;
+    }
     case 'batchAdd':{if(!Array.isArray(action.cues)||!action.cues.length||p.cues.length+action.cues.length>250)throw Error('Import limité à 250 éléments au total.');const entries=action.cues.map(c=>validateCue({...c,id:randomUUID()}));p.cues.splice(index<0?p.cues.length:index+1,0,...entries);state.selectedId=entries[0].id;break;}
     case 'importAssets':{
       if(!Array.isArray(action.cues)||!action.cues.length||p.cues.length+action.cues.length>250)throw Error('Import limité à 250 éléments au total.');
@@ -217,7 +264,7 @@ function applyAction(state,action,now=Date.now()) {
     case 'clear':state.live=[];save=false;break;
     case 'updateLive':{requireCue();const members=expandCue(p,found);if(found.type==='scene'){const active=state.live.filter(i=>i.sceneId===id&&!i.exitingAt);if(active.length!==members.length||members.some(c=>!active.some(i=>i.cue.id===c.id)))throw Error('La composition a changé : rejoue la scène avec GO.');}
       for(const item of state.live)if((item.cue.id===id||item.sceneId===id)&&!item.exitingAt){const source=members.find(c=>c.id===item.cue.id);if(source){const previous=item.cue;item.cue=structuredClone(source);item.cue.layer=previous.layer;
-        if(previous.type==='video')for(const key of ['media','videoDurationMs','videoLoop'])item.cue[key]=previous[key];}}save=false;break;}
+        if(previous.type==='video')for(const key of ['media','videoDurationMs','videoLoop'])item.cue[key]=previous[key];startGraphicUpdate(item,previous,now);}}save=false;break;}
     case 'scoreAdjust':{
       if(!['home','away'].includes(action.side)||!Number.isFinite(action.amount))throw new Error('Équipe ou variation invalide.');
       const field=action.side==='home'?'scoreHome':'scoreAway';
@@ -231,7 +278,9 @@ function applyAction(state,action,now=Date.now()) {
       if(save)found[field]=adjust(found[field]);
       for(const item of targets){
         const previous=item.cue[field];
+        const previousCue=item.cue.motion?.updateMs?structuredClone(item.cue):null;
         item.cue[field]=adjust(previous);
+        if(previousCue)startGraphicUpdate(item,previousCue,now);
         // The live match buttons identify the instance. Untargeted score edits are preparation controls.
         if(action.key!==undefined&&action.amount===1&&item.cue[field]>previous){
           const team=action.side==='home'?item.cue.title:item.cue.subtitle;
@@ -309,7 +358,7 @@ function act(state,action,now=Date.now()){
   if(state.playback.nextId!==null&&!state.project.cues.some(c=>c.id===state.playback.nextId&&playable(c)))state.playback.nextId=nextPlayable(state.project);
   h.lastKey='';state.revision++;return true;
  }
- const tracked=['add','edit','duplicate','remove','move','reorder','rename','batchAdd','importAssets','assetSlot','themeSave','themeApply','layerNames'];
+ const tracked=['add','edit','duplicate','remove','move','reorder','rename','batchAdd','importAssets','insertTemplate','assetSlot','themeSave','themeApply','layerNames'];
  const before=tracked.includes(action.type)?structuredClone(state.project):null;
  const save=applyAction(state,action,now);
  if(before&&JSON.stringify(before)!==JSON.stringify(state.project)){

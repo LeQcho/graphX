@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GraphX · Régie</title><link rel="stylesheet" href="production.css"></head>
+<body>
+<header><a class="wordmark" href="/">graph<span>X</span></a><nav aria-label="Espaces"><a href="/">Graphics</a><a href="/playout.html">Lecteur vidéo</a><a aria-current="page" href="/production.html">Régie</a><a href="/rundown.html">Conducteur mixte</a></nav></header>
+<main><div class="page-title"><h1>Régie</h1><output id="connection" role="status">Connexion…</output></div>
+<div class="grid"><section><h2>Routage</h2><form id="routing">
+<label>Profil <select id="mode"><option value="A">A · Graphics Only</option><option value="B">B · Vidéo sous les graphismes</option><option value="C">C · Sorties séparées</option></select></label>
+<label>Entrée clip sur le mélangeur <input id="clip" type="number" min="1" max="99999" required></label>
+<div class="pair"><label>Stinger d’entrée <select id="entry"></select></label><label>Point de coupe (ms) <input id="entryCut" type="number" min="0" max="600000" required></label></div>
+<div class="pair"><label>Stinger de sortie <select id="exit"></select></label><label>Point de retour (ms) <input id="exitCut" type="number" min="0" max="600000" required></label></div>
+<label class="check"><input id="auto" type="checkbox"> Retour automatique à la fin du clip</label>
+<button>Appliquer le profil</button></form>
+<h3>Écran vidéo indépendant</h3><label>Destination <select id="display"></select></label><div class="actions"><button id="openDisplay">Réserver l’écran</button><button id="closeDisplay">Libérer</button></div><h3>Sortie vidéo propre Blackmagic</h3><div class="pair"><label>Périphérique <select id="cleanDevice"></select></label><label>Cadence <select id="cleanFps"></select></label></div>
+<label class="check"><input type="checkbox" id="embedded"> Réserver aussi les canaux audio 1–2 (48 kHz)</label>
+<div class="actions"><button id="sdiOpen">Réserver la sortie</button><button id="sdiClose">Libérer la sortie</button></div><p id="routeState"></p></section>
+<section><h2>Mélangeur</h2><div class="buses"><div><small>PROGRAMME ATEM</small><strong id="pgm">—</strong></div><div><small>PREVIEW ATEM</small><strong id="pvw">—</strong></div></div>
+<p id="mixer"></p><form id="connect"><label>Adresse IPv4 du mélangeur <input id="ip" inputmode="decimal" placeholder="Adresse du pupitre" required></label><button>Observer en lecture seule</button></form>
+<div class="actions"><button id="sim">Répéter sur simulateur</button><button id="disconnect">Déconnecter</button></div>
+<form id="panel" hidden><label>Preview du simulateur <input id="simPreview" type="number" min="1" max="99999" value="2" required></label><button>Choisir le Preview</button></form>
+<h3>Autorisation de commutation</h3><div class="actions"><button id="qArm">Armer le profil qualifié</button><button id="qDisarm">Désarmer</button></div><p id="qualification"></p>
+<h3>Transition du clip</h3><div id="deck"></div><div class="actions"><button id="take" class="take">GO entrée</button><button id="return">Retour au direct</button><button id="abort">Annuler la transition</button></div>
+<p id="feedback" aria-live="polite"></p></section></div>
+<section class="journal"><h2>Sécurités</h2><div class="actions"><button id="sMute">Mute audio</button><button id="sStop">Stop vidéo</button><button id="sClear">Retirer les graphismes</button><button id="sPanic">Retrait d’urgence</button><button id="sDisable">Désactiver les sorties</button></div><p>Le retrait d’urgence arrête le clip et son audio, retire les graphismes et annule la transition. Le réalisateur garde la main sur le mélangeur.</p></section>
+<section class="journal"><h2>Inspection du stinger ProRes</h2><label>Master alpha <select id="inspectAsset"></select></label><div class="actions"><button id="inspect">Charger les images</button></div><div id="frames" hidden><label>Image <input id="frame" type="range" min="0" value="0"></label><img id="alphaImage" alt="Alpha du stinger sur damier"><output id="alphaPTS"></output><div class="actions"><button id="useIn">Utiliser pour l’entrée</button><button id="useOut">Utiliser pour la sortie</button></div></div></section>
+<section class="journal"><h2>Diagnostic du moteur</h2><p id="metrics"></p><p id="outputMetrics"></p><p id="controlLatency"></p><div class="actions"><a href="/api/diagnostics" target="_blank" rel="noopener">Ouvrir le diagnostic JSON</a><a href="/api/journal" download>Télécharger le journal</a></div></section>
+<section class="journal"><details><summary>Transitions par playlist ou par clip</summary>
+<form id="stingerRule">
+<div class="pair"><label>Portée <select id="ruleScope"><option value="playlist">Playlist</option><option value="clip">Clip</option><option value="project">Bibliothèque vidéo entière</option></select></label><label>Élément <select id="ruleTarget"></select></label></div>
+<div class="pair"><label>Transition <select id="ruleDirection"><option value="in">Entrée</option><option value="out">Retour</option></select></label><label>Stinger <select id="ruleSource"></select></label></div>
+<div class="pair"><label>IN (ms) <input id="ruleStart" type="number" min="0" max="600000" value="0" required></label><label>CUT (ms) <input id="ruleCut" type="number" min="0" max="600000" value="0" required></label><label>OUT (ms, vide = fin du média) <input id="ruleEnd" type="number" min="1" max="600000"></label></div>
+<div class="pair"><label class="check"><input id="ruleSound" type="checkbox"> Diffuser le son du stinger sur le Programme</label><label>Gain du stinger (dB) <input id="ruleSoundGain" type="number" step="0.5" min="-60" max="6" value="0"></label></div>
+<button id="ruleSave">Enregistrer la transition</button><output id="ruleResult" aria-live="polite"></output>
+</form></details></section>
+<section class="journal"><h2>Journal de régie</h2><ol id="log"></ol></section><details class="workspace-options" id="workspace-options" data-workspace="production"><summary>Disposition et raccourcis de ce poste</summary></details></main>
+<script type="module" src="production-ui.mjs"></script><script type="module" src="/operator-workspace.mjs"></script></body></html>

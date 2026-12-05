@@ -38,7 +38,8 @@ try {
         Add-File $NodeExe 'node.exe'
         Add-File $NodeLicense 'LICENSE-Node.txt'
         Add-File (Join-Path $root 'package.json') 'package.json'
-        foreach ($name in 'windows-host','server','model','media','clock','storage','archive','journal','armed-preview','live-inputs') {
+        Add-File (Join-Path $root 'scripts/show-archive.cjs') 'scripts/show-archive.cjs'
+        foreach ($name in 'windows-host','server','model','media','clock','storage','archive','journal','armed-preview','live-inputs','playout','playout-standby','playout-library','playout-archive','production','rundown','stinger-cache','stinger-audio','media-inspection','playout-proxy','graphic-templates','stinger-rules','qualified-atem','atem-cut') {
             Add-File (Join-Path $root "app/$name.cjs") "app/$name.cjs"
         }
         foreach ($asset in Get-ChildItem -File -LiteralPath (Join-Path $root 'web')) {

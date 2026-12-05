@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "application": "Electron 45.1.0",
+  "checks": [
+    "Lanceur macOS → Studio. Les liens Régie, Conducteur mixte et Lecteur vidéo ouvrent leur poste.",
+    "Import et ajout à la playlist depuis le Studio sans préparation ni diffusion.",
+    "Source MP4 analysée et vignette privée, dossier et catégorie enregistrés, playlist dupliquée sans armer le GO.",
+    "Image décodée, ACK en attente : GO verrouillé dans le Studio.",
+    "Image tenue visible, raccourci de GO inactif pendant la saisie puis accepté depuis le transport. Pause confirmée par le décodeur.",
+    "Positionnement à 500 ms et nouveau CUE. Stop verrouille à nouveau le GO.",
+    "Conducteur mixte : un GO graphique puis un GO vidéo ; la couche graphique reste active.",
+    "Le conducteur conserve groupe et durée, affiche le repère au GO et arrête sa conduite sans retirer le graphique.",
+    "Hôte du payload Windows servi à Chromium macOS : accueil tournoi, navigation opérateur et GO vidéo verrouillé sans décodeur."
+  ]
+}

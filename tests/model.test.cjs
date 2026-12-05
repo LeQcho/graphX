@@ -16,3 +16,20 @@ test('images and logos can be shrunk to 1% while other graphics keep their exist
  }
  assert.equal(createState(state.project).project.cues.find(cue => cue.type === 'image').scale, 0.01);
 });
+
+test('les mouvements de données conservent le chrono et la durée de sortie personnalisée',()=>{
+ const {act,createState,cue,cleanup}=require('../app/model.cjs');
+ const motion={enter:{effect:'cut',durationMs:50,curve:'linear'},exit:{effect:'slide',durationMs:1300,curve:'ease-in'},updateMs:220};
+ const state=createState({schema:2,cues:[cue('stopwatch',{id:'clock',motion}),cue('score',{id:'score',motion})]});
+ act(state,{type:'go',id:'clock'},1000);act(state,{type:'go',id:'score'},1050);
+ const clock=state.live.find(i=>i.cue.id==='clock'),score=state.live.find(i=>i.cue.id==='score');
+ act(state,{type:'stopwatchTransport',key:clock.key,operation:'start'},1100);
+ const start=clock.clockStartedAt,identity=clock.key;
+ act(state,{type:'edit',id:'clock',patch:{title:'Chrono corrigé'}},1800);act(state,{type:'updateLive',id:'clock'},1810);
+ assert.equal(clock.key,identity);assert.equal(clock.enteredAt,1000);assert.equal(clock.clockStartedAt,start);
+ assert.equal(clock.graphicUpdate.at,1810);assert.equal(clock.graphicUpdate.from[0].cue.title,'Temps de jeu');
+ act(state,{type:'scoreAdjust',id:'score',side:'home',amount:1},1820);assert.equal(score.cue.scoreHome,1);assert.equal(score.graphicUpdate.from[0].cue.scoreHome,0);
+ assert.equal(clock.clockStartedAt,start);cleanup(state,2040);assert.equal(clock.graphicUpdate,undefined);assert.equal(score.graphicUpdate,undefined);
+ act(state,{type:'out',id:'clock'},2200);cleanup(state,3499);assert.ok(state.live.includes(clock));cleanup(state,3500);assert.ok(!state.live.includes(clock));
+ act(state,{type:'edit',id:'score',patch:{motion:null}},4000);assert.ok(!Object.hasOwn(state.project.cues[1],'motion'));
+});

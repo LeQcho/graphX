@@ -44,6 +44,21 @@ function label(c,text,x,y,size=24,color='#ffffff',weight=600){font(c,size,weight
 function anchor(cue,w,h){let x=112,y=HEIGHT-h-108;const p=cue.position;if(p==='bottom-right')x=WIDTH-w-112;else if(p==='top-left')y=100;else if(p==='top-right'){x=WIDTH-w-112;y=100;}else if(p==='center'){x=(WIDTH-w)/2;y=(HEIGHT-h)/2;}return [x,y];}
 const ease=x=>1-Math.pow(1-x,3);
 function progress(item,now){const c=item.cue,d=c.animation==='cut'?0:c.transition;const enter=d?Math.min(1,Math.max(0,(now-item.enteredAt)/d)):1;const exit=item.exitingAt?(d?Math.min(1,Math.max(0,(now-item.exitingAt)/d)):1):0;return {alpha:ease(enter)*(1-ease(exit)),move:(1-ease(enter))*50-ease(exit)*35};}
+function curveProgress(part,age) {
+ if(part.effect==='cut'||part.durationMs===0)return 1;
+ const t=Math.max(0,Math.min(1,age/part.durationMs));
+ switch(part.curve){
+  case 'linear':return t;
+  case 'ease-in':return t*t*t;
+  case 'ease-in-out':return t<.5?4*t*t*t:1-Math.pow(2-2*t,3)/2;
+  default:return ease(t);
+ }
+}
+function customProgress(item,now){
+ const {enter,exit}=item.cue.motion;
+ const incoming=curveProgress(enter,now-item.enteredAt),outgoing=item.exitingAt==null?0:curveProgress(exit,now-item.exitingAt);
+ return {alpha:incoming*(1-outgoing),move:(enter.effect==='slide'?(1-incoming)*50:0)-(exit.effect==='slide'?outgoing*35:0)};
+}
 function goalBanner(ctx,item,now){
  const goal=item.goal;
  if(!goal||item.exitingAt)return;
@@ -69,8 +84,8 @@ function goalBanner(ctx,item,now){
  ctx.restore();
 }
 function graphic(ctx,item,now,preview){
- const c=item.cue,accent=c.accent,bg=c.background,white=c.textColor;const p=preview?{alpha:1,move:0}:progress(item,now);if(p.alpha<=0)return;
- ctx.save();ctx.globalAlpha=p.alpha*c.opacity;ctx.translate(c.x||0,c.y||0);if(c.animation==='slide')ctx.translate(p.move,0);
+ const c=item.cue,accent=c.accent,bg=c.background,white=c.textColor;const p=preview?{alpha:1,move:0}:c.motion?customProgress(item,now):progress(item,now);if(p.alpha<=0)return;
+ ctx.save();ctx.globalAlpha=p.alpha*c.opacity;ctx.translate(c.x||0,c.y||0);if(c.motion||c.animation==='slide')ctx.translate(p.move,0);
  // Zoom around the frame center for full-frame PNGs, and around each graphic's anchor for template graphics.
  if(c.type==='video'||c.type==='liveInput'){
   const video=c.type==='liveInput'?liveFrame(c.id):videoFrame(item,now,preview);
@@ -122,10 +137,34 @@ function graphic(ctx,item,now,preview){
  }
  ctx.restore();
 }
+let dissolveLayer, dissolveMix;
+function drawItem(ctx,item,now,preview){
+ const update=item.graphicUpdate;
+ if(preview || !update || now>=update.at+update.durationMs){graphic(ctx,item,now,preview);return;}
+ const width=ctx.canvas.width,height=ctx.canvas.height;
+ if(dissolveLayer?.width!==width || dissolveLayer.height!==height){
+  const canvas=()=>{if(typeof OffscreenCanvas!=='undefined')return new OffscreenCanvas(width,height);const layer=document.createElement('canvas');layer.width=width;layer.height=height;return layer;};
+  dissolveLayer=canvas();dissolveMix=canvas();
+ }
+ const t=Math.max(0,(now-update.at)/update.durationMs),layer=dissolveLayer.getContext('2d'),mix=dissolveMix.getContext('2d');
+ mix.clearRect(0,0,width,height);mix.globalCompositeOperation='lighter';
+ const draw=(cue,weight)=>{
+  if(!weight)return;
+  layer.setTransform(width/WIDTH,0,0,height/HEIGHT,0,0);layer.clearRect(0,0,WIDTH,HEIGHT);
+  graphic(layer,{...item,cue},now,false);
+  mix.globalAlpha=weight;mix.drawImage(dissolveLayer,0,0);
+ };
+ for(const from of update.from)draw(from.cue,from.weight*(1-t));
+ draw(item.cue,t);
+ // Add weighted premultiplied layers, then composite once over the other program graphics.
+ ctx.drawImage(dissolveMix,0,0,WIDTH,HEIGHT);
+}
 export function render(canvas,items,now=Date.now(),options={}){
  const ctx=canvas.getContext('2d',{willReadFrequently:options.key===true});ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);ctx.setTransform(canvas.width/WIDTH,0,0,canvas.height/HEIGHT,0,0);
  if(!options.preview)releaseVideoPlayers(items);
- const sorted=[...items].sort((a,b)=>a.cue.layer-b.cue.layer||a.enteredAt-b.enteredAt);for(const item of sorted)graphic(ctx,item,now,options.preview);
+ if(options.background)ctx.drawImage(options.background,0,0,WIDTH,HEIGHT);
+ const sorted=[...items].sort((a,b)=>a.cue.layer-b.cue.layer||a.enteredAt-b.enteredAt);for(const item of sorted)if(!item.hiddenForClip)drawItem(ctx,item,now,options.preview);
+ if(options.overlay)ctx.drawImage(options.overlay,0,0,WIDTH,HEIGHT);
  ctx.setTransform(1,0,0,1,0,0);
  finishFrame(ctx,canvas,options);
 }

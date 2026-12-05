@@ -65,3 +65,9 @@ Les actions et identifiants existants sont conservés. Les presets liés de Comp
 La préparation native décode les images avant le GO. Si elle échoue, le programme et le prochain élément restent en place. Les commandes en cours sont protégées du double appui ; aucun renvoi automatique après une réponse réseau perdue.
 
 Les nouveaux presets apparaissent selon le contenu du projet connecté. Créez une scène ou renseignez un groupe dans graphX pour obtenir ses boutons. Les boutons ciblent des identifiants stables et survivent au réordonnancement ; un autre projet peut avoir d’autres identifiants.
+
+## Lecteur indépendant et conducteur mixte de GraphX 2.0
+
+Dans **Lecteur vidéo**, CUE prépare un clip fixe ou le premier de la playlist active. GO/reprise vise le clip déjà cué. La couleur « première image prête » repose sur l’acquittement du décodeur. En lecture, le retour correspond à la sortie GraphX. Pause, Stop et mute agissent sur ce lecteur. Un média absent, une session périmée ou un GO prématuré apparaissent dans la variable `last_error`. Une commande refusée demande un nouvel appui volontaire.
+
+Les touches **Conducteur mixte** arment une ligne graphique ou vidéo, passent à la prochaine ligne jouable et déclenchent le top affiché. La variable `rundown_v2_armed` donne sa cible. Une intervention directe sur le média cué peut obliger à réarmer. Les anciens boutons RUN, graphismes, tournoi et pads conservent leur affectation.

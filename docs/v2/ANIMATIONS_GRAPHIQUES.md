@@ -1,0 +1,9 @@
+# Animations du graphique
+
+Dans le Studio, sélectionner la ligne du graphique ou un membre de scène. Ouvrir **Animation → Animations indépendantes**. Pour l’entrée et la sortie, choisir l’effet (coupe, fondu ou glissement), sa durée de 0 à 5 000 ms et sa courbe (linéaire, accélération, décélération ou les deux). **Appliquer au graphique** conserve le réglage en préparation. Le prochain GO et le prochain OUT de cette instance utilisent leurs durées respectives. Pour retrouver les réglages partagés d’une ligne existante, choisir **Reprendre l’animation commune**.
+
+Pour un titre, un logo, un score ou un chrono, **Fondu des mises à jour** accepte une durée de 0 à 3 000 ms. Préparer la nouvelle valeur, puis **Mettre à jour à l’antenne**. Une valeur de zéro applique la correction immédiatement. Une durée positive mélange progressivement l’ancienne présentation et la nouvelle. Le chrono en cours garde son origine temporelle. Un point marqué applique aussi ce fondu au score. Le rendu maintient l’alpha des zones opaques pendant le mélange. Lors de corrections rapprochées, il reprend les contributions visibles et en conserve jusqu’à quatre pour borner le coût du rendu.
+
+Le modèle exporté et le projet `.graphx` conservent les réglages indépendants. Une ligne historique garde ses champs `animation` et `transition` et son rendu antérieur. En V1, ces deux champs déterminent l’apparence lors du repli.
+
+La recette Electron a comparé 28 images de sept graphiques, pixel par pixel, au moteur du tag `v0.4.2`. Elle a mesuré les quatre courbes, le déplacement de la bordure et l’alpha du fondu entre deux versions d’un même graphique. Les tests de modèle vérifient également la réouverture des animations dans un autre profil et la conservation du temps de jeu. [Mesures des pixels](preuves/animations-graphiques-v2.json)

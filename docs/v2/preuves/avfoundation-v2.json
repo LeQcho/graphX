@@ -1,0 +1,158 @@
+{
+  "result": "PASS",
+  "backend": "AVAssetReader macOS, décodage hors antenne",
+  "temoins": {
+    "noir-rouge-son.mp4": {
+      "sha256": "7bcd70e0d362fba52bb93b46da36a65fb65e6fbf22f7e25e853e8329010f0e39",
+      "points": [
+        {
+          "alphaMax": 255,
+          "alphaMin": 255,
+          "audio": {
+            "canaux": 2,
+            "cretePCM": 0.1289905607700348,
+            "framesPCM": 8192,
+            "frequenceHz": 48000,
+            "ptsMs": 505
+          },
+          "decodeur": "AVAssetReader",
+          "dureeMs": 1200,
+          "finImageMs": 520,
+          "hauteur": 36,
+          "inMs": 505,
+          "largeur": 64,
+          "ptsMs": 480,
+          "sha256BGRA": "f8d5a666be6884716d1a532a48923257da7096a4c164f3854c8021c41ff72751"
+        }
+      ]
+    },
+    "cadence-2997.mp4": {
+      "sha256": "b6b39048aa1dc809bd976085d78e564626c1c95b32197f7bfda92d5df89088f2",
+      "points": [
+        {
+          "alphaMax": 255,
+          "alphaMin": 255,
+          "decodeur": "AVAssetReader",
+          "dureeMs": 1202,
+          "finImageMs": 567.2333333333333,
+          "hauteur": 36,
+          "inMs": 555,
+          "largeur": 64,
+          "ptsMs": 533.8666666666667,
+          "sha256BGRA": "15b1c67e450b201a0a041730daf7a825b9f749a530f73b40e888499f9af896e1"
+        }
+      ]
+    },
+    "cadence-5994.mp4": {
+      "sha256": "771137b010f18d0932e86fca5168ae88e35dd565121c9d7f7a635ddbf6f5aa1e",
+      "points": [
+        {
+          "alphaMax": 255,
+          "alphaMin": 255,
+          "decodeur": "AVAssetReader",
+          "dureeMs": 1202,
+          "finImageMs": 567.2333333333333,
+          "hauteur": 36,
+          "inMs": 555,
+          "largeur": 64,
+          "ptsMs": 550.55,
+          "sha256BGRA": "fa56734bd72a7c3e4f8db70cb14303c34948a35d67e5fd1db67a36a2ff252371"
+        }
+      ]
+    },
+    "cadence-vfr.mp4": {
+      "sha256": "e694446c4e3d83555f4ad7c8e4da652bf2e81ba36294ed1b6fd3087b39437484",
+      "points": [
+        {
+          "alphaMax": 255,
+          "alphaMin": 255,
+          "decodeur": "AVAssetReader",
+          "dureeMs": 1200,
+          "finImageMs": 760,
+          "hauteur": 36,
+          "inMs": 620,
+          "largeur": 64,
+          "ptsMs": 520,
+          "sha256BGRA": "d753546903e7e3bef19afd08c5f3883037a0b1a3ef4be91a4541b82c64e02b15"
+        }
+      ]
+    },
+    "noir-rouge-hevc.mp4": {
+      "sha256": "809bd602fca9674f2f339c564574798dcece1dc5e52b7065638b9b7ea644bb16",
+      "points": [
+        {
+          "alphaMax": 255,
+          "alphaMin": 255,
+          "audio": {
+            "canaux": 2,
+            "cretePCM": 0.1289905607700348,
+            "framesPCM": 8192,
+            "frequenceHz": 48000,
+            "ptsMs": 505
+          },
+          "decodeur": "AVAssetReader",
+          "dureeMs": 1200,
+          "finImageMs": 520,
+          "hauteur": 36,
+          "inMs": 505,
+          "largeur": 64,
+          "ptsMs": 480,
+          "sha256BGRA": "f8d5a666be6884716d1a532a48923257da7096a4c164f3854c8021c41ff72751"
+        }
+      ]
+    },
+    "noir-rouge-prores422.mov": {
+      "sha256": "42a847407dfc66e677add1f44ce3fd06073c24cbacb0aee3bcfc50dd7c196d6d",
+      "points": [
+        {
+          "alphaMax": 255,
+          "alphaMin": 255,
+          "audio": {
+            "canaux": 2,
+            "cretePCM": 0.128997802734375,
+            "framesPCM": 6480,
+            "frequenceHz": 48000,
+            "ptsMs": 505
+          },
+          "decodeur": "AVAssetReader",
+          "dureeMs": 1216,
+          "finImageMs": 520,
+          "hauteur": 36,
+          "inMs": 505,
+          "largeur": 64,
+          "ptsMs": 480,
+          "sha256BGRA": "f8d5a666be6884716d1a532a48923257da7096a4c164f3854c8021c41ff72751"
+        }
+      ]
+    },
+    "stinger-4444.mov": {
+      "sha256": "d25715c1be268f18c4ea78e600e44411c81aca651f137691b3573b107480226c",
+      "points": [
+        {
+          "alphaMax": 255,
+          "alphaMin": 0,
+          "decodeur": "AVAssetReader",
+          "dureeMs": 1000,
+          "finImageMs": 120,
+          "hauteur": 90,
+          "inMs": 80,
+          "largeur": 160,
+          "ptsMs": 80,
+          "sha256BGRA": "539102f79e23c7dc3fd8106b61acad5e33e45a18d0811838495a1cf0de2f828e"
+        },
+        {
+          "alphaMax": 255,
+          "alphaMin": 255,
+          "decodeur": "AVAssetReader",
+          "dureeMs": 1000,
+          "finImageMs": 440,
+          "hauteur": 90,
+          "inMs": 400,
+          "largeur": 160,
+          "ptsMs": 400,
+          "sha256BGRA": "7da3da4ab567fb33cf37ee2046bac0ff3a4ae479f3f93f51344ede95906fd4d4"
+        }
+      ]
+    }
+  }
+}

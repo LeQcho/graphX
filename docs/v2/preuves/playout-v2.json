@@ -1,0 +1,93 @@
+{
+  "result": "PASS",
+  "date": "2026-12-05T22:16:21.334Z",
+  "backend": "Electron 45.1.0",
+  "checks": [
+    "GO refusé pendant un CUE réellement retenu en entrée HTTP, programme transparent et élément audio muet.",
+    "MP4 AVC + AAC. Première image noire de PTS 0 conservée en préparation et transparente sur la sortie.",
+    "GO libère le noir opaque puis le rouge. Pause maintient les pixels et la position. Son coupé faute de route.",
+    "Seek à 505 ms acquitté sur la trame rouge de PTS 480 ms. Fin en hold, silence et retrait transparent.",
+    "Lecture bornée à IN 505 et OUT 810 ms. La politique de retrait rend le programme transparent.",
+    "Tally Programme injecté hors matériel pendant le clip. Le décodeur garde la trame rouge à OUT malgré retrait et boucle. STOP après restitution rend la sortie transparente.",
+    "Vrai PCM du clip vers bus de mesure 48 kHz sans sortie matérielle. CUE muet, crête et RMS après gain, mute et STOP.",
+    "Premier WebM VP9 à froid. Alpha 0/128/255 lu dans la vraie image conservée avant GO.",
+    "Les instances graphiques restent identiques pendant CUE, GO, PAUSE, SEEK, OUT et STOP du lecteur.",
+    "Perte du processus de décodage. CUE invalidé, GO refusé et miniature révoquée.",
+    "Décodeur relancé hors antenne. Une nouvelle génération et un nouveau CUE sont exigés.",
+    "CUE et GO au vrai PTS pour 50, 30000/1001, 60000/1001 i/s et source VFR dont une trame couvre 520–760 ms.",
+    "HEVC MP4 natif et ProRes 422 MOV + PCM par dérivé AVC/AAC macOS : source originale conservée, IN 505, GO rouge, OUT 890, hold, restart à 505 et STOP.",
+    "Stinger MOV ProRes 4444 préparé sur réglage de la régie. 25 trames aux PTS attendus, alpha 255/128/0, couverture à 400 ms et fin transparente.",
+    "CUT ProRes hors de la plage opaque refusé avant activation. Coupe franche par clip enregistrée depuis la régie et archivée avec le retour par défaut.",
+    "Son de stinger ProRes préparé en PCM. Un seul bus stéréo 48 kHz : entrée et retour audibles, maintien au CUT et annulation silencieux, aucun redépart. Paquets mesurés avant le matériel."
+  ],
+  "samples": {
+    "black": [
+      0,
+      0,
+      0,
+      255
+    ],
+    "red": [
+      0,
+      0,
+      254,
+      255
+    ],
+    "audio": {
+      "route": "graphx:meter",
+      "gain": 0.5,
+      "peak": 0.07201114296913147,
+      "rms": 0.0446188332830223
+    },
+    "alpha": [
+      0,
+      128,
+      255
+    ],
+    "cadences": {
+      "50": {
+        "inMs": 555,
+        "ptsMs": 540
+      },
+      "2997": {
+        "inMs": 555,
+        "ptsMs": 533.867
+      },
+      "5994": {
+        "inMs": 555,
+        "ptsMs": 550.55
+      },
+      "vfr": {
+        "inMs": 620,
+        "ptsMs": 520
+      }
+    },
+    "prores": {
+      "pts": 400,
+      "alpha": [
+        255,
+        128,
+        0
+      ],
+      "cutAlpha": 255,
+      "endAlpha": 0
+    },
+    "sonStingers": {
+      "in": {
+        "pcmBeforeCut": 21,
+        "pcmAfterCut": 28,
+        "maxInt16": 1538,
+        "rmsAfter": 0
+      },
+      "out": {
+        "pcmBeforeCut": 23,
+        "pcmAfterCut": 28,
+        "maxInt16": 1538,
+        "rmsAfter": 0
+      }
+    }
+  },
+  "limits": [
+    "Aucune sortie physique activée. Les routes audio, niveaux, délais et dérive du banc sont à mesurer."
+  ]
+}

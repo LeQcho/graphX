@@ -1,8 +1,8 @@
 # graphX
 
-**Un studio de titrage pour les régies vidéo.** Préparez les noms, logos et habillages dans un conducteur web, contrôlez le prochain plan en aperçu, puis envoyez les graphiques à l’antenne depuis le studio ou Companion.
+**GraphX — Live Graphics & Media Playout.** La candidate macOS 2.0.0-rc.1 réunit le Studio graphique, un lecteur vidéo indépendant, le conducteur mixte et le module Companion. Le GO du lecteur exige une première image décodée et retenue au point IN.
 
-[Télécharger la préversion macOS 0.4.2](https://github.com/LeQcho/graphX/releases/tag/v0.4.2) · [Essayer dans le navigateur](#essayer-dans-le-navigateur) · [Configurer la sortie Blackmagic](docs/ATEM-THUNDERBOLT.md)
+[Essayer la candidate 2.0 sur Mac](docs/v2/VERSION_2.md) · [Résultats de la recette 2.0](docs/v2/RECETTE_2.md) · [Conduire le lecteur](docs/v2/CONDUITE_PLAYOUT.md) · [Reprendre en V1](docs/v2/M1_STABILISATION.md) · [Préversion publique historique 0.4.2](https://github.com/LeQcho/graphX/releases/tag/v0.4.2)
 
 ![Conducteur graphX avec les commandes de titrage et l’aperçu du programme](docs/studio-rundown-v02.png)
 
@@ -21,7 +21,7 @@ Pour reconstruire l’exécutable sur Windows x64, prépare le module Companion 
 
 ## Essayer sur Mac
 
-Télécharger l’archive de la [préversion 0.4.2](https://github.com/LeQcho/graphX/releases/tag/v0.4.2) pour **Apple Silicon**. Décompresser l’archive et ouvrir `graphX-0.4.2.app`. L’application ouvre le studio dans le navigateur et garde le moteur actif dans la barre des menus. Elle est signée ad hoc à ce stade.
+Le kit local de la candidate contient `GraphX-2.0.0-rc.1.app`, le module Companion et des témoins pour répéter le CUE, le GO et le retour. Le lanceur ouvre le Studio et indique le port effectif. [Mode d’emploi de la 2.0](docs/v2/VERSION_2.md)
 
 1. Jouer un modèle du conducteur, puis importer le [titrage PNG](examples/Titrage-transparent-1080.png) ou la [mire alpha](examples/Mire-alpha-1080.png).
 2. Pour OBS, ajouter une source Navigateur transparente en suivant le [guide de premier essai](docs/PREMIER-ESSAI.md).
@@ -41,15 +41,18 @@ Ouvrir l’adresse affichée par le serveur. L’aperçu web permet d’explorer
 
 ## Architecture et développement
 
-Le studio web commande un moteur Chromium hors écran. Electron gère l’application Mac et le serveur local. Un helper C++ pilote la sortie matérielle via le SDK Blackmagic. Les médias sont stockés sur le Mac hôte dans `~/Library/Application Support/graphX/`.
+Le Studio web pilote le moteur de composition et le lecteur Electron hors écran. Les helpers utilisent Desktop Video, ATEM Switchers et AVFoundation. Le profil de la candidate se trouve dans `~/Library/Application Support/GraphX 2/`. GraphX V1 conserve son profil historique. La construction Mac nécessite les outils Apple, le SDK Switchers et le runtime Electron décrit dans le dossier architecture.
 
 ```sh
 npm test
 npm run build:engine
-npm run package
+npm run build:atem
+npm run build:avframes
+(cd companion/companion-module-graphx-studio && npm ci && npm run package)
+npm run release:macos
 ```
 
-La compilation du moteur et l’empaquetage nécessitent les outils Apple ainsi que le runtime Electron décrit dans [Architecture](docs/ARCHITECTURE.md). Consulter aussi les [avis de licences tierces](THIRD-PARTY-NOTICES.md).
+Le kit Apple Silicon et son fichier SHA-256 sont créés dans `release/`. Le numéro de candidate identifie le kit. Une nouvelle compilation locale seule peut être créée avec `npm run package`. [Architecture](docs/ARCHITECTURE.md) · [Avis de licences tierces](THIRD-PARTY-NOTICES.md)
 
 ## Source vidéo en direct
 
@@ -76,7 +79,7 @@ Vérifie la transparence en prévisualisation avant le GO. [WebM avec alpha dans
 
 ## Documentation
 
-- [GraphX 2.0 · audit de la V1, propositions d’architecture et décisions à valider](docs/v2/DEVELOPMENT_STATUS.md)
+- [GraphX 2.0 · état de développement et audit de la V1](docs/v2/DEVELOPMENT_STATUS.md)
 - [Tournoi de baby-foot · projet prêt à ouvrir, score, chrono et touches Companion](docs/TOURNOI-BABY-FOOT.md)
 - [Guide de premier essai](docs/PREMIER-ESSAI.md)
 - [Scènes, modèles, CSV et sauvegardes](docs/LOTS-1-2.md)

@@ -1,0 +1,33 @@
+{
+  "result": "PASS",
+  "runtime": "v22.23.4",
+  "platform": "darwin",
+  "arch": "arm64",
+  "companionPage": "graphX · BABY-FOOT XL",
+  "payload": {
+    "files": 71,
+    "sha256": "0699ab1645f4714fb1fc954ebb2752c3181abd78a2bc301c3ec1408250de73b3",
+    "module": "graphx-studio-2.0.0.tgz",
+    "moduleSHA256": "12dfac823f1fc14f9e92974180a516d6da55a778fe8c5b7e6aad36902aa32b2e"
+  },
+  "events": [
+    [
+      "READY",
+      "LIVE",
+      "IDLE"
+    ],
+    [
+      "READY"
+    ]
+  ],
+  "checks": [
+    "Lancement sur profil neuf, tournoi de six éléments, graphismes hors antenne et décodeur natif indisponible.",
+    "Les points d’entrée du lanceur Mac, du Studio, du lecteur, du conducteur mixte, de la régie et d’OBS servent leurs liens et ressources.",
+    "Companion sur SSE : scène match, feedback score, point et retrait. GO vidéo refusé. Archive du tournoi réimportée.",
+    "Fermeture sur EOF avec code zéro puis relance : nom et projet restaurés, sorties au repos."
+  ],
+  "limits": [
+    "Sur Darwin les fichiers Node.exe et LICENSE-Node.txt du runtime Windows sont remplacés pour cet essai par le processus Node macOS installé.",
+    "Les boutons du vrai lanceur WinForms, le shell et le rendu DirectX restent à exercer sur Windows x64."
+  ]
+}

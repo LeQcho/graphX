@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-05T22:18:26.316Z",
+  "result": "PASS",
+  "checks": [
+    "Transparent startup: full HD, alpha zero.",
+    "Renderer heartbeat remains fresh for a static transparent frame without false freeze alarms.",
+    "Native animated title settles with correct opaque and transparent pixels.",
+    "Changing a draft does not change the native program frame.",
+    "Explicit live update changes the native frame.",
+    "Studio Escape preserves on-air layers during editing, IME composition, dialog dismissal and key repeat, and clears once from the rundown.",
+    "OBS page joins the current program and preserves exact PNG alpha samples.",
+    "PNG alpha 0/64/128/192/255 preserved exactly; raw BGRA premultiplication verified.",
+    "All seven built-in template types rendered in the native full-HD window.",
+    "Four independent active layers render together.",
+    "Scene resources acknowledged by native renderer before a shared two-layer GO.",
+    "Native program monitor returns a timestamped 960×540 transparent proxy.",
+    "A corrupt PNG is refused by real native decoding before replacing the on-air scene.",
+    "Emergency clear returns all 2,073,600 pixels to alpha zero.",
+    "A typed sports template instantiates from Studio and renders logo, score, clock and title. Explicit title correction preserves the upper-half pixels and all four live instances.",
+    "Mode B: native held picture stays private in CUE, real opaque wipe at 640 ms gates GO, red clip underneath the existing graphic.",
+    "Retiring the clip through the exit stinger restores transparency and preserves the on-air graphic instance.",
+    "An incomplete alpha wipe is rejected from the rendered pixels without consuming the cued clip.",
+    "ProRes 4444: the native decoder, preloaded alpha samples and 400 ms cut point drive a full entry and return on the graphics program.",
+    "Une couche masquée laisse passer les pixels du clip en mode B, disparaît sur OBS graphique, puis retrouve son instance à la sortie.",
+    "Suspending the graphics frame loop latches a renderer fault and rejects the program monitor. A fresh heartbeat and HD paint restore monitoring with physical outputs still disarmed."
+  ],
+  "samplesBGRA": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      32,
+      64,
+      64
+    ],
+    [
+      32,
+      64,
+      128,
+      128
+    ],
+    [
+      48,
+      96,
+      192,
+      192
+    ],
+    [
+      64,
+      128,
+      255,
+      255
+    ]
+  ],
+  "renderUnderFourLayers": {
+    "fps": 50,
+    "frames": 908,
+    "width": 1920,
+    "height": 1080,
+    "lastPaint": 1796509088076.5127,
+    "lastTick": 1796509088072.7556
+  },
+  "hardware": {
+    "driver": true,
+    "driverVersion": "15.2",
+    "sdkVersion": "15.3",
+    "devices": []
+  },
+  "limits": [
+    "Devices are enumerated only. No hardware output is started. Physical key/fill, genlock, driver scheduling and end-to-end latency are unverified."
+  ]
+}

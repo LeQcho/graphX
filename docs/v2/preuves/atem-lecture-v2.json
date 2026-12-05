@@ -1,0 +1,32 @@
+{
+  "model": "ATEM Mini Extreme ISO G2",
+  "me": 1,
+  "program": 1,
+  "preview": 6000,
+  "transitioning": false,
+  "fadeToBlack": false,
+  "backgroundOnly": true,
+  "downstreamKeys": [
+    {
+      "transitioning": false,
+      "key": 3211,
+      "onAir": true,
+      "tie": false,
+      "fill": 3210,
+      "masked": false
+    },
+    {
+      "transitioning": false,
+      "key": 3011,
+      "onAir": false,
+      "tie": false,
+      "fill": 3010,
+      "masked": false
+    }
+  ],
+  "inputsEnumerated": 33,
+  "access": "read-only",
+  "endpoint": "adresse enregistrée dans ATEM Software Control",
+  "dateLocale": "2026-12-05",
+  "sortiesModifiees": false
+}

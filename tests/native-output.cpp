@@ -1,5 +1,6 @@
 #include "../engine/output-format.h"
 #include "../engine/pixels.h"
+#include "../engine/pcm-ring.h"
 #include <array>
 #include <cassert>
 #include <iostream>
@@ -10,12 +11,13 @@ struct Driver {
     BMDPixelFormat accepted;
     HRESULT result = S_OK;
     bool reportsSupport = true, changesMode = false;
+    BMDSupportedVideoModeFlags expectedFlags = bmdSupportedVideoModeKeying;
     HRESULT DoesSupportVideoMode(BMDVideoConnection connection, BMDDisplayMode mode,
         BMDPixelFormat pixel, BMDVideoOutputConversionMode conversion,
         BMDSupportedVideoModeFlags flags, BMDDisplayMode* actual, bool* supported) {
         assert(connection == expected);
         assert(conversion == bmdNoVideoOutputConversion);
-        assert(flags == bmdSupportedVideoModeKeying);
+        assert(flags == expectedFlags);
         *actual = changesMode ? bmdModeHD1080p25 : mode;
         *supported = reportsSupport && pixel == accepted;
         return result;
@@ -57,6 +59,25 @@ int main() {
     for (int i=0;i<256;++i) {
         const unsigned alpha=(unsigned(converted[i*4]&0x3f)<<4)|(converted[i*4+1]>>4);
         assert(alpha==unsigned(i*1023+127)/255);
+    }
+    Driver clean{bmdVideoConnectionUnspecified,bmdFormat8BitYUV};
+    clean.expectedFlags=bmdSupportedVideoModeDefault;
+    assert(graphx::cleanFormat(&clean,bmdModeHD1080p50).pixel==bmdFormat8BitYUV);
+    clean.changesMode=true;
+    assert(!graphx::cleanFormat(&clean,bmdModeHD1080p50));
+    graphx::bgraToUYVY(input,bytes.data(),2,2,256);
+    const uint8_t blackUYVY[]={128,16,128,16}, whiteUYVY[]={128,235,128,235};
+    assert(memcmp(bytes.data(),blackUYVY,4)==0 && memcmp(bytes.data()+256,whiteUYVY,4)==0);
+    graphx::StereoBuffer audio;
+    const int16_t pcm[]={-12000,12000,-100,100};
+    std::array<int16_t,8> block{};
+    assert(audio.write(pcm,2)==2 && audio.read(block.data(),4)==2);
+    assert(memcmp(block.data(),pcm,sizeof(pcm))==0 && block[4]==0 && block[7]==0);
+    audio.write(pcm,2);audio.clear();assert(audio.read(block.data(),2)==0);
+    for(const int64_t scale:{30000,60000}){
+        int64_t total=0;
+        for(int i=0;i<scale;++i)total+=graphx::audioBoundary((i+1)*1001LL,scale)-graphx::audioBoundary(i*1001LL,scale);
+        assert(total==1001LL*48000);
     }
     std::cout << "ATEM/UltraStudio negotiation, Ay10 colors, alpha ramp and row alignment: OK\n";
 }

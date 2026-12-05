@@ -8,15 +8,15 @@ class GraphXClient extends EventEmitter{
  connect(g){
   if(this.stopped||g!==this.generation)return;let buffer='',failed=false,lastSeen=Date.now();
   const fail=error=>{if(failed||g!==this.generation||this.stopped)return;failed=true;clearInterval(this.watchdog);this.req?.destroy();this.online=false;this.emit('status',false,error?.message||'Moteur déconnecté');this.retry=setTimeout(()=>this.connect(g),1500);};
-  this.req=http.get(this.url+'/api/events',res=>{
+  this.req=http.get(this.url+'/api/events?heartbeat=1',res=>{
    if(res.statusCode!==200){res.resume();fail(Error(`Connexion HTTP ${res.statusCode}`));return;}res.setEncoding('utf8');
    res.on('data',chunk=>{if(g!==this.generation||failed)return;lastSeen=Date.now();buffer+=chunk;if(buffer.length>2*1024*1024)return fail(Error('Réponse trop volumineuse.'));
-    let end;while((end=buffer.indexOf('\n\n'))!==-1){const block=buffer.slice(0,end);buffer=buffer.slice(end+2);const data=block.split('\n').filter(l=>l.startsWith('data:')).map(l=>l.slice(5).trim()).join('\n');if(data){try{this.accept(JSON.parse(data));}catch(e){fail(e);return;}}}
+    let end;while((end=buffer.indexOf('\n\n'))!==-1){const block=buffer.slice(0,end);buffer=buffer.slice(end+2);if(block.split('\n').some(line=>line.trim()==='event: heartbeat'))continue;const data=block.split('\n').filter(l=>l.startsWith('data:')).map(l=>l.slice(5).trim()).join('\n');if(data){try{this.accept(JSON.parse(data));}catch(e){fail(e);return;}}}
    });res.on('end',()=>fail());res.on('error',fail);
-  });this.req.on('error',fail);this.watchdog=setInterval(()=>{if(Date.now()-lastSeen>30000)fail(Error('Moteur sans réponse.'));},1000);
+  });this.req.on('error',fail);this.watchdog=setInterval(()=>{if(Date.now()-lastSeen>(this.state?.playout?5000:30000))fail(Error('Moteur sans réponse.'));},1000);
  }
  now(){return (this.clockBase||Date.now())+performance.now()-(this.clockTick||performance.now());}
- async request(path,body){if(body&&path==='/api/action')body={...body,requestId:randomUUID()};const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);try{const r=await fetch(this.url+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,signal:controller.signal});const data=await r.json();if(!r.ok)throw Error(data.error||`HTTP ${r.status}`);return data;}finally{clearTimeout(timer);}}
+ async request(path,body){if(body&&path==='/api/action')body={...body,requestId:randomUUID()};const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);try{const r=await fetch(this.url+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,signal:controller.signal});const data=await r.json();if(!r.ok)throw Error(data.message||data.error||`HTTP ${r.status}`);return data;}finally{clearTimeout(timer);}}
  async clear(){
   if(!this.online)throw Error('graphX déconnecté : retrait non envoyé.');
   this.panicGeneration++;

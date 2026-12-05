@@ -1,5 +1,9 @@
 # Feuille de route de développement
 
+## Avancement de la candidate
+
+Le lot M1 a reçu la validation logicielle du propriétaire. La branche 2.0 intègre M2 à M8. M9 dispose de résultats sur les moteurs réels, le simulateur et le G2 en lecture seule. Le kit Apple Silicon de M10 est destiné à la répétition. La décision de mise en service dépend de la capture des deux sorties, de la console, du Replay et de la reprise au pupitre sur la configuration retenue. La feuille ci-dessous conserve les estimations d’origine. [Bilan M2–M10 et preuves](RECETTE_2.md)
+
 ## Ordre et capacité de travail
 
 Le chemin critique est **référence V1 → mesure des sorties et des horloges → première image et son cués → stinger dont la couverture est mesurée → CUT confirmé → répétition complète**. Une nouvelle interface peut masquer une mauvaise route ou une divergence de temps. Faire la première maquette hors antenne dès M0, puis intégrer chaque écran quand son moteur fournit des états réels.

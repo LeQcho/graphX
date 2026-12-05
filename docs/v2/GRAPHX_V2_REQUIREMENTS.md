@@ -1,6 +1,6 @@
 # GraphX 2.0 — exigences produit
 
-**Proposition du 5 décembre 2026 à valider.** Le premier service visé est un poste qui envoie les habillages et les stingers sur un DSK, joue une vidéo avec son sur une entrée indépendante et rend le direct à la source actuellement choisie en Preview. Le réalisateur peut reprendre la main à chaque étape. Un opérateur titres doit aussi pouvoir travailler avec la seule V1 pendant la transition.
+**Architecture approuvée le 5 décembre 2026.** Les statuts de départ du tableau documentent la V1. La [recette 2.0](RECETTE_2.md) indique les réalisations et les exigences encore soumises au banc. Le premier service visé est un poste qui envoie les habillages et les stingers sur un DSK, joue une vidéo avec son sur une entrée indépendante et rend le direct à la source actuellement choisie en Preview. Le réalisateur peut reprendre la main à chaque étape. Un opérateur titres doit aussi pouvoir travailler avec la seule V1 pendant la transition.
 
 ## Lire le carnet
 

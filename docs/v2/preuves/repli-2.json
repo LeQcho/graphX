@@ -1,0 +1,92 @@
+{
+  "result": "PASS",
+  "date": "2026-12-05T22:18:41.284Z",
+  "reference": {
+    "tag": "v0.4.2",
+    "commit": "9c8473d6b7527c7eb32b6de5cde130ea4cfaa428"
+  },
+  "candidateVersion": "2.0.0-rc.1",
+  "candidateStudioSha256": "282379f1534c1310d3690a23a588f8430d6bc9dfcb7a970f47418548847bfdeb",
+  "node": "v24.22.3",
+  "os": "darwin",
+  "arch": "arm64",
+  "mode": "web, loopback only",
+  "timing": "rollbackVerifiedMs spans copying the saved profile, checking file hashes, starting tagged Node, verifying idle state and reading back referenced media.",
+  "checks": [
+    "full normalized projects, cue order and stable references",
+    "SHA-256 of every referenced asset",
+    "unchanged original profile tree and source fixtures",
+    "candidate edit survives reverse portable import",
+    "candidate restarts offline after closing with a live cue",
+    "tagged code restarts offline from original profile and an authentic .bak",
+    "software GO and OUT"
+  ],
+  "limits": [
+    "No SDI, ATEM, audio, browser storage, Windows launcher or physical Companion surface exercised"
+  ],
+  "projects": [
+    {
+      "fixture": "tests/fixtures/v1/schema1.graphx",
+      "sha256": "1e548294065ad559ae796682d84cd491bb8d0a74077a0b81ce959f0317c57129",
+      "id": "ae6aa064-35b0-4f03-9a04-c55b4e70baff",
+      "cues": 7,
+      "media": [],
+      "witnessFiles": 3,
+      "copyMs": 3,
+      "rollbackVerifiedMs": 45,
+      "playedThenRemoved": "58106cbc-a7f9-42dc-9e7e-246af4561b5e",
+      "referenceExportSha256": "79ece50ac1ac99b532c9cdb04ca44e30868be3d3c13699095d8394f13947ddc4",
+      "candidateExportSha256": "bc1b0ce3b25e68ce5f86a88204ff34e9faccfb31c092a8c80d9f63333787f181",
+      "corruptArchiveCheck": "not applicable to JSON",
+      "recoveredFromBak": true
+    },
+    {
+      "fixture": "examples/Tournoi-baby-foot.graphx",
+      "sha256": "909abc5e00ca614444ecc7926cbcda248cc6665e78ef41ccabb0f420cca1f82e",
+      "id": "tournoi-baby-foot",
+      "cues": 6,
+      "media": [],
+      "witnessFiles": 3,
+      "copyMs": 2,
+      "rollbackVerifiedMs": 51,
+      "playedThenRemoved": "match",
+      "referenceExportSha256": "efc089fda1b36e11e9fa382b600b7492dbb0cec71fc12f649593dfdd03a3c519",
+      "candidateExportSha256": "b60d2bb832dafbcb10b98e412529a68f3f3cd0f07dfe696dcae3440fc372cea4",
+      "corruptArchiveCheck": "not applicable to JSON",
+      "recoveredFromBak": true
+    },
+    {
+      "fixture": "tests/fixtures/v1/media.graphx",
+      "sha256": "1311e78f2f50f3e8961f9d1a31bc14cba5fd7f1e36edfad8243b8706e85ed62f",
+      "id": "regie-media-v1",
+      "cues": 6,
+      "media": [
+        "1ff32325b76d7b21dce6238f293c140917c4b2003371443d720563ca27e41374.webm",
+        "8e79e9593c540bc23c6a8fcc9982d21a47d4806e56c762f7e4b0ff6f5f1d41be.png"
+      ],
+      "witnessFiles": 5,
+      "copyMs": 2,
+      "rollbackVerifiedMs": 50,
+      "playedThenRemoved": "habillage",
+      "referenceExportSha256": "1311e78f2f50f3e8961f9d1a31bc14cba5fd7f1e36edfad8243b8706e85ed62f",
+      "candidateExportSha256": "827463a013887a109abddc62e3a208f0b6f0b1d5a6055471a9bd8538fe71b255",
+      "corruptArchiveCheck": "rejected",
+      "recoveredFromBak": true
+    },
+    {
+      "fixture": "tests/fixtures/v1/limite-250.graphx",
+      "sha256": "b550df6c9f81cb1bfa5a92c5651447f6c5e87054c3b763309173d122019be68e",
+      "id": "limite-v1",
+      "cues": 250,
+      "media": [],
+      "witnessFiles": 3,
+      "copyMs": 2,
+      "rollbackVerifiedMs": 51,
+      "playedThenRemoved": "repere-001",
+      "referenceExportSha256": "6fd15554ea9232d9b4ea81179f2c4ed2bffc882f185ea46ad6bcc3ba4d88efaa",
+      "candidateExportSha256": "4a404467ac0e87be43e22fc71fe407687974b1daff23fb3ee1cbc1ee6f9a0cd3",
+      "corruptArchiveCheck": "not applicable to JSON",
+      "recoveredFromBak": true
+    }
+  ]
+}

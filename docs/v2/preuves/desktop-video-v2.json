@@ -1,0 +1,61 @@
+{
+  "access": "énumération seule, sorties fermées",
+  "observations": [
+    {
+      "utc": "2026-12-05T21:21:58.162Z",
+      "inventory": {
+        "driver": true,
+        "driverVersion": "15.2",
+        "sdkVersion": "15.3",
+        "devices": [
+          {
+            "id": "4079253664",
+            "name": "ATEM Mini Extreme ISO G2",
+            "externalKey": true,
+            "internal": true,
+            "sdi": false,
+            "modes": [
+              25,
+              30,
+              50,
+              59.94,
+              60
+            ],
+            "formats": [
+              {
+                "fps": 25,
+                "pixelFormat": "YUVA 10 bits"
+              },
+              {
+                "fps": 30,
+                "pixelFormat": "YUVA 10 bits"
+              },
+              {
+                "fps": 50,
+                "pixelFormat": "YUVA 10 bits"
+              },
+              {
+                "fps": 59.94,
+                "pixelFormat": "YUVA 10 bits"
+              },
+              {
+                "fps": 60,
+                "pixelFormat": "YUVA 10 bits"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "utc": "2026-12-05T22:00Z",
+      "inventory": {
+        "driver": true,
+        "driverVersion": "15.2",
+        "sdkVersion": "15.3",
+        "devices": []
+      },
+      "note": "Nouvel inventaire sur ce poste. Aucun périphérique disponible à cet instant."
+    }
+  ]
+}

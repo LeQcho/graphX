@@ -1,0 +1,61 @@
+# Conduire le lecteur vidéo et le conducteur mixte
+
+## Préparer puis lire un clip
+
+1. Dans le Studio, ouvrir **Lecteur vidéo**. L’écran peut rester sur un second moniteur de contrôle. **Graphics** conserve le conducteur graphique, les touches et les projets V1.
+2. Choisir **Importer** dans la bibliothèque. Les conteneurs acceptés sont MOV, MP4 et WebM. Pour un MOV restauré sur un autre Mac, **Préparer le dérivé MOV** reconstruit sa version de lecture depuis l’original. Le décodage dépend des codecs disponibles dans le moteur. Un nouveau clip doit passer son premier CUE avant le départ.
+3. Sélectionner une ligne de la bibliothèque ou de la playlist. Régler les points IN/OUT en secondes avec trois décimales si nécessaire. Un OUT vide désigne la fin du clip. **Enregistrer les réglages** les conserve dans la bibliothèque. **Maintenir la dernière image** conserve la dernière image en fin de lecture. **Lire en boucle** prépare de nouveau le début du clip à chaque tour.
+4. Appuyer sur **CUE sélection**. Pendant la préparation, le GO reste verrouillé et le son du clip reste coupé. Une fois l’image acquittée, l’écran affiche le point temporel et une vignette de l’image décodée dans **Préparation**. La mire peut commencer sur une image entièrement noire. L’indicateur de préparation reste valable pour cette instance seulement.
+5. Le **GO vidéo** démarre le clip du lecteur, même si un autre média est sélectionné dans la bibliothèque. **Sortie GraphX** affiche un retour de contrôle échantillonné du moteur. Pour un trajet avec stinger, passer par **Régie & sorties** et sa transition d’entrée. L’observation du mélangeur reste dans cet espace.
+6. **Pause** maintient la position. **Reprendre** continue la lecture. **Positionner** et **CUE au point IN** effectuent une nouvelle préparation. **Stop vidéo** arrête le lecteur et verrouille son GO. Sur une entrée vidéo exposée au mélangeur, reprendre d’abord une autre source si le maintien d’un signal est nécessaire.
+
+La page verrouille la conduite à la perte de connexion. Au retour, relire le clip et son état avant de déclencher. Les commandes en erreur affichent le motif près du transport.
+
+## Playlists, secours et audio
+
+### Graphismes pendant le clip
+
+Dans **Préparation → Graphismes pendant le clip**, choisir pour chacune des huit couches **Conserver**, **Masquer puis réafficher** ou **Retirer**. Les clips existants conservent toutes les couches par défaut. **Enregistrer les réglages** rend le choix réutilisable sur le clip et dans les archives vidéo. **CUE sélection** prépare le choix pour ce départ.
+
+L’entrée de régie en mode B ou C relève les instances présentes. Au passage au clip, un retrait libère définitivement l’instance graphique. Un masquage conserve son horloge, son score et ses données et s’applique aussi au programme graphique OBS. Les graphismes ajoutés par l’opérateur après le top gardent leur visibilité, y compris sur la même couche. Au retour, seules les instances masquées encore actives redeviennent visibles, avec leurs dernières corrections. Une sortie manuelle ou un CLEAR reste effectif. Un simple CUE ou un échec avant le passage au clip conserve la composition.
+
+- Pendant un clip, sélectionner le prochain média et régler ses points. **CUE suivant** charge une deuxième instance muette. Sa vignette et son PTS s’affichent quand sa première image est tenue. **Annuler le suivant** libère uniquement cette préparation. Le clip courant continue sur le Programme.
+- Après le retour au direct et la libération du lecteur, **Charger sur le lecteur** transfère l’image tenue en CUE. **GO suivant** permet le départ direct en A/B quand la régie le libère. En Split, attendre le tally confirmant une autre source au Programme, charger le suivant, puis lancer sa transition de régie. Une urgence ou la perte du décodeur annule le ticket. [Recette avec le décodeur réel](preuves/preparation-suivante-v2.json)
+- **Ajouter la sélection** ajoute une occurrence en fin de playlist. Les flèches déplacent une occurrence. Une suppression dans la playlist conserve le fichier importé. **Gérer les playlists** permet de créer et de renommer les listes. **Playlist active** choisit celle utilisée par CUE suivant/précédent.
+- Garder **Attendre l’opérateur** pour enchaîner sur un top manuel. **Enchaîner le suivant** engage le clip suivant après confirmation de sa première image. Une erreur de préparation doit être traitée avant la reprise.
+- L’archive vidéo **.gxplayout** contient la bibliothèque, les fichiers et les playlists. L’export **.graphx** du Studio contient le projet graphique. Dans **Archive vidéo**, exporter avant de remplacer une bibliothèque. La restauration s’effectue au repos et demande une confirmation.
+- Dans **Audio du lecteur**, sélectionner une destination et **Appliquer** pendant que le son est coupé. **Canaux programme** propose alors les paires que le pilote a déclarées au moteur, par exemple **3 / 4**. Choisir la paire, le gain général et le retard de 0 à 500 ms puis appliquer. Le bus de mesure et la sortie embarquée utilisent **1 / 2**. Une modification du nombre de canaux oblige à confirmer le routage. Le profil de poste garde la paire, le gain et le retard de chaque destination dans `audio-routes-v2.json`. L’inspecteur conserve le gain du clip dans la bibliothèque.
+- Après une relance, sélectionner la route, vérifier la paire sur la console puis ouvrir le son. Le RMS et les crêtes indiquent la contribution du clip au programme. Les maxima G/D et l’indication **SATURATION** restent affichés après Stop jusqu’à **Effacer les crêtes** ou un changement de route.
+- Si les noms d’interfaces sont masqués, **Identifier les sorties audio → Autoriser la détection audio** ouvre la demande système de microphone. L’entrée est relâchée immédiatement après accord. Une sortie externe est choisie par son identifiant ; vérifier la paire stéréo dans la console. **Sortie SDI réservée** est proposée lorsque la route embarquée est disponible. La perte de cette route désactive le son.
+- Pour préparer au casque, sélectionner un casque distinct du programme, cuer un clip et choisir **Écouter le clip cué**. La préécoute dispose de son propre curseur et de son indicateur de niveau. Le programme conserve le CUE silencieux et la position armée. GO, Stop ou une autre préparation arrêtent cette écoute. L’option **Bus de mesure 48 kHz** permet une recette locale silencieuse. [Mesures logicielles de la préécoute, du gain et du retard](preuves/recette-audio-v2.json)
+- Pour un stinger sonore, ouvrir **Régie**, choisir sa règle, cocher **Diffuser le son du stinger sur le Programme**, régler le gain en dB et enregistrer. Attendre la préparation de la piste avant le GO de transition. Le son rejoint la même destination que le clip. Le maintien de l’image de couverture suspend le son du stinger et une annulation le coupe. [Recette logicielle du stinger sonore](../../tests/stinger-sound-qa.cjs)
+
+## Conduite mixte
+
+Dans **Conducteur mixte**, ajouter un graphique, un clip vidéo direct ou une entrée clip avec transition de régie. L’armement d’une vidéo lance le CUE silencieux du clip visé. L’entrée attend sa première image et le stinger d’entrée sélectionné par la régie. Le top **Retour vers le Preview courant** emploie la transition OUT du clip engagé. Le mode, les bus observés, le profil physique éventuel et les gardes de présentation sont vérifiés en régie. Une manœuvre du pupitre entre l’armement et le GO demande un nouvel armement. Le réalisateur sélectionne la source de retour en Preview.
+
+Un top audio coupe ou ouvre le son Programme sur sa destination déjà affectée. L’ouverture demande une destination disponible. L’action locale **Poser un repère de conduite** inscrit son libellé et l’heure du GO dans le journal du poste. Les notes et les débuts de groupe figurent dans l’ordre de passage. **Armer suivant** et **Armer précédent** passent au top jouable suivant ou précédent. Déplacer un début de groupe déplace aussi les lignes jusqu’au prochain groupe. Le champ Groupe permet également d’étiqueter une ligne.
+
+Le bandeau affiche le top armé, le dernier GO et le motif d’un verrouillage. **GO du top armé** vise ce top précis. Un changement de contenu graphique ou un nouvel armement vidéo depuis un autre poste impose de réarmer. **Désarmer** révoque le départ en attente du conducteur. Si celui-ci a déjà soumis un CUT, la procédure de secours de la régie s’applique.
+
+Saisir la durée prévue de chaque top en secondes. Le premier GO démarre le temps écoulé. Le poste affiche le prévu, l’écoulé et le restant du conducteur ainsi que les temps du top en cours. Un nouveau GO inscrit la durée du top précédent. **HOLD conduite** suspend ces horloges et désarme le départ en attente. **Reprendre la conduite** relance le décompte et permet un nouvel armement. **Stop conduite** remet à zéro le chronométrage et la navigation. Les commandes de sécurité vidéo et audio de la régie agissent sur les sorties indépendamment du chronométrage.
+
+Pour transférer tout le spectacle, utiliser une [archive complète .gxshow](ARCHIVE_SPECTACLE.md). L’ordre, les notes et les références sont conservés dans le fichier `rundown-v2.json` du profil GraphX. Sauvegarder le profil complet pour conserver le conducteur mixte avec ses deux bibliothèques. Après redémarrage, armer le top voulu.
+
+## Companion
+
+Importer le module **graphx-studio 2.0.0** dans une installation Companion de recette et utiliser le port local affiché dans GraphX. Les presets graphiques existants gardent leur sens. **Lecteur vidéo** ajoute le CUE du premier clip ou d’un média fixe, GO/reprise, pause, Stop, retour au point IN, navigation et mute. **Conducteur mixte** comporte ses propres touches GO, armement et désarmement. L’état prêt, le clip, le temps restant, la playlist et le dernier refus sont disponibles comme variables. La touche GO utilise la génération observée à l’appui.
+
+## Organiser et retrouver les originaux
+
+Déposer un ou plusieurs fichiers sur la bibliothèque, ou utiliser **Importer**. **Fichier source et classement** donne accès aux caractéristiques lues dans le média, à sa vignette, au dossier et à la catégorie. La recherche porte sur le nom du fichier, le dossier et la catégorie. Les dossiers sont des classements internes au spectacle. Les originaux conservent leurs identifiants quand leur classement change. La cadence affichée provient des métadonnées et peut être nominale pour un média VFR.
+
+Si une copie locale manque, **Relocaliser l’original** vérifie l’empreinte SHA-256 avant de rétablir le fichier. Un fichier portant le même nom et un contenu différent est refusé. Un nouveau CUE est nécessaire pour armer le lecteur. Une consultation de la vignette du catalogue laisse le transport au repos.
+
+Dans la playlist, déplacer une occurrence par glisser-déposer ou avec ses flèches. **Dupliquer sous ce nom** conserve l’ordre, les occurrences, le mode de fin, le groupe et les règles de transition de la liste d’origine. La liste active reste sélectionnée. **Groupe de playlists** réunit les listes dans le sélecteur. Le libellé **Suivant** identifie le prochain clip.
+
+## Disposition et clavier
+
+Le lecteur, le conducteur et Régie disposent chacun du panneau **Disposition et raccourcis de ce poste**. Le curseur redimensionne les deux panneaux sur un écran large. Les attributions et la largeur sont mémorisées dans le navigateur pour l’adresse du moteur et l’espace concernés. Par défaut **Alt + Maj + 1** prépare la sélection dans le lecteur et **Alt + Maj + 2** exécute son GO. En Régie, ces deux touches commandent l’entrée et le retour. Le panneau affiche les autres attributions et accepte la désactivation d’une touche. Une saisie, une composition de caractères, un dialogue ou une touche maintenue inhibent le déclenchement. Les mêmes gardes s’appliquent qu’avec les boutons.
+
+En préparation, **Image suivante** cible la fin mesurée de la trame tenue. **Image précédente** cible l’instant juste avant son PTS. Chaque pas exige un nouvel acquittement du décodeur et conserve le silence. Le compteur **TC non-drop** numérote les images à la cadence de sortie du projet. Le PTS en millisecondes identifie séparément l’image du média, y compris en cadence variable.

@@ -1,0 +1,14 @@
+{
+  "dateUTC": "2026-12-05",
+  "application": "OBS Studio 33.0.1 (40954849292), macOS ARM64",
+  "resultat": "Contrôle alpha non validé dans OBS natif",
+  "isolation": "La fonction os_get_config_path du libobs livré et Foundation ont confirmé avant lancement que la racine du profil est dans le répertoire temporaire. Salon GraphXQA vide au démarrage. L’accès aux fichiers du dossier personnel, les écritures hors profil, la caméra, le microphone et le réseau extérieur sont restreints pour le processus de recette.",
+  "observations": [
+    "OBS a rendu sa scène de test en 640 × 360. L’API obs-websocket locale a confirmé zéro entrée initiale et des sorties de diffusion et d’enregistrement arrêtées.",
+    "La source de type browser_source a été créée dans cette scène avec l’URL /obs.html du moteur GraphX temporaire. OBS a journalisé « CEF failed to initialize. Exit code: 21 ».",
+    "GetSourceScreenshot a renvoyé un PNG 320 × 180 contenant 57 600 pixels transparents au repos et après le GO de la scène Match. Le titre n’étant jamais apparu, le contrôle du retrait n’est pas concluant.",
+    "L’instance OBS de recette a été fermée."
+  ],
+  "effetObserve": "Le plugin intégré mac-virtualcam a journalisé la demande de remplacement de l’extension caméra virtuelle macOS 32.0.4 (20197751539) par 33.0.1 (40954849292), puis son activation réussie, lors du démarrage. Aucune commande de caméra virtuelle n’a été envoyée. Cette action autonome d’OBS concerne une extension système.",
+  "aQualifier": "L’affichage du titre alpha puis son retrait dans le navigateur natif OBS restent à vérifier sur un poste de répétition dédié."
+}

@@ -1,0 +1,22 @@
+TAP version 13
+# Subtest: complete show restores real V1 media, playout, templates and mixed rows on an isolated idle profile
+ok 1 - complete show restores real V1 media, playout, templates and mixed rows on an isolated idle profile
+  ---
+  duration_ms: 92.0575
+  type: 'test'
+  ...
+# Subtest: damaged show and occupied destination preserve existing user data and leave no partial restore
+ok 2 - damaged show and occupied destination preserve existing user data and leave no partial restore
+  ---
+  duration_ms: 20.572125
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 189.350375

@@ -1,0 +1,52 @@
+{
+  "result": "PASS",
+  "runtime": "Electron 45.1.0",
+  "reference": "v0.4.2",
+  "pixels": {
+    "comparisons": 28,
+    "curveAlphas": {
+      "linear": 64,
+      "ease-in": 4,
+      "ease-out": 147,
+      "ease-in-out": 16
+    },
+    "slidingEdgeX": 9,
+    "incoming": [
+      255,
+      0,
+      0,
+      64
+    ],
+    "outgoing": [
+      255,
+      0,
+      0,
+      223
+    ],
+    "before": [
+      255,
+      0,
+      0,
+      255
+    ],
+    "midpoint": [
+      128,
+      0,
+      128,
+      255
+    ],
+    "reedit": [
+      128,
+      0,
+      128,
+      255
+    ],
+    "end": [
+      0,
+      255,
+      0,
+      255
+    ]
+  },
+  "inspector": "Durées, effets et courbes distincts enregistrés, puis retour au mode historique."
+}

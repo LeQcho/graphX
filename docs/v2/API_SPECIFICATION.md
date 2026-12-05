@@ -17,7 +17,9 @@ Hôte `127.0.0.1`, port 4318 nominal sur Mac natif, 4317 web/Windows, ou port ef
 | POST /api/scan, POST /api/output | Inventaire et demande démarrage/arrêt du helper natif. L'accusé HTTP de démarrage précède l'événement matériel de démarrage. |
 | GET /api/backups, POST /api/restore, GET /api/journal, GET /api/diagnostics | Sauvegardes et récupération hors antenne, état et diagnostic exportable. |
 
-## Contrat V2 proposé, à implémenter après accord
+## Contrat d’architecture retenu au cadrage
+
+Pour piloter la candidate, utiliser les routes et corps effectivement servis. [Contrat livré du lecteur, du conducteur et de la régie](PLAYOUT_API_V2.md)
 
 Conserver les routes et schémas V1 pour les clients existants. Ajouter un espace `/api/v2` commun au Studio et au module. HTTP + SSE suffit à envoyer des commandes ponctuelles et recevoir des états. Réexaminer WebSocket si une mesure démontre un besoin bidirectionnel soutenu. La commande de retour physique reste dans l'adaptateur ATEM, soumise à toutes les gardes.
 

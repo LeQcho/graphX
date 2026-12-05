@@ -11,3 +11,8 @@ contextBridge.exposeInMainWorld('graphXNative',{
   catch(error){ipcRenderer.send('graphx:prepared',{id:request.id,error:String(error.message||error)});}
  })
 });
+
+contextBridge.exposeInMainWorld('graphXProduction', {
+  onCommand: handler => ipcRenderer.on('graphx:production', (_event, command) => handler(command)),
+  report: event => ipcRenderer.send('graphx:production-report', event)
+});

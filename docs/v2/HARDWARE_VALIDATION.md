@@ -7,7 +7,7 @@
 | V1, rendu logiciel | Les suites de référence et le rendu Electron isolé ont été rejoués. Le rapport récent contient les contrôles sur bitmaps en mémoire. | Garder comme oracle du contenu logiciel. [Rapport V1](preuves/rendu-v042.json) |
 | G2 détecté physiquement en Thunderbolt, 5 décembre | Le scan de lecture seule a énuméré le G2, pilote 15.2, keying externe, connecteur intégré, YUVA 10 bits en 1080p25/30/50/59,94/60. | Détection vérifiée sur ce poste. Aucune activation ni commutation dans cette session. |
 | G2, sortie transparente, essai historique du 12 novembre | Demande 1080p50, 23 puis 48 images achevées dans les relevés. Zéro retard, perte ou erreur déclarés sur cet essai bref. | Ouverture historique vérifiée sur ce matériel. Mesure réelle de cadence, signal visible et longue durée toujours ouvertes. [Compte rendu](../ATEM-THUNDERBOLT.md) |
-| GraphX V2, tous flux | Architecture et scénarios proposés. | Les 20 essais ci-dessous sont **à exécuter**. Aucune configuration V2 n’est qualifiée pour une prestation. |
+| GraphX V2, tous flux | Recette des moteurs, du poste et de la distribution. G2 observé sur le réseau et via Desktop Video. | Les captures des 20 scénarios restent à réaliser sur la chaîne physique choisie. [Résultats logiciels par scénario](RECETTE_2.md) |
 
 Une fiche emploi/matériel s’applique à une seule combinaison de Mac, système, build, pilote, modèle, firmware, profil, cadence, câblage et chemin de sortie. Changer une de ces données réouvre les essais impactés. Citer la capture ou le relevé mesuré avec son identifiant lors de toute annonce de compatibilité.
 
@@ -67,3 +67,11 @@ Le numéro correspond au scénario obligatoire du brief. Le résultat initial de
 | Conclusion | Réussi / échec / non concluant / non exécuté, preuve, limites exactes, incidents et décision de retest ou d’ouverture en production |
 
 Comparer V1 et V2 sur le même montage pour les chemins communs. Pour les nouveaux chemins, mesurer d’abord les appareils isolément puis ensemble et valider avec la régie les seuils de latence, dérive, temps de reprise et marge opaque. Conserver la valeur maximale et la taille de l’échantillon en plus des percentiles. Réouvrir la qualification après toute modification ayant un effet sur les horloges, la disposition physique ou les formats.
+
+## Mesures V2 et limites de la candidate
+
+Le SDK Switchers a lu le modèle **ATEM Mini Extreme ISO G2**, le M/E 1, ses bus Programme et Preview, 33 entrées et les états des deux DSK sur l’adresse déjà configurée dans ATEM Software Control. Un DSK était en service. Les essais logiciels se sont déroulés sur des profils temporaires. [Observation matérielle en lecture seule](preuves/atem-lecture-v2.json)
+
+Un premier inventaire conservé de Desktop Video 15.2 a énuméré le connecteur interne du G2 avec le keying externe et cinq formats en YUVA 10 bits. Lors d’un contrôle ultérieur le même pilote n’a énuméré aucun appareil. Le catalogue logiciel de la candidate traite aussi 29,97 i/s. La cadence, le format et la présence de chaque ressource doivent être relus sur la régie au démarrage. Aucun deuxième périphérique de sortie propre n’a été observé. [Deux relevés Desktop Video](preuves/desktop-video-v2.json)
+
+Le mode C avec deux cartes, la capture physique du PGM, les voies audio de la console, le pupitre Stream Dock et la coexistence Replay nécessitent la répétition de la configuration cible. Le retour opérateur et la durée de repli sur cette chaîne sont ouverts.

@@ -1,0 +1,71 @@
+{
+  "result": "PASS",
+  "date": "2026-12-05T22:11:05.046Z",
+  "runtime": "45.1.0",
+  "platform": "darwin arm64",
+  "sourceSHA256": {
+    "current": "209a80fcbce3a36758e1b46f1f27cb09ba3187da37149c0196bbec0ba64f4aaa",
+    "standby": "7bcd70e0d362fba52bb93b46da36a65fb65e6fbf22f7e25e853e8329010f0e39",
+    "invalid": "6765d0f906dd144d5b1811be87574121172bce936ffcdbaa30caa2a701d16399"
+  },
+  "duringStandby": {
+    "currentPTSBefore": 240,
+    "currentPTSAfter": 680,
+    "unchangedLiveElement": true,
+    "unchangedLiveInstance": true,
+    "unchangedLiveGeneration": true,
+    "programPixel": {
+      "r": 0,
+      "g": 255,
+      "b": 1,
+      "a": 255
+    },
+    "capturedPaints": 13,
+    "packets": 26,
+    "pcmStereoRate": 48000,
+    "framesPerPacket": 960,
+    "positiveZeroCrossingsPerPacket": [
+      14,
+      15
+    ],
+    "nextMediaElementPausedAndMuted": true,
+    "nextPTS": 480,
+    "nextPreviewPixel": {
+      "r": 254,
+      "g": 0,
+      "b": 0,
+      "a": 255
+    }
+  },
+  "afterReturn": {
+    "adoptedSameMediaElement": true,
+    "extraMediaRequests": 0,
+    "programPTS": 480,
+    "retainedTrim": {
+      "inMs": 505,
+      "outMs": 1000,
+      "hold": false,
+      "clipGain": 0.4
+    },
+    "promotionWithoutGO": {
+      "programAlpha": 0,
+      "paused": true,
+      "muted": true
+    }
+  },
+  "invalidNext": {
+    "state": "Error",
+    "message": "PipelineStatus::DEMUXER_ERROR_COULD_NOT_OPEN: FFmpegDemuxer: open context failed",
+    "liveContinued": true
+  },
+  "guards": [
+    "GO pendant la préparation",
+    "Ticket remplacé ou périmé",
+    "Programme actif",
+    "Split sans tally",
+    "GO direct en mode Split",
+    "Ticket consommé",
+    "Retrait d’urgence pendant la préparation"
+  ],
+  "physicalOutput": false
+}

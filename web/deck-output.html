@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>GraphX · Sortie playout</title>
+  <style>
+    * { margin: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: transparent; }
+    #program { width: 100%; height: 100%; display: block; }
+    #decode { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(100%); pointer-events: none; }
+    #decode video { width: 1px; height: 1px; }
+  </style>
+</head>
+<body>
+  <div id="decode" aria-hidden="true"></div>
+  <canvas id="program" width="1920" height="1080" aria-label="Programme vidéo"></canvas>
+  <script type="module" src="/deck-output.mjs"></script>
+</body>
+</html>

@@ -2,6 +2,18 @@
 
 **Décision à valider.** Livrer d’abord une route Programme stéréo 48 kHz sélectionnée explicitement, un bus de préécoute isolé et un transport lié à la vidéo. Qualifier l’audio embarqué et le périphérique macOS séparément. Activer leur diffusion simultanée uniquement sur les combinaisons dont la dérive et le comportement de panne ont été mesurés.
 
+## Livraison logicielle 2.0 RC1
+
+Le lecteur macOS décode le PCM dans un graphe Web Audio à 48 kHz. Programme stéréo, gain du clip persisté dans la bibliothèque, gain général et retard de 0 à 500 ms par destination, crêtes gauche/droite et RMS sont raccordés au poste de conduite. Après relance, le son repart muet et la destination doit être sélectionnée. L’écoute casque utilise son propre décodeur en CUE. L’autorisation de détection audio est demandée uniquement par une action opérateur. [Conduite](CONDUITE_PLAYOUT.md) · [Routage et compteurs](../../web/deck-audio.mjs)
+
+Une règle de stinger peut activer sa piste sonore et son gain en entrée ou en retour. Le décodeur la prépare avant le déclenchement et la mélange avec le clip sur la route Programme déjà sélectionnée. L’image de couverture maintenue et l’annulation ramènent la contribution du stinger au silence. Un essai avec un MOV ProRes 4444 sonore a vérifié ces étapes dans les blocs PCM en amont du matériel. [Banc de recette des stingers sonores](../../tests/stinger-sound-qa.cjs)
+
+Le banc Electron a utilisé un vrai MP4 AVC/AAC. Pour 100 ms demandées, le départ du signal a été décalé de 4 792 échantillons, soit 99,83 ms, dans les blocs PCM remis à l’IPC. Avec le gain source divisé par deux, la crête collectée est passée de 0,072 à 0,037 de la pleine échelle. Le bus de préécoute a reçu du signal en CUE pendant que le programme restait silencieux. Le test vérifie les blocs stéréo int16 LE de 960 frames et la révocation de la route à sa perte. [Rapport PCM](preuves/recette-audio-v2.json) · [Banc de mesure](../../tests/playout-audio-electron.cjs)
+
+Le casque physique, les canaux embarqués SDI/HDMI, la latence de la console, la dérive sur une longue lecture et la synchronisation mesurée jusqu’au mélangeur restent à qualifier sur les routes retenues.
+
+Sur une sortie locale, GraphX interroge le nombre de canaux annoncé par la destination Web Audio après sélection de son identifiant Core Audio. Le séparateur et le mélangeur multicanal acheminent gauche et droite vers les deux indices choisis. Le banc `OfflineAudioContext` à 48 kHz a produit les signaux 0,25 et −0,50 sur les paires 1/2, 3/4 et 7/8, et exactement zéro sur tous les autres canaux de chaque rendu. Le serveur refuse une paire hors limites et conserve une alarme au niveau numérique maximal pour le clip. [Mesures des paires et du PCM](preuves/recette-audio-v2.json)
+
 ## Point de départ
 
 Dans la V1, `web/match-audio.mjs` déclenche le son de but et le buzzer par Web Audio dans le poste Studio activé. Les remplacements WAV/MP3 et les points IN/OUT se conservent dans IndexedDB du navigateur. Les événements récents sont dédoublonnés et Web Locks limite les onglets actifs d’une même origine quand disponible. Les commandes de test aboutissent à la destination audio du navigateur. Les clips de `web/video.mjs` sont muets. `engine/main.cpp` programme seulement des images. L’audio du match existe et doit rester utilisable pendant la migration. Le routage professionnel du son d’un clip, ses vumètres et la synchro avec la sortie physique sont des développements V2.

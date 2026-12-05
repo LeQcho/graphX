@@ -6,6 +6,9 @@ const {Storage}=require('./storage.cjs');
 const {exportArchive,importArchive,manifest}=require('./archive.cjs');
 const {createClock}=require('./clock.cjs');
 const {Journal}=require('./journal.cjs');
+const {createPlayout}=require('./playout.cjs');
+const {FORMATS}=require('./playout-library.cjs');
+const {exportPlayout}=require('./playout-archive.cjs');
 const {armedPreview}=require('./armed-preview.cjs');
 const {createLiveInputs}=require('./live-inputs.cjs');
 const {pipeline}=require('node:stream/promises');
@@ -24,10 +27,10 @@ function untilAborted(work,signal){
 function json(res,status,value){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'});res.end(JSON.stringify(value));}
 async function body(req,limit=MAX){let n=0,chunks=[];for await(const c of req){n+=c.length;if(n>limit)throw new Error('Requête trop volumineuse.');chunks.push(c);}return JSON.parse(Buffer.concat(chunks).toString()||'{}');}
 const IMAGE_TYPES=new Map([['image/png','png'],['image/jpeg','jpg'],['image/webp','webp']]);
-async function serveVideo(req,res,file){
+async function serveVideo(req,res,file,mime='video/webm'){
  const stat=await fs.promises.stat(file).catch(e=>{if(e.code==='ENOENT')return null;throw e;});
  if(!stat?.isFile()){json(res,404,{error:'Vidéo introuvable.'});return;}
- const size=stat.size,headers={'Content-Type':'video/webm','Cache-Control':'no-store','Accept-Ranges':'bytes'};
+ const size=stat.size,headers={'Content-Type':mime,'Cache-Control':'no-store','Accept-Ranges':'bytes'};
  let start=0,end=size-1,status=200;
  if(req.headers.range){
   const range=/^bytes=(\d*)-(\d*)$/.exec(req.headers.range);
@@ -44,14 +47,65 @@ async function serveVideo(req,res,file){
  if(req.method==='HEAD'){res.end();return;}
  await pipeline(fs.createReadStream(file,{start,end}),res).catch(e=>{if(!res.destroyed)throw e;});
 }
-function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProject,onChange=()=>{},onOutput=async()=>{},onScan=async()=>({driver:false,devices:[]}),onFrame=()=>null,onMonitor=onFrame,onArmedPreview=null,onPrepare=null,mode='web'}={}){
+function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProject,onChange=()=>{},onOutput=async()=>{},onScan=async()=>({driver:false,devices:[]}),onFrame=()=>null,onMonitor=onFrame,onArmedPreview=null,onPrepare=null,onPlayoutFrame=()=>null,onPlayoutPreview=()=>null,onNextPreview=()=>null,productionOptions={},mode='web'}={}){
  const storage=new Storage(dataDir);const state=createState(storage.load(initialProject));const clients=new Set(),pulseClients=new Set();let transportToken=crypto.randomUUID(),transport=new AbortController();let saveTimer;let shutdown=false;let port=0;const now=createClock(),journal=new Journal(dataDir);let actionChain=Promise.resolve(),saveChain=Promise.resolve(),prepareTimer;const results=new Map();let prepareEpoch=0;
  function exclusive(fn){const next=actionChain.then(fn);actionChain=next.catch(()=>{});return next;}
  const status={mode,output:{running:false,starting:false,message:mode==='web'?'Aperçu web · moteur natif non démarré':'Sortie vidéo arrêtée',stats:{}},render:{fps:0,frames:0},hardware:{driver:false,devices:[]},savedAt:0,saveError:null,recovered:storage.recovered,preparation:{},health:[]};
  const liveInputs=createLiveInputs(()=>{if(!shutdown){schedulePreparation();broadcast();}});
+ const playout=createPlayout({dataDir,changed:broadcast,record:entry=>journal.add(entry)});
+ const templates=require('./graphic-templates.cjs').createGraphicTemplates(dataDir);
+ const proxies=require('./playout-proxy.cjs').createPlayoutProxy({library:playout.library});
+ const inspection=require('./media-inspection.cjs').createMediaInspection(playout.library,mode==='native');
+ const stingers=require('./stinger-cache.cjs').createStingerCache({dataDir,library:playout.library});
+ const {createProduction,createClipLayers}=require('./production.cjs');
+ const production=createProduction({dataDir,getPlayout:()=>playout,clipLayers:createClipLayers(state,broadcast),record:entry=>journal.add(entry),
+  clearGraphics:()=>emergencyClear(),stopKeyFill:()=>onOutput('stop',state.project.settings),...productionOptions,changed:broadcast});
+ playout.setTransportPolicy(input=>production.checkPlayout(input));
+ let graphicsEpoch=0;
+ const rundown=require('./rundown.cjs').createRundown({
+  dataDir,changed:broadcast,playout,production,record:entry=>journal.add(entry),graphics:()=>({project:state.project,transportToken,graphicsEpoch}),
+  takeGraphic:({id,token,signal,verify})=>{
+   const guard=AbortSignal.any([signal,transport.signal]);
+   return exclusive(async()=>{
+    guard.throwIfAborted();verify();
+    if(token!==transportToken)throw Error('Armement graphique périmé.');
+    return execute({type:'go',id},guard,verify);
+   });
+  }
+ });
+ const videoClients=new Set();
  function liveInputIds(){return new Set([...state.project.cues,...state.live.map(item=>item.cue)].filter(c=>c.type==='liveInput').map(c=>c.id));}
- function snapshot(){const preview=armedPreview(state);return {...state,version,liveInputs:liveInputs.snapshot(),armedPreview:preview?{id:preview.id,label:preview.label,key:preview.key}:null,history:historyStatus(state),status,transportToken,serverTime:now()};}
- function broadcast(){if(shutdown)return;const message=`data: ${JSON.stringify(snapshot())}\n\n`;for(const c of clients){if(c.writableLength>1024*1024){c.destroy();clients.delete(c);pulseClients.delete(c);}else c.write(message);}onChange(snapshot());}
+ function snapshot(){const preview=armedPreview(state);return {...state,version,playout:playout.snapshot(),rundown:rundown.snapshot(),liveInputs:liveInputs.snapshot(),armedPreview:preview?{id:preview.id,label:preview.label,key:preview.key}:null,history:historyStatus(state),status,transportToken,serverTime:now()};}
+ let lastVideoRevision=-1,slowConnections=0,refusedConnections=0;
+ function diagnostics(){
+  const deck=playout.snapshot(),route=production.snapshot();
+  return {app:'graphX',version,...status,project:{name:state.project.name,cues:state.project.cues.length},
+   settings:state.project.settings,platform:process.platform,arch:process.arch,versions:process.versions,
+   network:{studioClients:clients.size,playoutClients:videoClients.size,slowConnections,refusedConnections},
+   playout:{sessionId:deck.sessionId,generation:deck.generation,state:deck.state,assetId:deck.assetId,positionMs:deck.positionMs,
+    framePtsMs:deck.framePtsMs,firstFrameReady:deck.firstFrameReady,audio:deck.audio,error:deck.error},
+   production:{mode:route.mode,transition:route.transition,owned:route.owned,qualified:route.qualified,
+    cleanSDI:route.cleanSDI,displayId:route.displayId,metrics:route.metrics,switcher:route.switcher.kind,
+    program:route.switcher.program??null,preview:route.switcher.preview??null}};
+ }
+ function broadcast(){
+  if(shutdown)return;
+  const current=snapshot(),message=`data: ${JSON.stringify(current)}\n\n`;
+  for(const client of clients){
+   if(client.writableLength>1024*1024){slowConnections++;client.destroy();clients.delete(client);pulseClients.delete(client);}
+   else client.write(message);
+  }
+  const video=current.playout;
+  if(video.revision!==lastVideoRevision){
+   lastVideoRevision=video.revision;
+   const update=`id: ${video.sessionId}-${video.revision}\ndata: ${JSON.stringify(video)}\n\n`;
+   for(const client of videoClients){
+    if(client.writableLength>1024*1024){slowConnections++;client.destroy();videoClients.delete(client);}
+    else client.write(update);
+   }
+  }
+  onChange(current);
+ }
  function saveProject(){const project=structuredClone(state.project);saveChain=saveChain.then(()=>storage.saveAsync(project)).then(()=>{status.savedAt=Date.now();status.saveError=null;}).catch(e=>{status.saveError=e.message;journal.add({kind:'save-error',message:e.message});});return saveChain;}
  function persist(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{saveProject().then(broadcast);},180);}
  function fingerprint(c){return JSON.stringify([c.type,c.media,c.videoDurationMs,c.type==='liveInput'&&liveInputs.has(c.id),c.sceneCueIds,c.type==='scene'?c.sceneCueIds.map(id=>{const x=state.project.cues.find(c=>c.id===id);return x?[x.id,x.type,x.media,x.videoDurationMs,x.layer,x.type==='liveInput'&&liveInputs.has(id)]:null;}):null]);}
@@ -83,19 +137,20 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
   for(const c of state.project.cues){const old=status.preparation[c.id];if(!old||old.fingerprint!==fingerprint(c))status.preparation[c.id]={state:c.type==='note'?'note':'idle',fingerprint:fingerprint(c)};}
   prepareTimer=setTimeout(async()=>{for(const id of new Set([state.selectedId,state.playback.nextId,state.project.lastAssetId])){if(epoch!==prepareEpoch)return;const c=state.project.cues.find(c=>c.id===id);if(!c||c.type==='note')continue;status.preparation[id]={state:'loading',fingerprint:fingerprint(c)};broadcast();try{await prepare([c]);}catch(e){if(epoch===prepareEpoch)status.preparation[id]={state:'error',message:e.message,fingerprint:fingerprint(c)};}}if(epoch===prepareEpoch)broadcast();},100);
  }
- function assertOffline(){if(state.live.length)throw Error('Retire tous les graphiques avant de charger un projet.');if(status.output.running||status.output.starting)throw Error('Arrête la sortie vidéo avant de charger un projet.');}
+ function assertOffline(){if(!['Idle','Error'].includes(playout.snapshot().state))throw Error('Arrête le lecteur vidéo avant de charger un projet.');if(state.live.length)throw Error('Retire tous les graphiques avant de charger un projet.');if(status.output.running||status.output.starting)throw Error('Arrête la sortie vidéo avant de charger un projet.');}
  function loadProject(project){liveInputs.retain(new Set());invalidateTakes('Le projet a changé.');state.project=project;state.selectedId=project.cues[0]?.id||null;state.live=[];state.playback=createState(project).playback;state.revision++;resetHistory(state);persist();schedulePreparation();broadcast();journal.add({kind:'project-import',project:project.name});}
  function invalidateTakes(reason){
   transport.abort(Error(reason));transport=new AbortController();transportToken=crypto.randomUUID();
  }
  function emergencyClear(){
+  production.graphicsCleared?.();
   invalidateTakes('GO annulé par le retrait d’urgence.');
   act(state,{type:'clear'},now());
   schedulePreparation();broadcast();
   journal.add({kind:'command',action:'clear',revision:state.revision,result:'accepted'});
   return {ok:true,revision:state.revision,selectedId:state.selectedId,transportToken};
  }
- async function execute(a,signal){
+ async function execute(a,signal,verify){
   if(a.type==='settings'&&(status.output.running||status.output.starting))throw Error('Arrête la sortie avant de changer son format.');
   const start=performance.now();
   try{
@@ -111,12 +166,28 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
     }));
     if(status.output.running||status.output.starting)a={...a,staged:true};
    }
-   const save=act(state,a,now());if(save)persist();schedulePreparation();broadcast();
+   if(a.type==='insertTemplate')throw Error('Utilise un modèle de la bibliothèque.');
+   if(a.type==='templateUse'){
+    if(a.projectId!==state.project.id)throw Error('Le projet a changé.');
+    const project=await templates.instance(a.templateId,{fields:a.fields,themeId:a.themeId});
+    a={type:'insertTemplate',project,staged:!!(status.output.running||status.output.starting)};
+   }
+   verify?.();
+   const save=act(state,a,now());
+   if(TAKES.has(a.type)||['out','outAll','outInstance','outLayer'].includes(a.type))graphicsEpoch++;
+   if(save)persist();schedulePreparation();broadcast();
    if(!['select','edit','move','reorder'].includes(a.type))journal.add({kind:'command',action:a.type,cueId:a.id||state.playback.lastId,revision:state.revision,milliseconds:Math.round(performance.now()-start),result:'accepted'});
    return {ok:true,revision:state.revision,selectedId:state.selectedId};
   }catch(e){journal.add({kind:'command-error',action:a.type,message:e.message});throw e;}
  }
- function updateStatus(patch){Object.assign(status,patch);broadcast();}
+ function updateStatus(patch){
+  const before=status.output;
+  Object.assign(status,patch);
+  if(patch.output && before.running && !before.error && (!patch.output.running || patch.output.error) && ['B','C'].includes(production.snapshot().mode)){
+   production.abort('Sortie Key & Fill interrompue.');
+  }
+  broadcast();
+ }
  async function storeImage(data){
   if(typeof data!=='string'||data.length>MAX)throw Error('Image trop volumineuse.');
   const bytes=Buffer.from(data.replace(/^data:image\/[\w+.-]+;base64,/,''),'base64'),type=imageType(bytes);
@@ -133,14 +204,98 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
    const host=req.headers.host||'';if(!['127.0.0.1:'+port,'localhost:'+port].includes(host)){json(res,403,{error:'Accès local uniquement.'});return;}
    if(req.method!=='GET'&&req.method!=='HEAD'){
     const origin=req.headers.origin;if(origin&&!['http://127.0.0.1:'+port,'http://localhost:'+port].includes(origin)){json(res,403,{error:'Origine non autorisée.'});return;}
-    if(!String(req.headers['content-type']||'').startsWith('application/json')&&!(req.url==='/api/archive'&&String(req.headers['content-type']||'').startsWith('application/octet-stream'))&&!(req.url==='/api/video'&&req.headers['content-type']==='video/webm')&&!(req.url==='/api/media'&&IMAGE_TYPES.has(req.headers['content-type']))){json(res,415,{error:'Content-Type application/json requis.'});return;}
+    const playoutUpload=req.url.split('?')[0]==='/api/v2/assets' && FORMATS.has(req.headers['content-type']);
+    // V1 command bodies keep their deadline. The V2 library streams multi-gigabyte local files.
+    if(!playoutUpload && req.url!=='/api/v2/archive' && !req.complete){
+     const deadline=setTimeout(()=>{if(!req.complete)req.destroy();},30000);
+     deadline.unref();
+     req.once('close',()=>clearTimeout(deadline));
+    }
+    if(!playoutUpload&&!String(req.headers['content-type']||'').startsWith('application/json')&&!(['/api/archive','/api/v2/archive','/api/v2/templates/import'].includes(req.url)&&String(req.headers['content-type']||'').startsWith('application/octet-stream'))&&!(req.url==='/api/video'&&req.headers['content-type']==='video/webm')&&!(req.url==='/api/media'&&IMAGE_TYPES.has(req.headers['content-type']))){json(res,415,{error:'Content-Type application/json requis.'});return;}
    }
    res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');
    const url=new URL(req.url,'http://127.0.0.1');const p=url.pathname;
+   if(p==='/api/v2/production'||p.startsWith('/api/v2/production/')){
+    await production.handle(req,res,url);return;
+   }
+   if(p.startsWith('/api/v2/')){
+    if(req.method==='GET'&&/^\/api\/v2\/stingers\/[a-f0-9]{64}\/(manifest\.json|[0-9]+\.png)$/.test(p)){await stingers.serve(req,res,p);return;}
+    if(req.method==='GET'&&p==='/api/v2/templates'){json(res,200,await templates.list());return;}
+    if(req.method==='POST'&&p==='/api/v2/templates'){const params=await body(req,16384);json(res,201,await templates.capture(state.project,params));return;}
+    if(req.method==='POST'&&p==='/api/v2/templates/import'){json(res,201,await templates.import(req));return;}
+    if(req.method==='GET'&&/^\/api\/v2\/templates\/[\w-]{1,80}\/archive$/.test(p)){await templates.export(p.split('/')[4],res);return;}
+    if(req.method==='GET'&&p==='/api/v2/rundown'){json(res,200,rundown.snapshot());return;}
+    if(req.method==='POST'&&p==='/api/v2/rundown/commands'){json(res,200,await rundown.command(await body(req,65536)));return;}
+    if(req.method==='GET'&&p==='/api/v2/archive'){await exportPlayout(res,playout.library);return;}
+    if(req.method==='POST'&&p==='/api/v2/archive'){await playout.restore(req);json(res,200,{ok:true});return;}
+    if(req.method==='GET'&&p==='/api/v2/state'){json(res,200,playout.snapshot());return;}
+    if(req.method==='GET'&&p==='/api/v2/capabilities'){
+     json(res,200,{protocol:2,version,mode,commands:playout.commands,decoderConnected:playout.snapshot().decoderConnected,
+      formats:[...FORMATS.keys()],maxAssetBytes:8*1024**3,maxAssets:500});return;
+    }
+    if(req.method==='GET'&&p==='/api/v2/events'){
+     if(videoClients.size+clients.size>=32){refusedConnections++;json(res,429,{error:'Trop de connexions.'});return;}
+     const state=playout.snapshot();
+     res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache','Connection':'keep-alive'});
+     res.write('id: '+state.sessionId+'-'+state.revision+'\ndata: '+JSON.stringify(state)+'\n\n');
+     videoClients.add(res);req.on('close',()=>videoClients.delete(res));return;
+    }
+    if(req.method==='POST'&&p==='/api/v2/commands'){json(res,200,await playout.command(await body(req,65536)));return;}
+    if(req.method==='GET'&&p.startsWith('/api/v2/commands/')){
+     const result=playout.receipt(p.slice('/api/v2/commands/'.length));json(res,result?200:404,result||{error:'Commande inconnue.'});return;
+    }
+    if(req.method==='GET'&&p==='/api/v2/playlists'){json(res,200,playout.snapshot().playlists);return;}
+    if(req.method==='GET'&&p==='/api/v2/assets'){json(res,200,playout.snapshot().assets);return;}
+    if(req.method==='GET'&&/^\/api\/v2\/assets\/[a-f0-9]{64}\/metadata$/.test(p)){
+     const asset=playout.library.find(p.split('/')[4]);
+     if(!asset){json(res,404,{error:'Média inconnu.'});return;}
+     try { json(res,200,await inspection.inspect(asset)); }
+     catch(error){json(res,422,{error:error.stderr?.trim()||error.message});}
+     return;
+    }
+    if(req.method==='POST'&&p==='/api/v2/assets'){
+     const asset=await playout.import(req,req.headers['content-type'],url.searchParams.get('name'),Number(req.headers['content-length']),url.searchParams.get('replace'));
+     if(mode==='native' && asset.mime==='video/quicktime'){
+      try{await proxies.prepare(asset);}catch(e){json(res,201,{asset,proxyError:e.message});return;}
+     }
+     json(res,201,{asset});return;
+    }
+    if(/^\/api\/v2\/playout-proxy\/[a-f0-9]{64}$/.test(p)){
+     const asset=playout.library.find(p.slice('/api/v2/playout-proxy/'.length));
+     if(!asset||asset.mime!=='video/quicktime'){json(res,404,{error:'Média MOV inconnu.'});return;}
+     if(req.method==='POST'){
+      if(mode!=='native'){json(res,503,{error:'La conversion MOV requiert le moteur macOS.'});return;}
+      await proxies.prepare(asset);json(res,200,{ok:true});return;
+     }
+     if(['GET','HEAD'].includes(req.method)){
+      const file=await proxies.file(asset);
+      if(!file){json(res,404,{error:'Proxy MOV indisponible.'});return;}
+      await serveVideo(req,res,file,'video/mp4');return;
+     }
+    }
+    if(['GET','HEAD'].includes(req.method)&&/^\/api\/v2\/assets\/[0-9a-f]{64}$/.test(p)){
+     const asset=playout.library.find(p.slice('/api/v2/assets/'.length));
+     if(!asset){json(res,404,{error:'Média inconnu.'});return;}
+     await serveVideo(req,res,playout.library.file(asset),asset.mime);return;
+    }
+    if(req.method==='GET'&&p==='/api/v2/playout/next-preview.png'){
+     const next=playout.snapshot().nextCue;
+     if(!next || next.state!=='Cued' || next.id!==url.searchParams.get('nextId')){json(res,409,{error:'Préparation suivante périmée.'});return;}
+     const png=onNextPreview();if(!png){json(res,503,{error:'Première image suivante indisponible.'});return;}
+     res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'no-store'});res.end(png);return;
+    }
+    if(req.method==='GET'&&['/api/v2/playout/frame.png','/api/v2/playout/preview.png'].includes(p)){
+     const requested=url.searchParams.get('generation');
+     if(requested!==null&&String(playout.snapshot().generation)!==requested){json(res,409,{error:'Armement vidéo périmé.'});return;}
+     const png=p.endsWith('/preview.png')?onPlayoutPreview():onPlayoutFrame();if(!png){json(res,503,{error:'Première image indisponible.'});return;}
+     res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'no-store'});res.end(png);return;
+    }
+    json(res,404,{error:'Ressource vidéo inconnue.'});return;
+   }
    if(req.method==='GET'&&p==='/api/state'){json(res,200,snapshot());return;}
    if(req.method==='POST'&&p==='/api/live-input'){const result=await liveInputs.signal(await body(req,65536),liveInputIds(),res);json(res,200,result);return;}
    if(req.method==='GET'&&p==='/api/events'){
-    if(clients.size>=32){json(res,429,{error:'Trop de connexions.'});return;}
+    if(clients.size+videoClients.size>=32){refusedConnections++;json(res,429,{error:'Trop de connexions.'});return;}
     liveInputs.attach(url.searchParams.get('studio'),res);
     res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache','Connection':'keep-alive'});res.write(`data: ${JSON.stringify(snapshot())}\n\n`);clients.add(res);if(url.searchParams.get('heartbeat')==='1')pulseClients.add(res);req.on('close',()=>{clients.delete(res);pulseClients.delete(res);});return;
    }
@@ -162,7 +317,7 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
    if(req.method==='GET'&&p==='/api/command-result'){const result=results.get(url.searchParams.get('id'));json(res,result?200:404,result?.result||{error:'Résultat inconnu.'});return;}
    if(req.method==='GET'&&p==='/api/archive'){await exportArchive(res,structuredClone(state.project),storage.dir);return;}
    if(req.method==='POST'&&p==='/api/archive'){await exclusive(async()=>{assertOffline();const project=await importArchive(req,storage.dir);assertOffline();loadProject(project);});json(res,200,{ok:true});return;}
-   if(req.method==='GET'&&p==='/api/journal'){res.setHeader('Content-Disposition','attachment; filename="graphX-diagnostic.json"');json(res,200,{version,status,events:journal.events,journalError:journal.error});return;}
+   if(req.method==='GET'&&p==='/api/journal'){res.setHeader('Content-Disposition','attachment; filename="graphX-diagnostic.json"');json(res,200,{version,status,diagnostics:diagnostics(),events:journal.events,journalError:journal.error});return;}
    if(req.method==='GET'&&p==='/api/backups'){const dir=path.join(storage.dir,'backups');const names=await fs.promises.readdir(dir).catch(()=>[]);json(res,200,names.filter(n=>/^[\dTZ-]+\.json$/.test(n)).sort().reverse());return;}
    if(req.method==='POST'&&p==='/api/restore'){const b=await body(req);if(!/^[\dTZ-]+\.json$/.test(b.name||''))throw Error('Sauvegarde invalide.');await exclusive(async()=>{assertOffline();const project=validateProject(JSON.parse(await fs.promises.readFile(path.join(storage.dir,'backups',b.name),'utf8')));for(const c of project.cues)if(c.media)await fs.promises.access(path.join(storage.dir,'media',c.media));loadProject(project);});json(res,200,{ok:true});return;}
    if(req.method==='GET'&&p==='/api/media-library'){const names=(await fs.promises.readdir(path.join(storage.dir,'media'))).filter(n=>/^[a-f0-9]{64}\.(png|jpg|webp)$/.test(n));const items=await Promise.all(names.map(async name=>{const cues=state.project.cues.filter(c=>c.media===name),stat=await fs.promises.stat(path.join(storage.dir,'media',name));return {name,label:cues[0]?.label||name.slice(0,12),bytes:stat.size,uses:cues.map(c=>c.label)};}));json(res,200,items);return;}
@@ -190,7 +345,11 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
    if(req.method==='POST'&&p==='/api/scan'){const scan=await onScan();status.hardware=scan;broadcast();json(res,200,scan);return;}
    if(req.method==='POST'&&p==='/api/output'){
     const b=await body(req);if(mode==='web')throw new Error('Lance graphX.app pour accéder à la sortie Blackmagic.');if(!['start','stop'].includes(b.action))throw new Error('Commande de sortie invalide.');
-    await exclusive(()=>onOutput(b.action,state.project.settings));journal.add({kind:'output',action:b.action});json(res,200,{ok:true});return;
+    await exclusive(()=>{
+     if(b.action==='start')production.assertHardwareStart();
+     else production.assertHardwareStop();
+     return onOutput(b.action,state.project.settings);
+    });journal.add({kind:'output',action:b.action});json(res,200,{ok:true});return;
    }
    if(req.method==='GET'&&p==='/api/armed-preview.png'){
     const preview=armedPreview(state);if(!preview){res.writeHead(204,{'Cache-Control':'no-store'});res.end();return;}
@@ -203,7 +362,7 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
    }
    if(req.method==='GET'&&p==='/api/monitor.png'){if(status.render.error)throw Error(status.render.error);const frame=onMonitor();if(!frame){json(res,503,{error:'Rendu en préparation.'});return;}res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'no-store','X-GraphX-Frame-Time':String(status.render.lastTick||status.render.lastPaint||0)});res.end(frame);return;}
    if(req.method==='GET'&&p==='/api/program.png'){const frame=onFrame();if(!frame){json(res,503,{error:'Rendu en préparation.'});return;}res.writeHead(200,{'Content-Type':'image/png','Cache-Control':'no-store'});res.end(frame);return;}
-   if(req.method==='GET'&&p==='/api/diagnostics'){json(res,200,{app:'graphX',version,...status,project:{name:state.project.name,cues:state.project.cues.length},settings:state.project.settings,platform:process.platform,arch:process.arch,versions:process.versions});return;}
+   if(req.method==='GET'&&p==='/api/diagnostics'){json(res,200,diagnostics());return;}
    if(!['GET','HEAD'].includes(req.method)){json(res,405,{error:'Méthode non autorisée.'});return;}
    let file;
    if(p.startsWith('/media/')){const name=p.slice(7);if(!IMAGE_NAME.test(name)&&!VIDEO_NAME.test(name)){json(res,404,{error:'Introuvable'});return;}file=path.join(storage.dir,'media',name);if(VIDEO_NAME.test(name)){await serveVideo(req,res,file);return;}}
@@ -212,16 +371,16 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
    const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.wav':'audio/wav'};
    res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; media-src 'self' blob:; font-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'self'");
    res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});if(req.method==='HEAD')res.end();else fs.createReadStream(file).pipe(res);
-  }catch(e){if(!res.headersSent)json(res,400,{error:e.message});else res.end();}
+  }catch(e){if(!res.headersSent)json(res,e.status||400,{error:e.message});else res.end();}
  });
- server.requestTimeout=30000;server.headersTimeout=10000;
+ server.requestTimeout=30*60*1000;server.headersTimeout=10000;
  const tick=setInterval(()=>{if(cleanup(state,now())){liveInputs.retain(liveInputIds());state.revision++;broadcast();}},50);
- const keep=setInterval(()=>{for(const c of clients)c.write(': heartbeat\n\n');},15000);
+ const keep=setInterval(()=>{for(const c of [...clients,...videoClients])c.write(': heartbeat\n\n');},15000);
  const pulse=setInterval(()=>{for(const c of pulseClients){if(c.writableLength>1024*1024)c.destroy();else c.write('event: heartbeat\ndata: {}\n\n');}},1000);
  const health=setInterval(()=>{status.health.push({time:now(),fps:status.render.fps||0,frameAge:(status.render.lastTick||status.render.lastPaint)?Math.max(0,now()-(status.render.lastTick||status.render.lastPaint)):null,output:status.output.running,stats:status.output.stats});if(status.health.length>120)status.health.shift();},1000);
- return {state,status,storage,snapshot,broadcast,updateStatus,now,prepareProject:schedulePreparation,
+ return {state,status,storage,playout,production,rundown,stingers,proxies,snapshot,broadcast,updateStatus,now,prepareProject:schedulePreparation,
   async listen(wanted=0){await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(wanted,'127.0.0.1',()=>{port=server.address().port;server.removeListener('error',reject);resolve();});});if(mode==='web')schedulePreparation();return `http://127.0.0.1:${port}`;},
-  async close(){shutdown=true;clearTimeout(saveTimer);clearTimeout(prepareTimer);prepareEpoch++;clearInterval(tick);clearInterval(keep);clearInterval(pulse);clearInterval(health);transport.abort(Error('Moteur arrêté.'));await actionChain;await saveProject();await journal.close();for(const c of clients)c.end();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
+  async close(){shutdown=true;clearTimeout(saveTimer);clearTimeout(prepareTimer);prepareEpoch++;clearInterval(tick);clearInterval(keep);clearInterval(pulse);clearInterval(health);transport.abort(Error('Moteur arrêté.'));await actionChain;await production.close();await stingers.close();await proxies.close();await inspection.close();await templates.close();await rundown.close();await playout.close();await saveProject();await journal.close();for(const c of [...clients,...videoClients])c.end();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
  };
 }
 module.exports={createServer,imageType};

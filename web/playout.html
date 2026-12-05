@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lecteur vidéo · graphX</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/playout.css">
+</head>
+<body>
+  <header class="mast"><a class="brand" href="/">graph<span>X</span></a>
+    <nav aria-label="Espaces"><a href="/">Graphics</a><a href="/playout.html" aria-current="page">Lecteur vidéo</a><a href="/rundown.html">Conducteur mixte</a><a href="/production.html">Régie &amp; sorties</a></nav>
+    <div id="connection" role="status">Connexion…</div>
+  </header>
+  <main>
+    <div class="page-head"><h1>Lecteur vidéo</h1><p id="backend">Recherche du décodeur…</p></div>
+    <section class="console" aria-label="Transport du lecteur">
+      <div class="monitor"><div class="monitor-title"><h2>Sortie GraphX</h2><span id="monitor-status">En attente</span></div>
+        <div class="screen"><img id="program-frame" alt="Retour image du lecteur GraphX" hidden><span id="screen-message">Retour indisponible</span></div>
+      </div>
+      <div class="transport">
+        <div class="label">Clip du lecteur</div><h2 id="current-asset">Aucun clip</h2>
+        <div class="indicators"><strong id="phase" role="status">Déconnecté</strong><span id="gate">GO verrouillé</span></div>
+        <div class="time"><div><span>Position</span><output id="position">—</output></div><div><span>Restant</span><output id="remaining">—</output></div></div>
+        <div class="progress"><progress id="timeline" max="1" value="0" aria-label="Progression du clip"></progress></div>
+        <output id="clip-timecode" aria-label="Timecode à la cadence de sortie"></output>
+        <div class="controls"><button id="take" class="take" disabled>GO vidéo</button><button id="pause" disabled>Pause</button><button id="stop" class="stop" disabled>Stop vidéo</button></div>
+        <div class="controls small"><button id="restart" disabled>CUE au point IN</button><button id="previous" disabled>← CUE précédent</button><button id="next" disabled>CUE suivant →</button></div>
+        <form id="seek-form"><label>Positionner à (s)<input id="seek" type="number" step=".001" min="0" required></label><button id="seek-submit" disabled>Positionner</button></form>
+        <div class="controls small"><button id="frame-prev" disabled>← Image précédente</button><button id="frame-next" disabled>Image suivante →</button></div>
+      </div>
+    </section>
+    <p id="notice" role="status" hidden></p>
+    <div class="workbench">
+      <section id="library-panel" class="panel library"><div class="panel-head"><h2>Bibliothèque</h2><button id="import" disabled>Importer…</button><input id="files" type="file" accept=".mov,.mp4,.m4v,.webm,video/mp4,video/webm,video/quicktime" multiple hidden></div>
+        <details><summary>Archive vidéo</summary><p><a id="download" href="/api/v2/archive" download="GraphX-Playout.gxplayout">Exporter la bibliothèque et les playlists</a></p>
+          <button type="button" id="restore-pick" disabled>Restaurer une archive…</button><input id="restore-file" type="file" accept=".gxplayout,application/octet-stream" hidden>
+        </details><input id="filter" type="search" aria-label="Rechercher par média, dossier ou catégorie" placeholder="Média, dossier ou catégorie"><ul id="catalog"></ul>
+      </section>
+      <section class="panel"><div class="panel-head"><h2>Playlist</h2><button id="append" disabled>Ajouter la sélection</button></div>
+        <div class="playlist-options"><label>Playlist active<select id="list-select" disabled></select></label>
+          <label>En fin de clip<select id="list-mode" disabled><option value="manual">Attendre l’opérateur</option><option value="next">Enchaîner le suivant</option></select></label>
+        </div><p id="next-asset"></p><ol id="playlist"></ol>
+        <details><summary>Gérer les playlists</summary><form id="list-form"><label>Nom<input id="list-name" maxlength="200" required></label>
+          <div class="controls"><button id="create-list" type="submit" disabled>Créer</button><button id="rename-list" type="button" disabled>Renommer la playlist active</button><button id="duplicate-list" type="button" disabled>Dupliquer sous ce nom</button></div>
+        </form><form id="list-group-form"><label>Groupe de playlists<input id="list-group" maxlength="200"></label><button id="group-list" disabled>Enregistrer le groupe</button></form></details>
+      </section>
+      <section class="panel inspector"><h2>Préparation</h2><h3 id="selection">Aucun média sélectionné</h3>
+        <figure id="preview-box" hidden><img id="cue-frame" alt="Image décodée et retenue au point de CUE"><figcaption>Image tenue au dernier CUE</figcaption></figure>
+        <form id="cue-form"><fieldset id="trim" disabled><legend>Points de lecture</legend>
+          <div class="pair"><label>IN (s)<input id="in" type="number" min="0" step=".001" value="0" required></label><label>OUT (s)<input id="out" type="number" min="0" step=".001" placeholder="Fin du clip"></label></div>
+          <label>Gain du clip (dB)<input id="clip-gain" type="number" min="-60" max="6.02" step=".01" value="0" required></label>
+          <label class="check"><input id="hold" type="checkbox" checked> Maintenir la dernière image</label><label class="check"><input id="loop" type="checkbox"> Lire en boucle</label>
+          <details><summary>Graphismes pendant le clip</summary><div id="clip-layers" class="pair"></div></details>
+        </fieldset><div class="controls"><button type="submit" id="cue" class="cue" disabled>CUE sélection</button><button type="button" id="save" disabled>Enregistrer les réglages</button></div>
+        </form>
+        <fieldset><legend>Clip suivant</legend>
+          <p id="standby-status" role="status">Aucune préparation suivante.</p>
+          <img id="standby-image" alt="Première image tenue du clip suivant" width="160" hidden>
+          <div class="controls"><button type="button" id="cue-next" disabled>CUE suivant</button><button type="button" id="cancel-next" disabled>Annuler le suivant</button></div>
+          <div class="controls"><button type="button" id="promote-next" disabled>Charger sur le lecteur</button><button type="button" id="take-next" disabled>GO suivant</button></div>
+          <p id="standby-gate"></p>
+        </fieldset>
+        <button id="mov-proxy" hidden disabled>Préparer le dérivé MOV</button>
+        <details id="catalog-inspector"><summary>Fichier source et classement</summary>
+          <img id="source-thumbnail" alt="Vignette du fichier source" hidden><p id="source-metadata" role="status"></p>
+          <form id="filing-form"><label>Dossier<input id="media-folder" maxlength="200" list="known-folders"></label><datalist id="known-folders"></datalist>
+            <label>Catégorie<input id="media-category" maxlength="200" list="known-categories"></label><datalist id="known-categories"></datalist>
+            <button id="file-media" disabled>Enregistrer le classement</button></form>
+          <button id="relink" type="button" disabled>Relocaliser l’original…</button><input id="relink-file" type="file" accept=".mov,.mp4,.m4v,.webm" hidden>
+        </details>
+      </section>
+    </div>
+    <section class="panel audio"><div class="panel-head"><h2>Audio du lecteur</h2><span id="audio-status">—</span></div>
+      <form id="audio-form"><fieldset id="routing" disabled><label>Destination programme<select id="device"></select></label><label>Canaux programme<select id="channel-pair"><option value="1">1 / 2</option></select></label><label>Gain (dB)<input id="gain" type="number" min="-60" max="6.02" step=".01" required value="0"></label>
+        <label>Retard audio (ms)<input id="audio-delay" type="number" min="0" max="500" step="1" value="0" required></label><button type="submit">Appliquer</button></fieldset></form>
+      <div class="controls"><button id="mute" disabled>Couper le son</button><label class="meter">Crête G <meter id="peak" min="0" low=".1" high=".9" optimum=".6" max="1" value="0"></meter></label><label class="meter">D <meter id="right-peak" min="0" low=".1" high=".9" optimum=".6" max="1" value="0"></meter></label><output id="audio-levels">—</output><button type="button" id="reset-peaks" disabled>Effacer les crêtes</button></div>
+      <details><summary>Identifier les sorties audio</summary><p>macOS peut demander l’accès au microphone pour identifier les interfaces. GraphX ferme l’entrée dès l’autorisation reçue.</p><button id="discover" disabled>Autoriser la détection audio…</button><span id="discover-status" role="status"></span></details>
+      <div class="pfl"><label>Préécoute casque<select id="pfl-device"></select></label><button id="pfl-toggle" disabled>Écouter le clip cué</button><span id="pfl-status" role="status">Arrêtée</span><meter id="pfl-peak" aria-label="Crête de préécoute" min="0" max="1" value="0"></meter></div>
+    </section>
+  <details class="workspace-options" id="workspace-options" data-workspace="playout"><summary>Disposition et raccourcis de ce poste</summary></details></main>
+  <dialog id="restore-dialog"><form method="dialog"><h2>Remplacer la bibliothèque vidéo</h2>
+    <p id="restore-label"></p><p>Cette opération remplace les clips, les points et les playlists de ce profil.</p>
+    <div class="controls"><button value="cancel" autofocus>Annuler</button><button id="confirm-restore" value="restore">Restaurer l’archive</button></div></form></dialog>
+  <script type="module" src="/playout-studio.mjs"></script>
+<script type="module" src="/operator-workspace.mjs"></script></body></html>

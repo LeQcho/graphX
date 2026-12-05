@@ -1,5 +1,7 @@
 # Migrer une prestation V1 et pouvoir la rejouer
 
+La candidate utilise un profil distinct sur Mac et sur Windows. Le transfert complet avec les nouveaux médias passe par une archive `.gxshow` restaurée hors ligne dans un profil neuf. Le retour à la 0.4.2 utilise l’export graphique `.graphx` ou la copie du profil de référence. [Transférer un spectacle complet](ARCHIVE_SPECTACLE.md) · [Recette des deux applications](RECETTE_2.md)
+
 ## Référence et unités à protéger
 
 Point de retour logiciel : tag `v0.4.2`, commit `9c8473d6b7527c7eb32b6de5cde130ea4cfaa428`. Le profil V1 Mac provient de `app.getPath('userData')` (par défaut dossier graphX dans Application Support). L'aperçu utilise `GRAPHX_DATA_DIR` ou `.runtime/preview`. Le lanceur Windows utilise le répertoire Studio de graphX dans LocalApplicationData. Identifier le véritable profil de la prestation avant copie. Les préférences du navigateur et les mappings Companion sont à sauvegarder séparément. [Persistance](../../app/storage.cjs) · [Lanceur Windows](../../scripts/windows/Launcher.cs) · [Profils fournis](../../companion/profiles)

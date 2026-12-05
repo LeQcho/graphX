@@ -1,5 +1,6 @@
 'use strict';
 const {resolveCue,isLive,variables,dispatch,assetId,activeVideo,matchItem}=require('./control');
+const {playoutVariables,playoutDefinitions,playoutPresets}=require('./playout');
 const COLORS={dark:0x182021,mint:0xb5f4d6,red:0xe85839,white:0xffffff,amber:0xf4be61,muted:0x596463};
 function definitions(instance){
  const cues=instance.client?.state?.project.cues||[];
@@ -83,6 +84,7 @@ function definitions(instance){
   layer:bool('Couche à l’antenne',[number('layer','Couche',3,1,8)],(s,o)=>s.live.some(x=>x.cue.layer===Number(o.layer)&&!x.exitingAt),COLORS.red),
   timerPaused:bool('Compte à rebours en pause',[target()],(s,o)=>s.live.some(x=>x.cue.id===resolveCue(s,o.target).id&&!x.exitingAt&&x.timerPausedAt!==null),COLORS.amber),
  };
+ const deck=playoutDefinitions(instance,COLORS);Object.assign(actions,deck.actions);Object.assign(feedbacks,deck.feedbacks);
  instance.setActionDefinitions(actions);instance.setFeedbackDefinitions(feedbacks);
  const v=name=>`$(${instance.label}:${name})`,presets={},groups=new Map();
  const fb=(feedbackId,options={},bgcolor=COLORS.red)=>({feedbackId,options,style:{bgcolor,color:COLORS.dark}});
@@ -150,9 +152,10 @@ function definitions(instance){
  button('undo','10 · Préparation','Annuler la préparation','ANNULER','history',{operation:'undo'});button('redo','10 · Préparation','Rétablir la préparation','RÉTABLIR','history',{operation:'redo'});
  button('readiness','10 · Préparation','Préparation du prochain',v('next')+'\n'+v('next_ready'),null,{},[fb('preparation',{target:'@next',state:'error'},COLORS.amber)]);
  button('engine','10 · Préparation','Santé du moteur',v('output_status')+'\n'+v('render_fps')+' fps',null,{},[fb('renderStale',{},COLORS.amber),fb('saveError',{},COLORS.amber),fb('outputError',{},COLORS.amber)]);
+ playoutPresets(button,fb,v,COLORS);
  instance.setPresetDefinitions([...groups].sort(([a],[b])=>a.localeCompare(b)).map(([name,ids])=>({id:'section'+(Number(name.slice(0,2))-1),name,definitions:ids})),presets);
  const sample=variables(instance.client?.state||{project:{cues:[],name:'',settings:{}},playback:{clockMs:0,clockStartedAt:null},live:[],status:{mode:'web',output:{}}},Date.now());
- instance.setVariableDefinitions(Object.fromEntries([...Object.keys(sample),...('last_error'in sample?[]:['last_error'])].map(variableId=>[variableId,{name:variableId.replaceAll('_',' ')}])));
+ instance.setVariableDefinitions(Object.fromEntries([...Object.keys(sample),...Object.keys(playoutVariables(null)),...('last_error'in sample?[]:['last_error'])].map(variableId=>[variableId,{name:variableId.replaceAll('_',' ')}])));
  return {actions,feedbacks,presets};
 }
 module.exports={definitions};

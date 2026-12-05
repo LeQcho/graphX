@@ -5,25 +5,26 @@ const {validateProject}=require('./model.cjs');
 const {IMAGE_NAME,VIDEO_NAME,MAX_VIDEO,isWebM}=require('./media.cjs');
 const MAGIC=Buffer.from('GRAPHX2\n'),MAX_ARCHIVE=2*1024*1024*1024,MAX_IMAGE=25*1024*1024;
 const mediaLimit=name=>VIDEO_NAME.test(name)?MAX_VIDEO:MAX_IMAGE;
-async function manifest(project,dir){
+async function manifest(project,dir,template){
  const media=[];for(const name of new Set(project.cues.map(c=>c.media).filter(Boolean))){const stat=await fs.promises.stat(path.join(dir,'media',name));if(!stat.isFile()||stat.size>mediaLimit(name))throw Error('Média invalide : '+name);media.push({name,bytes:stat.size});}
- const json=Buffer.from(JSON.stringify({project,media}));if(json.length>2*1024*1024||json.length+12+media.reduce((n,m)=>n+m.bytes,0)>MAX_ARCHIVE)throw Error('Archive limitée à 2 Gio. Réduis la taille des médias.');
+ const json=Buffer.from(JSON.stringify({project,media,template}));if(json.length>2*1024*1024||json.length+12+media.reduce((n,m)=>n+m.bytes,0)>MAX_ARCHIVE)throw Error('Archive limitée à 2 Gio. Réduis la taille des médias.');
  return {media,json};
 }
-async function exportArchive(res,project,dir){
- const {media,json}=await manifest(project,dir),length=Buffer.alloc(4);length.writeUInt32BE(json.length);
- res.writeHead(200,{'Content-Type':'application/octet-stream','Content-Disposition':'attachment; filename="graphX-project.graphx"','Cache-Control':'no-store'});
+async function exportArchive(res,project,dir,template){
+ const {media,json}=await manifest(project,dir,template),length=Buffer.alloc(4);length.writeUInt32BE(json.length);
+ res.writeHead(200,{'Content-Type':'application/octet-stream','Content-Disposition':template?'attachment; filename="GraphX-modele.gxtemplate"':'attachment; filename="graphX-project.graphx"','Cache-Control':'no-store'});
  async function write(data){if(res.destroyed)throw Error('Export interrompu.');if(!res.write(data))await new Promise((resolve,reject)=>{const clean=()=>{res.off('drain',drain);res.off('close',close);res.off('error',error);},drain=()=>{clean();resolve();},close=()=>{clean();reject(Error('Export interrompu.'));},error=e=>{clean();reject(e);};res.once('drain',drain);res.once('close',close);res.once('error',error);});}
  await write(MAGIC);await write(length);await write(json);
  for(const m of media)for await(const chunk of fs.createReadStream(path.join(dir,'media',m.name)))await write(chunk);
  res.end();
 }
-async function importArchive(stream,dir){
+async function importArchive(stream,dir,inspect){
  const iterator=stream[Symbol.asyncIterator]();let pending=Buffer.alloc(0),total=0;
  async function read(n){const chunks=[];let remaining=n;while(remaining){if(!pending.length){const item=await iterator.next();if(item.done)throw Error('Archive tronquée.');pending=Buffer.from(item.value);total+=pending.length;if(total>MAX_ARCHIVE)throw Error('Archive limitée à 2 Gio.');}const take=Math.min(remaining,pending.length);chunks.push(pending.subarray(0,take));pending=pending.subarray(take);remaining-=take;}return Buffer.concat(chunks,n);}
  if(!(await read(MAGIC.length)).equals(MAGIC))throw Error('Ce fichier n’est pas une archive graphX 2.');
  const length=(await read(4)).readUInt32BE();if(length>2*1024*1024||!length)throw Error('Manifeste invalide.');
  const data=JSON.parse((await read(length)).toString()),project=validateProject(data.project);
+ if(inspect)inspect(project,data.template);
  if(!Array.isArray(data.media)||data.media.length>250)throw Error('Liste des médias invalide.');
  const expected=new Set(project.cues.map(c=>c.media).filter(Boolean)),seen=new Set();let size=length+12;
  for(const m of data.media){if((!IMAGE_NAME.test(m.name)&&!VIDEO_NAME.test(m.name))||!expected.has(m.name)||seen.has(m.name)||!Number.isInteger(m.bytes)||m.bytes<1||m.bytes>mediaLimit(m.name))throw Error('Média d’archive invalide.');seen.add(m.name);size+=m.bytes;}

@@ -1,5 +1,7 @@
 # Stratégie de tests et critères de recette
 
+La campagne de la **candidate 2.0.0-rc.1** dispose d’un [registre des vingt scénarios](RECETTE_2.md). Les mesures 0.4.2 et M1 ci-dessous restent les références de non-régression.
+
 **Référence retenue au 5 décembre 2026.** La V1 désigne ici la préversion distribuée `v0.4.2` au commit `9c8473d6b7527c7eb32b6de5cde130ea4cfaa428`. Elle fournit un comportement de comparaison pour les projets, les touches, les images et les commandes déjà utilisés en régie. Les nouveaux chemins de sortie, d'audio et de contrôle ATEM ont leur propre qualification. Le registre de résultats matériels distingue l'énumération du G2 de l'essai historique du 12 novembre. [Résultats au banc](HARDWARE_VALIDATION.md)
 
 ## Référence réellement exécutée

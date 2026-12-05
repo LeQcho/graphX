@@ -31,15 +31,13 @@ internal sealed class Launcher : Form
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
         string dir = Environment.GetEnvironmentVariable("GRAPHX_DATA_DIR");
-        string signalName = @"Local\graphX.Windows.Studio";
         if (String.IsNullOrEmpty(dir))
-            dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "graphX", "Studio");
-        else
-        {
-            dir = Path.GetFullPath(dir);
-            using (var sha = SHA256.Create())
-                signalName += "." + BitConverter.ToString(sha.ComputeHash(Encoding.UTF8.GetBytes(dir.ToUpperInvariant()))).Replace("-", "");
-        }
+            dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "GraphX 2", "Studio");
+        dir = Path.GetFullPath(dir);
+        string signalName;
+        using (var sha = SHA256.Create())
+            signalName = @"Local\graphX.Windows.Studio.V2." + BitConverter.ToString(sha.ComputeHash(
+                Encoding.UTF8.GetBytes(dir.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar).ToUpperInvariant()))).Replace("-", "");
         bool first;
         using (var signal = new EventWaitHandle(false, EventResetMode.AutoReset, signalName, out first))
         {
@@ -52,7 +50,7 @@ internal sealed class Launcher : Form
     {
         dataDir = dir;
         reopen = signal;
-        Text = "graphX · Moteur Windows";
+        Text = "GraphX 2 · Moteur Windows";
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         Font = new Font("Segoe UI", 10);
         FormBorderStyle = FormBorderStyle.FixedDialog;
