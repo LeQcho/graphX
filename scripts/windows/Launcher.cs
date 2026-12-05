@@ -12,7 +12,6 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("graphX Studio")]
 [assembly: AssemblyProduct("graphX")]
-[assembly: AssemblyVersion("0.4.1.0")]
 
 internal sealed class Launcher : Form
 {

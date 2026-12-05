@@ -1,0 +1,44 @@
+{
+  "result": "PASS",
+  "reference": "0.4.2",
+  "candidate": "0.4.3",
+  "appReferenceSHA256": "e01000546695d89cbd93462f4cd9c578f8d79c9ce6eb77f518cbe82b59b08b15",
+  "fixtureSHA256": "1311e78f2f50f3e8961f9d1a31bc14cba5fd7f1e36edfad8243b8706e85ed62f",
+  "media": {
+    "1ff32325b76d7b21dce6238f293c140917c4b2003371443d720563ca27e41374.webm": "1ff32325b76d7b21dce6238f293c140917c4b2003371443d720563ca27e41374",
+    "8e79e9593c540bc23c6a8fcc9982d21a47d4806e56c762f7e4b0ff6f5f1d41be.png": "8e79e9593c540bc23c6a8fcc9982d21a47d4806e56c762f7e4b0ff6f5f1d41be"
+  },
+  "renduPNG": {
+    "cue": "mire",
+    "transparentPNG": "0f919687ec4cc34670b2c0e7c0dfe85748582612a9b1d953662fad9fcb3f8cb6",
+    "staticPNG": "2862d193a72a035dfe41bd23e18d4d43d0bdf65cd8fdecec094faf0c9722c263"
+  },
+  "scoreEtMinuteurPNG": "588dfef98d54849b63216f781b2430118d60793f3eb4df911646bc4de330b549",
+  "sceneTournoi": "match-minuteur",
+  "dureeRetourLogicielMs": 1528,
+  "controles": [
+    "versions réelles des applications macOS et rendu natif actif",
+    "ouverture à vide des sorties, aucune activation matérielle",
+    "égalité des projets et des médias avant modification",
+    "même PNG vide et même mire rendue dans les deux versions et après restauration",
+    "modification de la candidate persistée, témoin préservé",
+    "export de la candidate lisible dans le paquet V1 sur profil vierge",
+    "même PNG du score et du minuteur en pause dans les deux applications"
+  ],
+  "limites": [
+    "délai du lancement au contrôle du projet et des médias sur ce Mac, hors manipulation opérateur et câblage",
+    "pas de recette SDI/ATEM, audio, Windows ou surface physique"
+  ],
+  "referenceBundle": {
+    "nom": "graphX-0.4.2.app",
+    "version": "0.4.2",
+    "build": "2",
+    "cdhash": "102de6da03b9778de48f2b9d687146dd0a64bfa0"
+  },
+  "candidateBundle": {
+    "nom": "graphX-0.4.3-M1.app",
+    "version": "0.4.3",
+    "build": "3",
+    "cdhash": "3db52cbea83e1ffe4645d05c5dfee74721837b76"
+  }
+}

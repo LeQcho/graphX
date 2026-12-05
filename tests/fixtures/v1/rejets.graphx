@@ -1,0 +1,40 @@
+{
+  "schema": 2,
+  "id": "rejets-v1",
+  "name": "Cas de refus en préparation",
+  "cues": [
+    {
+      "id": "titre",
+      "type": "title",
+      "label": "Titre valide",
+      "title": "Témoin non remplacé"
+    },
+    {
+      "id": "scene-simple",
+      "type": "scene",
+      "sceneCueIds": [
+        "titre"
+      ]
+    },
+    {
+      "id": "scene-imbriquee",
+      "type": "scene",
+      "sceneCueIds": [
+        "scene-simple"
+      ]
+    },
+    {
+      "id": "scene-orpheline",
+      "type": "scene",
+      "sceneCueIds": [
+        "titre-supprime"
+      ]
+    },
+    {
+      "id": "media-absent",
+      "type": "image",
+      "label": "Mire absente",
+      "media": "0000000000000000000000000000000000000000000000000000000000000000.png"
+    }
+  ]
+}

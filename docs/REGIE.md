@@ -26,6 +26,6 @@ Le rouge signale un élément à l’antenne, l’ambre attire l’attention sur
 
 ## Retrait et perte de connexion
 
-- **TOUT COUPER** dans Companion ou le Studio passe avant une préparation en attente. Les GO en cours ou déjà en file sont annulés. **Échap** déclenche le retrait depuis le Studio, sauf dans une boîte de dialogue ouverte.
+- **TOUT COUPER** dans Companion ou le Studio passe avant une préparation en attente. Les GO en cours ou déjà en file sont annulés. **Échap** déclenche le retrait global en conduite. La version 0.4.3 laisse Échap au champ actif ou à la boîte de dialogue. La 0.4.2 publiée peut déclencher le retrait depuis un champ hors dialogue.
 - La source navigateur passe au transparent après cinq secondes sans nouvelles du moteur. Elle attend un état complet avant de reprendre.
 - Le SDI signale un défaut si le helper cesse de transmettre ses compteurs ou si les images terminées cessent de progresser. L’état du pilote et le signal au mélangeur se vérifient sur le matériel de régie.

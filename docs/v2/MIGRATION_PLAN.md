@@ -27,6 +27,8 @@ Point de retour logiciel : tag `v0.4.2`, commit `9c8473d6b7527c7eb32b6de5cde130e
 
 ## Corpus de recette
 
+**Mise à jour M1.** Les quatre projets positifs, les cas négatifs et les profils Companion sont figés dans le [manifeste](../../tests/fixtures/v1/manifest.json). Les essais de retour vers la V1 ont été exécutés sur des copies en passant par les deux versions. Les éléments ci-dessous décrivent le cadrage d’origine. [Bilan et résultats de M1](M1_STABILISATION.md)
+
 - **Livré** : projet tournoi, mire alpha, PNG titre, CSV intervenants et quatre profils Companion. Le scénario tournoi et un aller-retour d'archive >40 Mio existent dans les suites. Les octets de la vidéo de test de transport sont synthétiques. [Exemples](../../examples) · [Tests de fiabilité](../../tests/reliability.test.cjs) · [Test vidéo](../../tests/video.test.cjs)
 - **À figer en M1** : véritable projet schema 1 archivé, projet chargé à la limite des 250 cues, noms identiques/accents, scènes imbriquées invalides, média absent, fichier WebM alpha décodable, deux polices réellement utilisées au poste, images et WebM identiques référencés par plusieurs cues, sauvegarde cassée avec .bak valide. Inclure un export fourni par la régie avec accord et données personnelles minimisées.
 - **Sortie du lot** : chaque source reste lisible par la V1 avec ses hashes initiaux, un deuxième import confirme l'idempotence, simulateur et processus fraîchement relancé indiquent zéro couche active/son/ordre ATEM, zéro perte de cue, référence ou affectation sur corpus valide. Mesurer la durée disque et le temps de retour réel au banc. Aucun convertisseur V2 ni résultat de migration V2 n'est livré au jalon documentaire.

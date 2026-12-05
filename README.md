@@ -9,7 +9,7 @@
 ## En régie
 
 - **Préparer le conducteur** avec huit couches, des scènes multicouches, des groupes, des notes, des favoris et des imports CSV. Un export `.graphx` emporte le conducteur et ses médias.
-- **Jouer les habillages** avec **GO** ou **Espace**. **O** retire l’élément sélectionné et **Échap** retire toutes les couches. Les modèles intégrés couvrent notamment les noms, logos, scores et comptes à rebours.
+- **Jouer les habillages** avec **GO** ou **Espace**. **O** retire l’élément sélectionné. Hors champ et hors dialogue, **Échap** retire toutes les couches. Dans la préversion téléchargée 0.4.2, Échap peut aussi les retirer pendant la saisie. Les modèles intégrés couvrent notamment les noms, logos, scores et comptes à rebours.
 - **Choisir la sortie** entre une source Navigateur transparente pour OBS et le moteur natif Blackmagic Key + Fill. Le SDK Desktop Video gère les modes exposés par l’UltraStudio ou l’ATEM Mini Extreme ISO G2 en Thunderbolt.
 - **Piloter depuis Companion** avec des actions, retours d’état, variables et presets. La [build d’essai Régie](docs/REGIE.md) ajoute l’import de médias pendant une prestation, trois pages de 15 touches et des commandes vidéo WebM.
 

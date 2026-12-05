@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-05T20:55:40.610Z",
+  "result": "PASS",
+  "checks": [
+    "Transparent startup: full HD, alpha zero.",
+    "Renderer heartbeat remains fresh for a static transparent frame without false freeze alarms.",
+    "Native animated title settles with correct opaque and transparent pixels.",
+    "Changing a draft does not change the native program frame.",
+    "Explicit live update changes the native frame.",
+    "Studio Escape preserves on-air layers during editing, IME composition, dialog dismissal and key repeat, and clears once from the rundown.",
+    "OBS page joins the current program and preserves exact PNG alpha samples.",
+    "PNG alpha 0/64/128/192/255 preserved exactly; raw BGRA premultiplication verified.",
+    "All seven built-in template types rendered in the native full-HD window.",
+    "Four independent active layers render together.",
+    "Scene resources acknowledged by native renderer before a shared two-layer GO.",
+    "Native program monitor returns a timestamped 960×540 transparent proxy.",
+    "A corrupt PNG is refused by real native decoding before replacing the on-air scene.",
+    "Emergency clear returns all 2,073,600 pixels to alpha zero."
+  ],
+  "samplesBGRA": [
+    [
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      16,
+      32,
+      64,
+      64
+    ],
+    [
+      32,
+      64,
+      128,
+      128
+    ],
+    [
+      48,
+      96,
+      192,
+      192
+    ],
+    [
+      64,
+      128,
+      255,
+      255
+    ]
+  ],
+  "renderUnderFourLayers": {
+    "fps": 50,
+    "frames": 890,
+    "width": 1920,
+    "height": 1080,
+    "lastPaint": 1796504137293.4026,
+    "lastTick": 1796504137128.009
+  },
+  "hardware": {
+    "driver": true,
+    "driverVersion": "15.2",
+    "sdkVersion": "15.3",
+    "devices": [
+      {
+        "id": "4079253664",
+        "name": "ATEM Mini Extreme ISO G2",
+        "externalKey": true,
+        "internal": true,
+        "sdi": false,
+        "modes": [
+          25,
+          30,
+          50,
+          59.94,
+          60
+        ],
+        "formats": [
+          {
+            "fps": 25,
+            "pixelFormat": "YUVA 10 bits"
+          },
+          {
+            "fps": 30,
+            "pixelFormat": "YUVA 10 bits"
+          },
+          {
+            "fps": 50,
+            "pixelFormat": "YUVA 10 bits"
+          },
+          {
+            "fps": 59.94,
+            "pixelFormat": "YUVA 10 bits"
+          },
+          {
+            "fps": 60,
+            "pixelFormat": "YUVA 10 bits"
+          }
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "Devices are enumerated only. No hardware output is started. Physical key/fill, genlock, driver scheduling and end-to-end latency are unverified."
+  ]
+}

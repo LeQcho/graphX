@@ -154,10 +154,10 @@ Active **Mode conducteur** depuis le Studio, ou utilise **GO** sur la page **LIV
 | **Maj + ↑ / ↓** | Déplace la ligne sélectionnée dans le conducteur. |
 | **G** | Recale le prochain départ sur la sélection en mode conducteur. |
 | **T** | Démarre ou met en pause l’horloge conducteur. |
-| **Échap** | Tout couper. Si une boîte de dialogue est ouverte, Échap ferme d’abord la boîte. |
+| **Échap** | Tout couper hors saisie et hors dialogue. Dans un dialogue, Échap ferme la boîte. |
 | **Ctrl ou ⌘ + Z** | Annule une action de préparation. Ajoute **Maj** pour rétablir. |
 
-Les raccourcis de conduite sont suspendus dans les champs de saisie et les dialogues. **Échap** reste disponible dans un champ hors dialogue.
+Dans le Studio 0.4.3, les raccourcis de conduite, y compris **Échap**, sont suspendus pendant la saisie. Le bouton **Tout couper** reste disponible. Sur les builds 0.4 à 0.4.2 antérieures au correctif, Échap peut couper le programme depuis un champ hors dialogue.
 
 ## Cas d’usage
 

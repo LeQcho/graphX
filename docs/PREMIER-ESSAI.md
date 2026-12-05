@@ -11,7 +11,7 @@ Ouvrir l’application graphX extraite de l’archive, puis le studio. Le moteur
 1. Le conducteur contient sept modèles prêts à jouer. Sélectionner **01 · Présentation** puis **GO**.
 2. Modifier le nom dans l’inspecteur. L’aperçu change ; le programme conserve l’ancien nom. Cliquer **Mettre à jour à l’antenne** pour appliquer le changement.
 3. Jouer le logo et le bandeau défilant : leurs couches sont distinctes.
-4. **OUT** retire le graphique sélectionné avec son animation. **Tout retirer / Échap** efface immédiatement toutes les couches.
+4. **OUT** retire le graphique sélectionné avec son animation. Le bouton **Tout couper** efface immédiatement toutes les couches. **Échap** assure le même retrait hors saisie et hors dialogue.
 5. Importer `Titrage-transparent-1080.png` depuis le dossier Exemples. Le graphique conserve le vide transparent, son ombre et son emplacement. Lancer **GO**, puis comparer **Alpha**, **Fill** et **Key**.
 6. Exporter le projet depuis **Projet & sauvegarde**. Le fichier `.graphx` contient les images. L’ouverture d’un autre projet exige que les couches soient retirées et que la sortie SDI soit arrêtée.
 
@@ -54,10 +54,10 @@ Activez **Mode conducteur** : la sélection actuelle devient le prochain départ
 | G | Recaler le prochain départ sur la sélection, sans le jouer |
 | Maj + ↑ / ↓ | Monter ou descendre la sélection dans le conducteur |
 | T | Démarrer / mettre en pause l’horloge |
-| Échap | Retirer immédiatement toutes les couches |
+| Échap | Hors saisie et hors dialogue, retirer immédiatement toutes les couches |
 | Maj + Espace | Hors mode conducteur : jouer puis sélectionner le suivant |
 
-Les raccourcis restent suspendus dans les champs de saisie et les fenêtres de dialogue. Les touches maintenues ne répètent pas les départs. Les petits boutons ↗ restent des départs manuels indépendants de la progression du conducteur. Les différentes couches restent cumulables, comme avant.
+La protection d’Échap pendant la saisie est incluse dans le Studio 0.4.3. Sur la préversion téléchargée 0.4.2, Échap peut encore retirer toutes les couches depuis un champ hors dialogue. Les touches maintenues ne répètent pas les départs. Les petits boutons ↗ restent des départs manuels indépendants de la progression du conducteur. Les différentes couches restent cumulables, comme avant.
 
 Déplacez les éléments avec la poignée **⠿** à gauche du numéro, même lorsqu’ils sont à l’antenne. Le trait vert indique la destination. La copie déjà jouée et le prochain départ restent liés au graphique, pas à sa position. Approchez le pointeur du bord pour faire défiler les conducteurs longs. Maj + flèches offre une alternative au glissement.
 

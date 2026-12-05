@@ -1,0 +1,162 @@
+{
+  "version": 1,
+  "baselineCommit": "9c8473d6b7527c7eb32b6de5cde130ea4cfaa428",
+  "files": [
+    {
+      "path": "tests/fixtures/v1/schema1.graphx",
+      "role": "project",
+      "bytes": 3074,
+      "sha256": "1e548294065ad559ae796682d84cd491bb8d0a74077a0b81ce959f0317c57129",
+      "source": "eddb7894d15a902b0eb198a3321f966ed52df4b6 (GET /api/export sur projet de démonstration neuf)"
+    },
+    {
+      "path": "examples/Tournoi-baby-foot.graphx",
+      "role": "project",
+      "bytes": 2247,
+      "sha256": "909abc5e00ca614444ecc7926cbcda248cc6665e78ef41ccabb0f420cca1f82e",
+      "source": "9c8473d6b7527c7eb32b6de5cde130ea4cfaa428 (fichier suivi)"
+    },
+    {
+      "path": "tests/fixtures/v1/media.graphx",
+      "role": "project",
+      "bytes": 18827,
+      "sha256": "1311e78f2f50f3e8961f9d1a31bc14cba5fd7f1e36edfad8243b8706e85ed62f",
+      "source": "9c8473d6b7527c7eb32b6de5cde130ea4cfaa428 (GET /api/archive sur projet synthétique M1)"
+    },
+    {
+      "path": "tests/fixtures/v1/limite-250.graphx",
+      "role": "project",
+      "bytes": 34320,
+      "sha256": "b550df6c9f81cb1bfa5a92c5651447f6c5e87054c3b763309173d122019be68e",
+      "source": "Données synthétiques M1 pour la limite de 250 éléments"
+    },
+    {
+      "path": "tests/fixtures/v1/rejets.graphx",
+      "role": "rejected-cases",
+      "bytes": 760,
+      "sha256": "d8b3574f8c6e7676c884a9925103f1618ca591d8c19d436b0aef0fe24a0d46eb",
+      "source": "Données synthétiques M1 pour scènes et média invalides"
+    },
+    {
+      "path": "examples/Intervenants.csv",
+      "role": "support",
+      "bytes": 178,
+      "sha256": "2e0c2171ddddfb0ce34cb3ce7c913f865446b7a33881212325c949091b8177b4",
+      "source": "9c8473d6b7527c7eb32b6de5cde130ea4cfaa428 (fichier suivi)"
+    },
+    {
+      "path": "examples/Mire-alpha-1080.png",
+      "role": "support",
+      "bytes": 13469,
+      "sha256": "8e79e9593c540bc23c6a8fcc9982d21a47d4806e56c762f7e4b0ff6f5f1d41be",
+      "source": "9c8473d6b7527c7eb32b6de5cde130ea4cfaa428 (fichier suivi)"
+    },
+    {
+      "path": "examples/Titrage-transparent-1080.png",
+      "role": "support",
+      "bytes": 26701,
+      "sha256": "19e8900715170f42ee3e601e59c53a486b0521045a876779cb2d5794c7161533",
+      "source": "9c8473d6b7527c7eb32b6de5cde130ea4cfaa428 (fichier suivi)"
+    },
+    {
+      "path": "companion/profiles/graphX-BABY-FOOT-XL.companionconfig",
+      "role": "companion-profile",
+      "bytes": 173756,
+      "sha256": "130ac83f5137c0df6ae110e1179a4018a7e95ff3b06a6c746eac986c4ac6f742",
+      "source": "9c8473d6b7527c7eb32b6de5cde130ea4cfaa428 (fichier suivi)"
+    },
+    {
+      "path": "companion/profiles/graphX-COUCHES.companionconfig",
+      "role": "companion-profile",
+      "bytes": 144817,
+      "sha256": "9a9374138a0a83f36dde884ff6480245d0a4419ffe795b079884108fdf0c03dc",
+      "source": "9c8473d6b7527c7eb32b6de5cde130ea4cfaa428 (fichier suivi)"
+    },
+    {
+      "path": "companion/profiles/graphX-LIVE-PRO.companionconfig",
+      "role": "companion-profile",
+      "bytes": 93267,
+      "sha256": "8e9cb1061d1bc9b9aa31a6af66373dabe292a73aedd1944f39930c0af20849fb",
+      "source": "9c8473d6b7527c7eb32b6de5cde130ea4cfaa428 (fichier suivi)"
+    },
+    {
+      "path": "companion/profiles/graphX-MEDIAS.companionconfig",
+      "role": "companion-profile",
+      "bytes": 194779,
+      "sha256": "6c7c98fad11f642d2579f6fbdff7d06d18449e98c59813cf466de1fa6fa735ee",
+      "source": "9c8473d6b7527c7eb32b6de5cde130ea4cfaa428 (fichier suivi)"
+    }
+  ],
+  "projects": [
+    {
+      "path": "tests/fixtures/v1/schema1.graphx",
+      "format": "json",
+      "schema": 1,
+      "id": "ae6aa064-35b0-4f03-9a04-c55b4e70baff",
+      "name": "Première lumière",
+      "cueCount": 7,
+      "firstCueId": "58106cbc-a7f9-42dc-9e7e-246af4561b5e",
+      "normalizedSha256": "cc025317e8812332344c71371cf06213d55c75d0a61ab3815e855fbe755d8eac",
+      "media": []
+    },
+    {
+      "path": "examples/Tournoi-baby-foot.graphx",
+      "format": "json",
+      "schema": 2,
+      "id": "tournoi-baby-foot",
+      "name": "Tournoi de baby-foot",
+      "cueCount": 6,
+      "firstCueId": "match",
+      "normalizedSha256": "33626319b43cf67b6cc52e3447261567f1726a3d2d0c6e98b961a3bd7905f4e4",
+      "media": []
+    },
+    {
+      "path": "tests/fixtures/v1/media.graphx",
+      "format": "archive",
+      "schema": 2,
+      "id": "regie-media-v1",
+      "name": "Régie — médias partagés",
+      "cueCount": 6,
+      "firstCueId": "habillage",
+      "normalizedSha256": "ba380962c0ea6b9a389e56851ba4737decba43796ad937ce2ac9b9bf242bf539",
+      "media": [
+        {
+          "name": "8e79e9593c540bc23c6a8fcc9982d21a47d4806e56c762f7e4b0ff6f5f1d41be.png",
+          "bytes": 13469
+        },
+        {
+          "name": "1ff32325b76d7b21dce6238f293c140917c4b2003371443d720563ca27e41374.webm",
+          "bytes": 1747
+        }
+      ]
+    },
+    {
+      "path": "tests/fixtures/v1/limite-250.graphx",
+      "format": "json",
+      "schema": 2,
+      "id": "limite-v1",
+      "name": "Régie — 250 repères",
+      "cueCount": 250,
+      "firstCueId": "repere-001",
+      "normalizedSha256": "157af3cb2ab82fe45312612782f00bfdad3fb6229f8d39ec5a21d627ad4568ce",
+      "media": []
+    }
+  ],
+  "videoReference": {
+    "name": "1ff32325b76d7b21dce6238f293c140917c4b2003371443d720563ca27e41374.webm",
+    "codec": "VP9",
+    "audioTracks": 0,
+    "width": 32,
+    "height": 16,
+    "frames": 25,
+    "fps": 25,
+    "durationMs": 1000,
+    "decodedFormat": "yuva420p",
+    "decodedSha256": "86b19402fd71f7ecf33005e2342b8b47e31a92d1b8016241b9f315b4882bcf0a",
+    "alphaLevels": [
+      0,
+      128,
+      255
+    ]
+  }
+}

@@ -69,7 +69,11 @@ try {
 $compiler = Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
 $payloadId = (Get-FileHash -LiteralPath $payload -Algorithm SHA256).Hash.ToLowerInvariant()
 $candidate = Join-Path $buildDir 'graphX-Windows-x64.exe'
-& $compiler /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ "/win32icon:$iconPath" "/out:$candidate" "/resource:$payload,$payloadId.zip" /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll (Join-Path $PSScriptRoot 'windows/Launcher.cs')
+$productVersion = (Get-Content -LiteralPath (Join-Path $root 'package.json') -Raw | ConvertFrom-Json).version
+$assemblyVersion = [version](($productVersion -split '[-+]', 2)[0])
+$versionSource = Join-Path $buildDir 'AssemblyVersion.cs'
+('[assembly: System.Reflection.AssemblyVersion("{0}.{1}.{2}.0")]' -f $assemblyVersion.Major, $assemblyVersion.Minor, $assemblyVersion.Build) | Set-Content -LiteralPath $versionSource -Encoding Ascii
+& $compiler /nologo /codepage:65001 /target:winexe /platform:x64 /optimize+ "/win32icon:$iconPath" "/out:$candidate" "/resource:$payload,$payloadId.zip" /reference:System.Windows.Forms.dll /reference:System.Drawing.dll /reference:System.IO.Compression.dll /reference:System.IO.Compression.FileSystem.dll (Join-Path $PSScriptRoot 'windows/Launcher.cs') $versionSource
 if ($LASTEXITCODE -ne 0) { throw 'Windows launcher compilation failed.' }
 $dest = Join-Path $releaseDir $ReleaseName
 [IO.File]::Copy($candidate, $dest, $true)

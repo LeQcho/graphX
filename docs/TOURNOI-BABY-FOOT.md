@@ -95,7 +95,7 @@ Pour préparer le prochain match pendant que l’actuel est à l’antenne, dupl
 
 Une **scène multicouche** regroupe des graphiques, chacun sur une couche différente. Son GO les joue ensemble et préserve les autres couches. **OUT** sur la scène retire ses membres encore actifs. Un nouveau GO sur la scène recrée aussi le chrono à zéro. Pour corriger les données, utilise les touches de match ou **Mettre à jour à l’antenne**. Pour déplacer un graphique déjà diffusé vers une autre couche, retire l’ancienne instance puis rejoue-le.
 
-Le **conducteur** fixe l’ordre de départ. **SKIP** exclut une ligne de l’enchaînement automatique, elle reste jouable avec **↗**. Les huit **emplacements du Bac régie** sont des raccourcis pour les médias. Le média du bouton 3 peut, par exemple, être réglé sur C7. En mode conducteur, **O** retire le dernier élément envoyé. Pour un retrait précis, utilise **Couches à l’antenne → OUT** sur la ligne voulue. **Tout couper / Échap** retire immédiatement l’ensemble des graphiques.
+Le **conducteur** fixe l’ordre de départ. **SKIP** exclut une ligne de l’enchaînement automatique, elle reste jouable avec **↗**. Les huit **emplacements du Bac régie** sont des raccourcis pour les médias. Le média du bouton 3 peut, par exemple, être réglé sur C7. En mode conducteur, **O** retire le dernier élément envoyé. Pour un retrait précis, utilise **Couches à l’antenne → OUT** sur la ligne voulue. Le bouton **Tout couper** retire immédiatement l’ensemble des graphiques. En conduite, **Échap** a le même effet. Le Studio 0.4.3 protège la saisie du score et des noms. Sur une build 0.4.2 antérieure au correctif, Échap peut retirer les graphiques pendant la saisie.
 
 ## Inventaire des assets et limites de production
 

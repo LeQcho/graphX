@@ -1,2 +1,12 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# These reference files are verified byte-for-byte, including on Windows.
+examples/Tournoi-baby-foot.graphx text eol=lf
+examples/Intervenants.csv text eol=lf
+examples/*.png binary
+companion/profiles/*.companionconfig text eol=lf
+tests/fixtures/v1/schema1.graphx text eol=lf
+tests/fixtures/v1/limite-250.graphx text eol=lf
+tests/fixtures/v1/rejets.graphx text eol=lf
+tests/fixtures/v1/media.graphx binary

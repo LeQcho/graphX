@@ -1,8 +1,8 @@
 # GraphX 2.0 — dossier de décision et état de reprise
 
-**5 décembre 2026 · M0 soumis à validation.** GraphX V1 sait déjà conduire huit couches, préparer une scène, mettre à jour un titre à l'antenne, produire un bitmap transparent et recevoir des ordres Companion. La décision structurante est de conserver ce chemin et de donner à la vidéo sonore une sortie, une horloge et une instance de lecture identifiables. L'enjeu au banc sera de montrer qu'un clip peut prendre puis rendre l'antenne au Preview courant sans voler le bus du réalisateur ni perturber Replay.
+**5 décembre 2026 · architecture M0 approuvée.** Le correctif Échap, le corpus M1 et la répétition de retour arrière sont livrés sur la branche `feat/m1-stabilisation-v1`. La candidate locale est en version 0.4.3. Les paramètres propres à la régie (patch, audio, surface, seuils et acceptation opérateur) restent à relever sur place. [Bilan M1 et procédure de repli](M1_STABILISATION.md)
 
-## Où en est la référence
+## Référence historique 0.4.2 au jalon M0
 
 | Domaine | État observé |
 |---|---|
@@ -32,7 +32,7 @@
 | Comment prouver la qualité à l'ATEM, sur la console et avec Replay ? | [Vingt scénarios et feuille de banc](HARDWARE_VALIDATION.md) |
 | Quel travail ouvrir après accord ? | [Roadmap M0–M10](DEVELOPMENT_ROADMAP.md) · [Journal](CHANGELOG.md) |
 
-## Arbitrages soumis au propriétaire
+## Architecture approuvée et paramètres de régie à confirmer
 
 | Décision | Proposition à approuver | Ce que le choix conditionne |
 |---|---|---|
@@ -47,6 +47,6 @@
 
 ## Reprise dans une nouvelle session
 
-1. Lire ce fichier, `git status --short --branch`, puis `git log -1 --oneline` sur la branche documentaire. Comparer les sources applicatives au tag `v0.4.2` avant tout nouveau lot. Les rapports du dossier `preuves/` sont une référence figée.
-2. Enregistrer les réponses D1–D8, avec date, responsables et conditions. Si des informations manquent, limiter les engagements au profil explicitement accepté. Le premier lot de développement après accord est **M1 stabilisation**, en commençant par la saisie/Échap, le corpus migrable et le contrôle de sorties en lecture seule.
-3. Rejouer les tests de référence dans un profil temporaire. Ajouter au journal les écarts nouveaux et les preuves, puis mettre à jour cette page à chaque checkpoint. Les validations ouvertes sont la répétition opérateur, la migration V2 future et toutes les mesures physiques énumérées dans la feuille de banc.
+1. Vérifier `git status --short --branch` puis `git log -1 --oneline`. Le cadrage approuvé est au commit `56905b5` ; la référence de retour reste le tag `v0.4.2`. Les preuves M0 et M1 portent des noms distincts.
+2. Lire le [bilan M1](M1_STABILISATION.md) et rejouer le script de retour avant un nouveau changement de format, de persistance ou de packaging. Aucun export client anonymisé n’était disponible pour cette campagne.
+3. Avant de qualifier la première régie, relever les affectations matérielles et organiser la répétition opérateur. Suivre ensuite les dépendances M2 Graphics et M3 Output Manager avant le playout M4. [Roadmap](DEVELOPMENT_ROADMAP.md)

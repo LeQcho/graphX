@@ -1,5 +1,10 @@
 # Journal du programme GraphX 2.0
 
+## 5 décembre 2026 — M1, candidate locale 0.4.3
+
+- Architecture M0 approuvée. Échap respecte désormais la saisie et les dialogues du Studio. Le Studio et le lanceur indiquent la version servie par le moteur.
+- Corpus de projets V1 gelé par SHA-256. Retour à la 0.4.2 testé avec les projets du corpus et les applications macOS isolées. [Bilan et preuves](M1_STABILISATION.md)
+
 ## 5 décembre 2026 — cadrage, phases 0 à 3
 
 - Référence de départ : `main` et tag `v0.4.2` pointaient sur `9c8473d6b7527c7eb32b6de5cde130ea4cfaa428`. Le dépôt suivi était propre. Création de la branche documentaire `docs/graphx-v2-cadrage`.

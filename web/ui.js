@@ -215,6 +215,7 @@ function renderList(){if(dragCueId)return;const key=JSON.stringify([state.projec
  $('#cue-list').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>launchCue(b.dataset.go));
 }
 function update(value){state=value;offset=value.serverTime-performance.now();matchAudio(value);const previewCues=expandPreview(selected());syncInputs(value,[...previewCues,...value.live.map(item=>item.cue)]);protectCues(previewCues);preloadCues(previewCues);
+ $('#studio-version').textContent=state.version?'· '+state.version:'';
  const c=selected(),name=state.project.name;$('#project-title').innerHTML=escape(name)+'<span>.</span>';$('#project-breadcrumb').textContent=name;
  $('#cue-count').textContent=String(state.project.cues.length).padStart(2,'0');$('#rundown-count').textContent=state.project.cues.length;
  $('#preview-name').textContent=c?.label||'Aucun graphique';$('#preview-type').textContent=c?TYPES[c.type][0]:'Prévisualisation';$('#ready-label').textContent=c?.label||'Ajoutez un graphique';$('#go-button').disabled=!c||!connected;$('#out-button').disabled=!c||!onAir(c.id);$('#next-button').disabled=!c;
@@ -370,7 +371,7 @@ function obsModal(){
  $('#copy-obs-url').onclick=async()=>{try{await navigator.clipboard.writeText(url);toast('Lien OBS copié.');$('#copy-obs-url').textContent='Lien copié ✓';}catch{$('#obs-url').focus();$('#obs-url').select();toast('Lien sélectionné : copiez-le avec le raccourci de votre système.');}};
  $('#obs-url').onclick=e=>e.target.select();
 }
-function helpModal(){modal('Les mains sur le direct.','Mode conducteur : Espace joue le prochain élément, puis prépare le suivant. La sélection reste libre. G recale le prochain sur votre sélection. Les raccourcis sont suspendus dans les champs de saisie.',`<ul class="help-list"><li>Jouer / enchaîner en mode conducteur<kbd>ESPACE</kbd></li><li>Recaler le prochain sur la sélection<kbd>G</kbd></li><li>Déplacer la sélection dans le conducteur<kbd>MAJ + ↑ / ↓</kbd></li><li>Démarrer / mettre en pause l’horloge<kbd>T</kbd></li><li>Jouer puis sélectionner le suivant<kbd>MAJ + ESPACE</kbd></li><li>Retirer le dernier envoyé en mode conducteur<kbd>O</kbd></li><li>Naviguer dans le conducteur<kbd>↑ / ↓</kbd></li><li>Tout retirer immédiatement<kbd>ÉCHAP</kbd></li></ul><p class="footnote">Chaque couche accueille un graphique à la fois, avec transition lors du remplacement. Le conducteur reste modifiable sans changer l’antenne : utilisez « Mettre à jour à l’antenne » pour appliquer vos modifications.</p><p class="footnote">Import PNG : les fichiers 1920 × 1080 centrés à 100 % retrouvent leur placement d’origine. L’export .graphx contient les médias. Cette version locale est disponible sur cet ordinateur uniquement.</p>`);}
+function helpModal(){modal('Les mains sur le direct.','Mode conducteur : Espace joue le prochain élément, puis prépare le suivant. La sélection reste libre. G recale le prochain sur votre sélection. Les raccourcis sont suspendus dans les champs de saisie.',`<ul class="help-list"><li>Jouer / enchaîner en mode conducteur<kbd>ESPACE</kbd></li><li>Recaler le prochain sur la sélection<kbd>G</kbd></li><li>Déplacer la sélection dans le conducteur<kbd>MAJ + ↑ / ↓</kbd></li><li>Démarrer / mettre en pause l’horloge<kbd>T</kbd></li><li>Jouer puis sélectionner le suivant<kbd>MAJ + ESPACE</kbd></li><li>Retirer le dernier envoyé en mode conducteur<kbd>O</kbd></li><li>Naviguer dans le conducteur<kbd>↑ / ↓</kbd></li><li>Tout retirer hors saisie et hors dialogue<kbd>ÉCHAP</kbd></li></ul><p class="footnote">Chaque couche accueille un graphique à la fois, avec transition lors du remplacement. Le conducteur reste modifiable sans changer l’antenne : utilisez « Mettre à jour à l’antenne » pour appliquer vos modifications.</p><p class="footnote">Import PNG : les fichiers 1920 × 1080 centrés à 100 % retrouvent leur placement d’origine. L’export .graphx contient les médias. Cette version locale est disponible sur cet ordinateur uniquement.</p>`);}
 function updateTransport(){
  const p=state.playback,next=state.project.cues.find(c=>c.id===p.nextId),last=state.project.cues.find(c=>c.id===p.lastId),c=selected();
  $('#follow-mode').checked=p.enabled;
@@ -407,9 +408,20 @@ $('#clock-toggle').onclick=()=>fire({type:'clockToggle'});$('#clock-reset').oncl
 $('#clear-button').onclick=clearProgram;
 $('#add-button').onclick=addModal;$('#import-png').onclick=importPicker;$('#nav-import').onclick=importPicker;$('#nav-video').onclick=()=>videoPicker();$('#project-menu').onclick=projectModal;$('#nav-project').onclick=projectModal;$('#nav-output').onclick=outputModal;$('#nav-obs').onclick=obsModal;$('#nav-rundown').onclick=()=>$('.rundown').scrollIntoView({behavior:'smooth'});$('#shortcuts').onclick=helpModal;$('#help-button').onclick=helpModal;
 $('#safe-toggle').onclick=()=>{$('.safe-area').hidden=!$('.safe-area').hidden;};$('#view-mode').querySelectorAll('button').forEach(b=>b.onclick=()=>{viewMode=b.dataset.mode;$('#view-mode').querySelectorAll('button').forEach(x=>x.classList.toggle('selected',x===b));});
+function studioShortcutBlocked(event) {
+ // Key code 229 also identifies keys still owned by an input method at composition boundaries.
+ return event.defaultPrevented || event.isComposing || event.keyCode === 229 || $('#modal').open ||
+  ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName) || event.target.isContentEditable;
+}
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'&&!$('#modal').open&&!e.repeat&&!e.metaKey&&!e.ctrlKey&&!e.altKey){e.preventDefault();clearProgram();return;}
- if($('#modal').open||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)||e.target.isContentEditable||e.metaKey||e.ctrlKey||e.altKey||!connected)return;
+ if (studioShortcutBlocked(e) || e.metaKey || e.ctrlKey || e.altKey) return;
+ if (e.key === 'Escape') {
+  if (e.repeat) return;
+  e.preventDefault();
+  clearProgram();
+  return;
+ }
+ if(!connected)return;
  // Prevent native Space/Enter activation on a focused button from sending a second command.
  if(e.code==='Space'){e.preventDefault();if(!e.repeat)take(e.shiftKey);return;}
  if(e.repeat){if(['o','t','g'].includes(e.key.toLowerCase()))e.preventDefault();return;}
@@ -474,7 +486,7 @@ $('#filter-group').onchange=e=>{filterGroup=e.target.value;$('#arm-group').disab
 $('#filter-favorites').onclick=()=>{filterFavorites=!filterFavorites;$('#filter-favorites').setAttribute('aria-pressed',String(filterFavorites));renderList();};
 $('#reset-filters').onclick=()=>{filterText='';filterGroup='';filterFavorites=false;$('#search-cues').value='';$('#filter-group').value='';$('#filter-favorites').setAttribute('aria-pressed','false');$('#arm-group').disabled=true;renderList();};
 $('#arm-group').onclick=()=>fire({type:'groupArm',group:filterGroup});
-document.addEventListener('keydown',e=>{if(!connected||$('#modal').open||['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)||e.target.isContentEditable)return;if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();if(!e.repeat)historyAction(e.shiftKey?'redo':'undo');}});
+document.addEventListener('keydown',e=>{if(!connected||studioShortcutBlocked(e))return;if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='z'){e.preventDefault();if(!e.repeat)historyAction(e.shiftKey?'redo':'undo');}});
 $('#name-layers').onclick=()=>{modal('Vos huit couches.','Les noms sont communs à toutes les scènes.',`<div class="field-grid">${state.project.layerNames.map((n,i)=>`<label class="field"><span>Couche ${i+1}</span><input data-layer-name value="${escape(n)}" maxlength="40"></label>`).join('')}</div><button class="button update" id="save-layers">Enregistrer</button>`);$('#save-layers').onclick=async()=>{try{await command({type:'layerNames',names:[...document.querySelectorAll('[data-layer-name]')].map(x=>x.value)});closeModal();}catch{}};};
 function csvModal(){
  modal('Des intervenants, en quelques lignes.','Importez un CSV avec les colonnes nom, fonction, groupe, notes. Virgule ou point-virgule acceptés. Relisez et corrigez les lignes avant de les ajouter.',`<input type="file" id="csv-file" accept=".csv,text/csv"><label class="field"><span>Ou collez votre tableau CSV</span><textarea id="csv-source" rows="6" placeholder="nom;fonction;groupe&#10;Alex Morgan;Présentation;Ouverture"></textarea></label><button class="button" id="csv-preview">Préparer l’import</button><div id="csv-preview-list"></div><button class="button update" id="csv-confirm" hidden>Ajouter au conducteur</button>`);
