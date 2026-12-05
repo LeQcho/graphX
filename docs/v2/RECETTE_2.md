@@ -60,3 +60,12 @@ Les projets utilisés sont les références synthétiques du dépôt. Le propri�
 ### OBS sur macOS
 
 Le rendu de la page OBS dans Chromium conserve la rampe alpha et les instances graphiques. Dans OBS Studio 33.0.1, le navigateur intégré a signalé un échec d’initialisation CEF code 21 sur le profil d’essai isolé. Sa capture est restée transparente après le GO. L’affichage dans l’application OBS reste à qualifier. Lors de ce lancement, OBS a journalisé le remplacement et l’activation autonomes de son extension système de caméra virtuelle, de 32.0.4 vers 33.0.1. La scène d’essai était dépourvue de capture, d’enregistrement et de diffusion. [Rapport OBS natif](preuves/obs-natif-v2.json)
+
+## Archives distribuées
+
+| Kit | Octets | SHA-256 du ZIP |
+| --- | ---: | --- |
+| Mac Apple Silicon | 121 919 164 | `ccd4e00ed8d38f29eaf98f4341a7c2bbedb53491f1116d4db4f60a90a396577a` |
+| Windows x64, poste du tournoi | 33 301 453 | `14c89b4cf936b355b117290073064afb6908d2a6d38d929c996298482d858c82` |
+
+Après décompression du ZIP Mac, la signature et les 84 fichiers du moteur, du Studio et des helpers ont été vérifiés. Cette application a joué le clip sous stinger et restauré le spectacle, puis la 0.4.2 a relu le projet graphique et ses médias. Les empreintes des modules embarqués correspondent à celles de l’application d’endurance. Le lanceur Windows a été construit deux fois avec des résultats identiques. [Vérification du ZIP Mac](preuves/paquet-macos-distribue-v2.json) · [Vérification de l’exécutable Windows](preuves/paquet-windows-v2.json)
