@@ -1,0 +1,438 @@
+{
+  "result": "PASS",
+  "media": "endurance-120min.mp4",
+  "startedUTC": "2026-12-05T22:19:21.413Z",
+  "targetSeconds": 3600,
+  "route": "48 kHz, bus de mesure interne, sorties matérielles fermées",
+  "samples": [
+    {
+      "elapsedSeconds": 0,
+      "ptsMs": 40,
+      "graphicsFps": 0,
+      "peak": 0.13819129765033722,
+      "progressPoints": 0
+    },
+    {
+      "elapsedSeconds": 60,
+      "ptsMs": 60160,
+      "graphicsFps": 50,
+      "peak": 0.13819129765033722,
+      "progressPoints": 264
+    },
+    {
+      "elapsedSeconds": 120,
+      "ptsMs": 120320,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 528
+    },
+    {
+      "elapsedSeconds": 180,
+      "ptsMs": 180400,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 792
+    },
+    {
+      "elapsedSeconds": 240,
+      "ptsMs": 240480,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 1056
+    },
+    {
+      "elapsedSeconds": 301,
+      "ptsMs": 300480,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 1321
+    },
+    {
+      "elapsedSeconds": 361,
+      "ptsMs": 360640,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 1584
+    },
+    {
+      "elapsedSeconds": 421,
+      "ptsMs": 420800,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 1848
+    },
+    {
+      "elapsedSeconds": 481,
+      "ptsMs": 480840,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 2112
+    },
+    {
+      "elapsedSeconds": 541,
+      "ptsMs": 540920,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 2376
+    },
+    {
+      "elapsedSeconds": 601,
+      "ptsMs": 601120,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 2640
+    },
+    {
+      "elapsedSeconds": 661,
+      "ptsMs": 661160,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 2903
+    },
+    {
+      "elapsedSeconds": 721,
+      "ptsMs": 721160,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 3167
+    },
+    {
+      "elapsedSeconds": 781,
+      "ptsMs": 781360,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 3431
+    },
+    {
+      "elapsedSeconds": 842,
+      "ptsMs": 841280,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 3694
+    },
+    {
+      "elapsedSeconds": 902,
+      "ptsMs": 901400,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 3959
+    },
+    {
+      "elapsedSeconds": 962,
+      "ptsMs": 961440,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 4223
+    },
+    {
+      "elapsedSeconds": 1022,
+      "ptsMs": 1021600,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 4487
+    },
+    {
+      "elapsedSeconds": 1082,
+      "ptsMs": 1081560,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 4750
+    },
+    {
+      "elapsedSeconds": 1142,
+      "ptsMs": 1141640,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 5013
+    },
+    {
+      "elapsedSeconds": 1202,
+      "ptsMs": 1201680,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 5277
+    },
+    {
+      "elapsedSeconds": 1262,
+      "ptsMs": 1261720,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 5540
+    },
+    {
+      "elapsedSeconds": 1322,
+      "ptsMs": 1321880,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 5804
+    },
+    {
+      "elapsedSeconds": 1382,
+      "ptsMs": 1381840,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 6068
+    },
+    {
+      "elapsedSeconds": 1442,
+      "ptsMs": 1441960,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 6332
+    },
+    {
+      "elapsedSeconds": 1502,
+      "ptsMs": 1502120,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 6596
+    },
+    {
+      "elapsedSeconds": 1562,
+      "ptsMs": 1562080,
+      "graphicsFps": 51,
+      "peak": 0.14322993159294128,
+      "progressPoints": 6859
+    },
+    {
+      "elapsedSeconds": 1622,
+      "ptsMs": 1622200,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 7123
+    },
+    {
+      "elapsedSeconds": 1683,
+      "ptsMs": 1682200,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 7384
+    },
+    {
+      "elapsedSeconds": 1743,
+      "ptsMs": 1742360,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 7649
+    },
+    {
+      "elapsedSeconds": 1803,
+      "ptsMs": 1802520,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 7913
+    },
+    {
+      "elapsedSeconds": 1863,
+      "ptsMs": 1862520,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 8176
+    },
+    {
+      "elapsedSeconds": 1923,
+      "ptsMs": 1922800,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 8441
+    },
+    {
+      "elapsedSeconds": 1983,
+      "ptsMs": 1982800,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 8705
+    },
+    {
+      "elapsedSeconds": 2043,
+      "ptsMs": 2042800,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 8969
+    },
+    {
+      "elapsedSeconds": 2103,
+      "ptsMs": 2103040,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 9233
+    },
+    {
+      "elapsedSeconds": 2163,
+      "ptsMs": 2163080,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 9497
+    },
+    {
+      "elapsedSeconds": 2223,
+      "ptsMs": 2223000,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 9761
+    },
+    {
+      "elapsedSeconds": 2283,
+      "ptsMs": 2283120,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 10025
+    },
+    {
+      "elapsedSeconds": 2343,
+      "ptsMs": 2343320,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 10289
+    },
+    {
+      "elapsedSeconds": 2404,
+      "ptsMs": 2403360,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 10552
+    },
+    {
+      "elapsedSeconds": 2464,
+      "ptsMs": 2463360,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 10815
+    },
+    {
+      "elapsedSeconds": 2524,
+      "ptsMs": 2523440,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 11079
+    },
+    {
+      "elapsedSeconds": 2584,
+      "ptsMs": 2583400,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 11343
+    },
+    {
+      "elapsedSeconds": 2644,
+      "ptsMs": 2643600,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 11607
+    },
+    {
+      "elapsedSeconds": 2704,
+      "ptsMs": 2703640,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 11871
+    },
+    {
+      "elapsedSeconds": 2764,
+      "ptsMs": 2763680,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 12135
+    },
+    {
+      "elapsedSeconds": 2824,
+      "ptsMs": 2823880,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 12399
+    },
+    {
+      "elapsedSeconds": 2884,
+      "ptsMs": 2883920,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 12663
+    },
+    {
+      "elapsedSeconds": 2944,
+      "ptsMs": 2944120,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 12927
+    },
+    {
+      "elapsedSeconds": 3004,
+      "ptsMs": 3004040,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 13189
+    },
+    {
+      "elapsedSeconds": 3064,
+      "ptsMs": 3064160,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 13453
+    },
+    {
+      "elapsedSeconds": 3125,
+      "ptsMs": 3124280,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 13717
+    },
+    {
+      "elapsedSeconds": 3185,
+      "ptsMs": 3184480,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 13981
+    },
+    {
+      "elapsedSeconds": 3245,
+      "ptsMs": 3244400,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 14244
+    },
+    {
+      "elapsedSeconds": 3305,
+      "ptsMs": 3304600,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 14508
+    },
+    {
+      "elapsedSeconds": 3365,
+      "ptsMs": 3364640,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 14771
+    },
+    {
+      "elapsedSeconds": 3425,
+      "ptsMs": 3424640,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 15034
+    },
+    {
+      "elapsedSeconds": 3485,
+      "ptsMs": 3484840,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 15299
+    },
+    {
+      "elapsedSeconds": 3545,
+      "ptsMs": 3544760,
+      "graphicsFps": 50,
+      "peak": 0.14322993159294128,
+      "progressPoints": 15562
+    }
+  ],
+  "version": "2.0.0-rc.1",
+  "source": "paquet",
+  "firstFramePtsMs": 0,
+  "elapsedSeconds": 3600.156081,
+  "mediaAdvanceMs": 3599840,
+  "maximumObservedPollStepMs": 480,
+  "peak": 0.14322993159294128,
+  "progressPoints": 15803,
+  "finishedUTC": "2026-12-05T23:19:26.127Z"
+}

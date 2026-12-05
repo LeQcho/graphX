@@ -1,0 +1,611 @@
+{
+  "source": "ps, arbre du processus GraphX en endurance, RSS cumulé susceptible de compter des pages partagées",
+  "samples": [
+    {
+      "utc": "2026-12-05T21:44:24Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 39.8,
+      "rssMiB": 724.5
+    },
+    {
+      "utc": "2026-12-05T21:45:24Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 45.3,
+      "rssMiB": 648.1
+    },
+    {
+      "utc": "2026-12-05T21:46:24Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 40.0,
+      "rssMiB": 800.1
+    },
+    {
+      "utc": "2026-12-05T21:47:24Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 38.8,
+      "rssMiB": 755.5
+    },
+    {
+      "utc": "2026-12-05T21:48:24Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 39.4,
+      "rssMiB": 702.0
+    },
+    {
+      "utc": "2026-12-05T21:49:24Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 33.6,
+      "rssMiB": 719.2
+    },
+    {
+      "utc": "2026-12-05T21:50:24Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 45.6,
+      "rssMiB": 564.7
+    },
+    {
+      "utc": "2026-12-05T21:51:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 33.3,
+      "rssMiB": 1502.9
+    },
+    {
+      "utc": "2026-12-05T21:52:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 38.2,
+      "rssMiB": 1476.5
+    },
+    {
+      "utc": "2026-12-05T21:53:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 34.9,
+      "rssMiB": 1430.8
+    },
+    {
+      "utc": "2026-12-05T21:54:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 37.9,
+      "rssMiB": 1357.0
+    },
+    {
+      "utc": "2026-12-05T21:55:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 34.8,
+      "rssMiB": 1305.9
+    },
+    {
+      "utc": "2026-12-05T21:56:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 34.7,
+      "rssMiB": 1226.2
+    },
+    {
+      "utc": "2026-12-05T21:57:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 35.9,
+      "rssMiB": 1145.5
+    },
+    {
+      "utc": "2026-12-05T21:58:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 37.2,
+      "rssMiB": 1132.6
+    },
+    {
+      "utc": "2026-12-05T21:59:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 36.6,
+      "rssMiB": 1156.1
+    },
+    {
+      "utc": "2026-12-05T22:00:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 25.7,
+      "rssMiB": 851.5
+    },
+    {
+      "utc": "2026-12-05T22:01:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 32.3,
+      "rssMiB": 1012.0
+    },
+    {
+      "utc": "2026-12-05T22:02:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 33.0,
+      "rssMiB": 976.2
+    },
+    {
+      "utc": "2026-12-05T22:03:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 38.1,
+      "rssMiB": 913.4
+    },
+    {
+      "utc": "2026-12-05T22:04:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 33.8,
+      "rssMiB": 942.4
+    },
+    {
+      "utc": "2026-12-05T22:05:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 34.5,
+      "rssMiB": 1078.3
+    },
+    {
+      "utc": "2026-12-05T22:06:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 34.9,
+      "rssMiB": 845.7
+    },
+    {
+      "utc": "2026-12-05T22:07:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 29.5,
+      "rssMiB": 1121.8
+    },
+    {
+      "utc": "2026-12-05T22:08:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 45.2,
+      "rssMiB": 539.7
+    },
+    {
+      "utc": "2026-12-05T22:09:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 36.6,
+      "rssMiB": 1545.5
+    },
+    {
+      "utc": "2026-12-05T22:10:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 32.9,
+      "rssMiB": 1350.9
+    },
+    {
+      "utc": "2026-12-05T22:11:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 32.6,
+      "rssMiB": 482.0
+    },
+    {
+      "utc": "2026-12-05T22:12:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 31.5,
+      "rssMiB": 1408.0
+    },
+    {
+      "utc": "2026-12-05T22:13:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 37.6,
+      "rssMiB": 1256.1
+    },
+    {
+      "utc": "2026-12-05T22:14:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 35.9,
+      "rssMiB": 1323.9
+    },
+    {
+      "utc": "2026-12-05T22:15:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 26.1,
+      "rssMiB": 1240.8
+    },
+    {
+      "utc": "2026-12-05T22:16:25Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 22.3,
+      "rssMiB": 1235.1
+    },
+    {
+      "utc": "2026-12-05T22:17:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 45.1,
+      "rssMiB": 819.1
+    },
+    {
+      "utc": "2026-12-05T22:18:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 46.0,
+      "rssMiB": 504.6
+    },
+    {
+      "utc": "2026-12-05T22:19:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 25.1,
+      "rssMiB": 764.6
+    },
+    {
+      "utc": "2026-12-05T22:20:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 36.1,
+      "rssMiB": 510.5
+    },
+    {
+      "utc": "2026-12-05T22:21:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 39.2,
+      "rssMiB": 505.8
+    },
+    {
+      "utc": "2026-12-05T22:22:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 32.0,
+      "rssMiB": 609.6
+    },
+    {
+      "utc": "2026-12-05T22:23:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 37.9,
+      "rssMiB": 502.9
+    },
+    {
+      "utc": "2026-12-05T22:24:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 25.8,
+      "rssMiB": 919.3
+    },
+    {
+      "utc": "2026-12-05T22:25:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 31.7,
+      "rssMiB": 1024.8
+    },
+    {
+      "utc": "2026-12-05T22:26:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 32.3,
+      "rssMiB": 536.6
+    },
+    {
+      "utc": "2026-12-05T22:27:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 30.0,
+      "rssMiB": 1015.3
+    },
+    {
+      "utc": "2026-12-05T22:28:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 29.3,
+      "rssMiB": 1024.0
+    },
+    {
+      "utc": "2026-12-05T22:29:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 26.8,
+      "rssMiB": 828.4
+    },
+    {
+      "utc": "2026-12-05T22:30:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 27.9,
+      "rssMiB": 908.6
+    },
+    {
+      "utc": "2026-12-05T22:31:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 25.6,
+      "rssMiB": 1060.4
+    },
+    {
+      "utc": "2026-12-05T22:32:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 25.3,
+      "rssMiB": 865.9
+    },
+    {
+      "utc": "2026-12-05T22:33:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 27.1,
+      "rssMiB": 993.7
+    },
+    {
+      "utc": "2026-12-05T22:34:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 28.2,
+      "rssMiB": 1031.9
+    },
+    {
+      "utc": "2026-12-05T22:35:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 26.2,
+      "rssMiB": 873.2
+    },
+    {
+      "utc": "2026-12-05T22:36:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 25.7,
+      "rssMiB": 1021.1
+    },
+    {
+      "utc": "2026-12-05T22:37:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 26.9,
+      "rssMiB": 1253.3
+    },
+    {
+      "utc": "2026-12-05T22:38:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 25.7,
+      "rssMiB": 1134.2
+    },
+    {
+      "utc": "2026-12-05T22:39:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 27.2,
+      "rssMiB": 928.3
+    },
+    {
+      "utc": "2026-12-05T22:40:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 26.2,
+      "rssMiB": 802.0
+    },
+    {
+      "utc": "2026-12-05T22:41:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 27.4,
+      "rssMiB": 641.4
+    },
+    {
+      "utc": "2026-12-05T22:42:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 29.7,
+      "rssMiB": 603.0
+    },
+    {
+      "utc": "2026-12-05T22:43:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 37.4,
+      "rssMiB": 534.0
+    },
+    {
+      "utc": "2026-12-05T22:44:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 29.5,
+      "rssMiB": 601.6
+    },
+    {
+      "utc": "2026-12-05T22:45:26Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 27.7,
+      "rssMiB": 546.9
+    },
+    {
+      "utc": "2026-12-05T22:46:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 26.8,
+      "rssMiB": 894.2
+    },
+    {
+      "utc": "2026-12-05T22:47:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 26.0,
+      "rssMiB": 785.2
+    },
+    {
+      "utc": "2026-12-05T22:48:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 27.1,
+      "rssMiB": 675.7
+    },
+    {
+      "utc": "2026-12-05T22:49:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 29.9,
+      "rssMiB": 611.0
+    },
+    {
+      "utc": "2026-12-05T22:50:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 28.7,
+      "rssMiB": 580.8
+    },
+    {
+      "utc": "2026-12-05T22:51:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 32.7,
+      "rssMiB": 424.8
+    },
+    {
+      "utc": "2026-12-05T22:52:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 28.8,
+      "rssMiB": 567.6
+    },
+    {
+      "utc": "2026-12-05T22:53:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 26.9,
+      "rssMiB": 574.5
+    },
+    {
+      "utc": "2026-12-05T22:54:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 28.3,
+      "rssMiB": 1366.8
+    },
+    {
+      "utc": "2026-12-05T22:55:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 31.8,
+      "rssMiB": 1116.5
+    },
+    {
+      "utc": "2026-12-05T22:56:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 31.6,
+      "rssMiB": 1053.8
+    },
+    {
+      "utc": "2026-12-05T22:57:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 30.0,
+      "rssMiB": 1040.7
+    },
+    {
+      "utc": "2026-12-05T22:58:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 27.7,
+      "rssMiB": 1099.3
+    },
+    {
+      "utc": "2026-12-05T22:59:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 27.6,
+      "rssMiB": 362.0
+    },
+    {
+      "utc": "2026-12-05T23:00:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 33.1,
+      "rssMiB": 374.5
+    },
+    {
+      "utc": "2026-12-05T23:01:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 33.0,
+      "rssMiB": 435.5
+    },
+    {
+      "utc": "2026-12-05T23:02:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 26.3,
+      "rssMiB": 1161.0
+    },
+    {
+      "utc": "2026-12-05T23:03:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 27.5,
+      "rssMiB": 648.5
+    },
+    {
+      "utc": "2026-12-05T23:04:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 28.0,
+      "rssMiB": 840.5
+    },
+    {
+      "utc": "2026-12-05T23:05:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 28.9,
+      "rssMiB": 752.3
+    },
+    {
+      "utc": "2026-12-05T23:06:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 30.0,
+      "rssMiB": 961.4
+    },
+    {
+      "utc": "2026-12-05T23:07:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 28.2,
+      "rssMiB": 884.8
+    },
+    {
+      "utc": "2026-12-05T23:08:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 30.3,
+      "rssMiB": 621.2
+    },
+    {
+      "utc": "2026-12-05T23:09:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 27.6,
+      "rssMiB": 973.4
+    },
+    {
+      "utc": "2026-12-05T23:10:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 30.4,
+      "rssMiB": 539.1
+    },
+    {
+      "utc": "2026-12-05T23:11:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 29.1,
+      "rssMiB": 747.1
+    },
+    {
+      "utc": "2026-12-05T23:12:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 30.6,
+      "rssMiB": 972.9
+    },
+    {
+      "utc": "2026-12-05T23:13:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 31.3,
+      "rssMiB": 946.4
+    },
+    {
+      "utc": "2026-12-05T23:14:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 26.8,
+      "rssMiB": 1028.8
+    },
+    {
+      "utc": "2026-12-05T23:15:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 29.5,
+      "rssMiB": 377.8
+    },
+    {
+      "utc": "2026-12-05T23:16:27Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 27.3,
+      "rssMiB": 911.0
+    },
+    {
+      "utc": "2026-12-05T23:17:28Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 28.3,
+      "rssMiB": 387.5
+    },
+    {
+      "utc": "2026-12-05T23:18:28Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 33.1,
+      "rssMiB": 710.4
+    },
+    {
+      "utc": "2026-12-05T23:19:28Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 43.6,
+      "rssMiB": 455.7
+    },
+    {
+      "utc": "2026-12-05T23:20:28Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 36.4,
+      "rssMiB": 627.6
+    },
+    {
+      "utc": "2026-12-05T23:21:28Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 35.9,
+      "rssMiB": 732.1
+    },
+    {
+      "utc": "2026-12-05T23:22:28Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 36.4,
+      "rssMiB": 650.7
+    },
+    {
+      "utc": "2026-12-05T23:23:28Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 32.4,
+      "rssMiB": 724.2
+    },
+    {
+      "utc": "2026-12-05T23:24:28Z",
+      "processCount": 8,
+      "cpuPercentOfOneCore": 32.7,
+      "rssMiB": 596.2
+    }
+  ]
+}
