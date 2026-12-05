@@ -11,8 +11,9 @@ const assert = require('node:assert/strict');
 const { randomUUID, createHash } = require('node:crypto');
 const { monitorEventLoopDelay } = require('node:perf_hooks');
 const { setTimeout: sleep } = require('node:timers/promises');
-const { createServer } = require('../app/server.cjs');
-const { openDeckOutput } = require('../app/deck-output.cjs');
+const appRoot = path.resolve(process.env.GRAPHX_SYNC_APPDIR || path.join(__dirname, '..'));
+const { createServer } = require(path.join(appRoot, 'app/server.cjs'));
+const { openDeckOutput } = require(path.join(appRoot, 'app/deck-output.cjs'));
 
 const exec = promisify(execFile);
 const ffmpeg = process.env.GRAPHX_FFMPEG || 'ffmpeg';
@@ -218,6 +219,10 @@ async function reference(file) {
   });
 }
 async function run(profile) {
+  const productionFiles={};
+  for(const name of ['app/server.cjs','app/playout.cjs','app/deck-output.cjs','app/deck-preload.cjs','web/deck-output.mjs','web/deck-audio.mjs','web/clip-fades.mjs','web/deck-pcm-worklet.mjs']) {
+    productionFiles[name]=createHash('sha256').update(await fs.readFile(path.join(appRoot,name))).digest('hex');
+  }
   const input = path.join(profile, 'flash-click.mp4');
   console.log('Synthèse du master (' + seconds + ' s, ' + sourceHz + ' Hz).');
   await makeSource(input);
@@ -438,6 +443,7 @@ async function run(profile) {
     );
     return {
       result: 'PASS',
+      product:{version:require(path.join(appRoot,'package.json')).version,location:path.basename(path.dirname(appRoot))+'/'+path.basename(appRoot),productionFiles,fadeInMs:0,fadeOutMs:0},
       date: new Date().toISOString(),
       runtime: process.versions.electron,
       platform: process.platform + ' ' + process.arch,

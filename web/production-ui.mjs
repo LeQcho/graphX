@@ -22,6 +22,12 @@ const post=async(type,params={})=>{
   finally{busy=false;}
 };
 const paintStingers=createStingerEditor(body=>request('/api/v2/production',body));
+function returnFields(){
+  const split=el('mode').value==='C',fixed=split && el('returnMode').value==='fixed';
+  el('returnFields').hidden=!split;
+  el('returnInputField').hidden=!fixed;
+  el('returnInput').disabled=!fixed;el('returnInput').required=fixed;
+}
 function paint(){
   paintStingers(regie,deck);
   options(el('inspectAsset'),deck.assets.filter(a=>a.mime==='video/quicktime').map(a=>[a.id,a.name]));el('inspect').disabled=!el('inspectAsset').value;
@@ -29,7 +35,14 @@ function paint(){
   const assets=[['','Coupe franche'],...deck.assets.map(a=>[a.id,a.name])];
   options(el('entry'),assets,p.entryAsset);options(el('exit'),assets,p.exitAsset);
   if(!initialized){el('mode').value=p.mode;el('auto').checked=p.autoReturn;el('clip').value=p.clipInput;
-    el('entry').value=p.entryAsset;el('exit').value=p.exitAsset;el('entryCut').value=p.entryCutMs;el('exitCut').value=p.exitCutMs;initialized=true;}
+    el('entry').value=p.entryAsset;el('exit').value=p.exitAsset;el('entryCut').value=p.entryCutMs;el('exitCut').value=p.exitCutMs;
+    el('returnMode').value=p.returnMode??'preview';el('returnInput').value=p.returnInput??'';initialized=true;returnFields();}
+  const sources=(s.inputs||[]).filter(i=>i.id>0 && i.id<100000);
+  const sourceKey=JSON.stringify(sources);
+  if(el('returnSources').dataset.options!==sourceKey){
+    el('returnSources').replaceChildren(...sources.map(i=>new Option(i.name,String(i.id))));
+    el('returnSources').dataset.options=sourceKey;
+  }
   const displays=regie.displays.filter(d=>!d.primary).map(d=>[d.id,d.label+' · '+d.width+' × '+d.height]);
   options(el('display'),displays.length?displays:[['','Aucun écran secondaire']],regie.displayId);
   el('openDisplay').disabled=!(m==='C'&&displays.length&&!regie.displayId&&!sim);
@@ -63,7 +76,10 @@ function paint(){
     for(const [id,bus] of [['pgm',s.program],['pvw',s.preview]])el(id).textContent=s.inputs?.find(i=>i.id===bus)?.name??bus??'—';
   }
   const canTake=m!=='A'&&(m==='B'||sim||qualification.armed)&&deck.state==='Cued'&&deck.firstFrameReady&&regie.entrySoundReady!==false&&!regie.transition;
-  el('take').disabled=!canTake;el('return').disabled=!regie.owned||!!regie.transition;el('abort').disabled=!regie.owned&&!regie.transition;
+  const target=regie.returnTarget;
+  el('returnDestination').hidden=m!=='C';
+  el('returnDestination').textContent=target?'Retour · '+target.label+(regie.owned&&target.reason?' · '+target.reason:''):'';
+  el('take').disabled=!canTake;el('return').disabled=!regie.owned||!!regie.transition||(m==='C' && !!target?.reason);el('abort').disabled=!regie.owned&&!regie.transition;
   el('deck').textContent=regie.soundError || (regie.entrySoundReady===false?'Préparation de la piste sonore du stinger':null) || regie.transition?.phase || (canTake?'Première image prête':deck.state==='Cued'?'Première image prête · vérifier le routage':'Lecteur · '+deck.state);
   el('log').replaceChildren(...regie.log.slice().reverse().map(e=>{const li=document.createElement('li');li.textContent=new Date(e.time).toLocaleTimeString()+' · '+e.message;return li;}));
 }
@@ -77,7 +93,9 @@ window.addEventListener('graphx-stinger-settings',({detail:p})=>{
   el('entry').value=p.entryAsset;el('entryCut').value=p.entryCutMs;
   el('exit').value=p.exitAsset;el('exitCut').value=p.exitCutMs;
 });
-el('routing').onsubmit=e=>{e.preventDefault();post('configure',{profile:{mode:el('mode').value,clipInput:Number(el('clip').value),entryAsset:el('entry').value,exitAsset:el('exit').value,entryCutMs:Number(el('entryCut').value),exitCutMs:Number(el('exitCut').value),autoReturn:el('auto').checked}});};
+el('mode').addEventListener('change',returnFields);el('returnMode').addEventListener('change',returnFields);
+el('routing').onsubmit=e=>{e.preventDefault();post('configure',{profile:{mode:el('mode').value,clipInput:Number(el('clip').value),entryAsset:el('entry').value,exitAsset:el('exit').value,entryCutMs:Number(el('entryCut').value),exitCutMs:Number(el('exitCut').value),autoReturn:el('auto').checked,
+  returnMode:el('returnMode').value,returnInput:el('returnInput').value?Number(el('returnInput').value):null}});};
 el('panel').onsubmit=e=>{e.preventDefault();post('sim.panel',{preview:Number(el('simPreview').value)});};
 el('connect').onsubmit=e=>{e.preventDefault();post('atem.observe',{address:el('ip').value.trim()});};
 for(const [id,type] of [['sim','sim.connect'],['disconnect','atem.disconnect'],['abort','transition.abort'],['closeDisplay','display.close']])el(id).onclick=()=>post(type);

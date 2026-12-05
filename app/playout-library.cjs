@@ -29,15 +29,19 @@ function filing(value) {
 }
 
 function trimSettings(input, base = { inMs: 0, outMs: null, hold: true, loop: false }) {
-  const { inMs, outMs, hold, loop, clipGain = 1, layerPolicies } = { ...base, ...input };
+  const { inMs, outMs, hold, loop, clipGain = 1, fadeInMs = 0, fadeOutMs = 0, layerPolicies } = { ...base, ...input };
   if (!Number.isSafeInteger(inMs) || inMs < 0 ||
       !(outMs === null || (Number.isSafeInteger(outMs) && outMs > inMs)) ||
       typeof hold !== 'boolean' || typeof loop !== 'boolean' || !Number.isFinite(clipGain) || clipGain < 0 || clipGain > 2) {
     throw fault(422, 'Points IN/OUT ou options de fin invalides.');
   }
+  for (const ms of [fadeInMs, fadeOutMs]) {
+    if (!Number.isSafeInteger(ms) || ms < 0 || (outMs !== null && ms > outMs - inMs))
+      throw fault(422, 'Chaque fondu doit être une durée entière en ms comprise dans les points IN/OUT.');
+  }
   if(layerPolicies!==undefined && (!Array.isArray(layerPolicies) || layerPolicies.length!==8 ||
     !Array.from(layerPolicies).every(v=>['keep','hide','remove'].includes(v))))throw fault(422,'Choisir une politique pour chacune des huit couches.');
-  return { inMs, outMs, hold, loop, clipGain, ...(layerPolicies!==undefined?{layerPolicies:[...layerPolicies]}:{}) };
+  return { inMs, outMs, hold, loop, clipGain, fadeInMs, fadeOutMs, ...(layerPolicies!==undefined?{layerPolicies:[...layerPolicies]}:{}) };
 }
 
 function validContainer(mime, header) {

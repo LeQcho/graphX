@@ -22,6 +22,18 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def engine_modules(bundle):
+    resources = bundle / "Contents/Resources"
+    files = [resources / "app/package.json"]
+    for folder in ("app/app", "app/web", "app/scripts", "bin"):
+        files.extend(p for p in (resources / folder).rglob("*") if p.is_file())
+    digest = hashlib.sha256()
+    for file in sorted(files):
+        digest.update(file.relative_to(resources).as_posix().encode() + b"\0")
+        digest.update(hashlib.sha256(file.read_bytes()).digest())
+    return {"files": len(files), "sha256": digest.hexdigest()}
+
+
 def api(url, route, body=None, mime="application/json", binary=False):
     data = json.dumps(body).encode() if isinstance(body, dict) else body
     request = Request(url + route, data=data, headers={"Content-Type": mime})
@@ -206,6 +218,7 @@ def check(reference, candidate, scratch):
     assert sha((source/"project.json").read_bytes()) == original_hash
     info=plistlib.loads((candidate/"Contents/Info.plist").read_bytes())
     return {"result":"PASS","version":version,"build":info["CFBundleVersion"],"bundleId":info["CFBundleIdentifier"],
+            "engineModules":engine_modules(candidate),
             "reference":"0.4.2","fixtureSha256":sha(archive),"graphicsFrameSha256":renders,"media":media,
             "firstFrame":{"requestedMs":505,"heldPtsMs":cued["framePtsMs"],"stepForwardPtsMs":520,"stepBackPtsMs":480},"proResFrames":len(manifest["frames"]),
             "exitToObservedTransparentPNGMs":paint_wait,

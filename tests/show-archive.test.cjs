@@ -34,7 +34,7 @@ async function fixture(t){
   const command=(type,params)=>deck.command({type,sessionId:deck.snapshot().sessionId,generation:deck.snapshot().generation,
     requestId:randomUUID(),...params});
   await command('playlist.set',{playlistId:'default',expectedIds:[],ids:[asset.id]});
-  await command('playout.configure',{assetId:asset.id,inMs:40,outMs:900,hold:true,clipGain:.5});
+  await command('playout.configure',{assetId:asset.id,inMs:40,outMs:900,hold:true,clipGain:.5,fadeInMs:100,fadeOutMs:180});
   await deck.close();
   const rows=[{id:'graphic',kind:'graphic',targetId:p.cues[0].id,projectId:p.id,label:'Ouverture',notes:'Accord réalisation',skip:false},
     {id:'video',kind:'video',targetId:asset.id,projectId:null,label:'Sujet',notes:'',skip:false},
@@ -44,7 +44,7 @@ async function fixture(t){
     {id:'silence',kind:'audio',targetId:'mute',projectId:null,label:'Couper le son',notes:'',skip:false},
     {id:'repere',kind:'action',targetId:'marker',projectId:null,label:'Relevé de conduite',notes:'',skip:false}];
   await fs.writeFile(path.join(root,'rundown-v2.json'),JSON.stringify({version:1,entries:rows}));
-  await fs.writeFile(path.join(root,'production-v2.json'),JSON.stringify({mode:'C',clipInput:20,autoReturn:true,entryAsset:asset.id,entryCutMs:120}));
+  await fs.writeFile(path.join(root,'production-v2.json'),JSON.stringify({mode:'C',clipInput:20,returnMode:'fixed',returnInput:41,autoReturn:true,entryAsset:asset.id,entryCutMs:120}));
   for(const name of ['audio-routes-v2.json','Secrets','events.jsonl','autorisation-atem.json']) await fs.writeFile(path.join(root,name),'secret-fixture');
   return {tmp,root,p,asset,rows,tmpl,film};
 }
@@ -70,7 +70,9 @@ test('complete show restores real V1 media, playout, templates and mixed rows on
     const s=server.snapshot();assert.deepEqual(s.live,[]);assert.equal(s.playout.state,'Idle');assert.equal(s.playout.audio.muted,true);
     assert.deepEqual(s.rundown.entries,rows);assert.equal(s.rundown.armedId,null);
     assert.equal(s.status.output.running,false);assert.equal(server.production.snapshot().mode,'A');
+    assert.equal(server.production.snapshot().profile.returnMode,'preview');assert.equal(server.production.snapshot().profile.returnInput,null);
     assert.equal(s.playout.assets[0].clipGain,.5);assert.equal(s.playout.assets[0].inMs,40);
+    assert.equal(s.playout.assets[0].fadeInMs,100);assert.equal(s.playout.assets[0].fadeOutMs,180);
     assert.deepEqual(s.playout.playlist,[asset.id]);assert.equal(server.production.snapshot().profile.entryAsset,asset.id);
     assert.equal((await (await fetch(url+'/api/v2/templates')).json()).some(x=>x.id===tmpl.id),true);
     const old=await fetch(url+'/api/archive');assert.equal(old.status,200);

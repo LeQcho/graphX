@@ -1,3 +1,5 @@
+import { planClipFade } from './clip-fades.mjs';
+
 // A media element stays muted until its explicitly selected, generation-bound route is ready.
 const METER_BUS = 'graphx:meter';
 const EMBEDDED = 'graphx:embedded';
@@ -59,24 +61,57 @@ export class DeckAudio {
     this.updateTap();
   }
   detach() {
+    this.fadeEvents?.abort();this.fadeEvents=null;
+    this.fade?.disconnect();this.fade=null;this.fadeBounds=null;
     this.revision++;
     this.silence();
     this.source?.disconnect();this.delay?.disconnect();this.delay=null;
     this.source=this.video=null;this.playing=false;
   }
-  attach(video,identity) {
+  attach(video,identity,trim={}) {
     this.detach(); this.identity=identity;
     this.video=video;video.muted=true;
+    if (trim.fadeInMs || trim.fadeOutMs) {
+      this.fadeBounds={inMs:trim.inMs,outMs:trim.outMs,fadeInMs:trim.fadeInMs??0,fadeOutMs:trim.fadeOutMs??0};
+      this.fadeEvents=new AbortController();
+      const options={signal:this.fadeEvents.signal};
+      video.addEventListener('waiting',()=>this.syncFade(true),options);
+      video.addEventListener('playing',()=>this.syncFade(),options);
+      video.addEventListener('ratechange',()=>this.syncFade(),options);
+      video.addEventListener('timeupdate',()=>{
+        if(!this.fadeAnchor || !this.playing || video.paused || video.seeking || video.muted)return;
+        const expected=this.fadeAnchor.media+(this.context.currentTime-this.fadeAnchor.audio)*video.playbackRate;
+        if(Math.abs(expected-video.currentTime)>.08)this.syncFade();
+      },options);
+    }
     if(this.context)this.connect();
   }
   connect() {
     if (this.video && !this.source)this.source=this.context.createMediaElementSource(this.video);
   }
+  syncFade(waiting=false) {
+    if (!this.fade || !this.playing || !this.video || this.video.paused) return;
+    const {inMs,outMs,fadeInMs,fadeOutMs}=this.fadeBounds;
+    const end=outMs ?? this.video.duration*1000;
+    const media=this.video.currentTime, now=this.context.currentTime, rate=this.video.playbackRate;
+    const curve=planClipFade(inMs,end,fadeInMs,fadeOutMs,media*1000);
+    const gain=this.fade.gain;
+    gain.cancelScheduledValues(now);
+    gain.setValueAtTime(curve.gain,now);
+    this.fadeAnchor=waiting ? null : {audio:now,media};
+    if (!waiting && rate>0) for(const {offsetMs,gain:level} of curve.ramps)
+      gain.linearRampToValueAtTime(level,now+offsetMs/(rate*1000));
+  }
   resetDelay(milliseconds) {
     this.source?.disconnect();this.delay?.disconnect();
     this.delay=this.context.createDelay(.501);
     this.delay.delayTime.value=milliseconds/1000;
-    this.source?.connect(this.delay);this.delay.connect(this.gain);
+    this.fade?.disconnect();this.fade=null;this.fadeAnchor=null;
+    if(this.fadeBounds && this.source) {
+      this.fade=this.context.createGain();this.fade.gain.value=0;
+      this.source.connect(this.fade).connect(this.delay);
+    } else this.source?.connect(this.delay);
+    this.delay.connect(this.gain);
   }
   createGraph() {
     if(!('setSinkId' in AudioContext.prototype))throw Error('Sélection de la sortie audio indisponible.');
@@ -175,7 +210,7 @@ export class DeckAudio {
       await this.context.resume();
       if(revision!==this.revision||!this.playing||this.settings.muted||!this.video)return;
       this.gain.gain.setTargetAtTime(settings.clipGain??1,this.context.currentTime,.003);
-      this.video.muted=false;this.updateTap();
+      this.syncFade();this.video.muted=false;this.updateTap();
     });
     return this.queue;
   }

@@ -8,6 +8,7 @@
 <label>Entrée clip sur le mélangeur <input id="clip" type="number" min="1" max="99999" required></label>
 <div class="pair"><label>Stinger d’entrée <select id="entry"></select></label><label>Point de coupe (ms) <input id="entryCut" type="number" min="0" max="600000" required></label></div>
 <div class="pair"><label>Stinger de sortie <select id="exit"></select></label><label>Point de retour (ms) <input id="exitCut" type="number" min="0" max="600000" required></label></div>
+<div class="pair" id="returnFields"><label>Destination du retour ATEM <select id="returnMode"><option value="preview">Preview courant</option><option value="previous">Programme avant le clip</option><option value="fixed">Source prédéfinie</option></select></label><label id="returnInputField">Entrée de retour <input id="returnInput" type="number" list="returnSources" min="1" max="99999"><datalist id="returnSources"></datalist></label></div>
 <label class="check"><input id="auto" type="checkbox"> Retour automatique à la fin du clip</label>
 <button>Appliquer le profil</button></form>
 <h3>Écran vidéo indépendant</h3><label>Destination <select id="display"></select></label><div class="actions"><button id="openDisplay">Réserver l’écran</button><button id="closeDisplay">Libérer</button></div><h3>Sortie vidéo propre Blackmagic</h3><div class="pair"><label>Périphérique <select id="cleanDevice"></select></label><label>Cadence <select id="cleanFps"></select></label></div>
@@ -19,6 +20,7 @@
 <form id="panel" hidden><label>Preview du simulateur <input id="simPreview" type="number" min="1" max="99999" value="2" required></label><button>Choisir le Preview</button></form>
 <h3>Autorisation de commutation</h3><div class="actions"><button id="qArm">Armer le profil qualifié</button><button id="qDisarm">Désarmer</button></div><p id="qualification"></p>
 <h3>Transition du clip</h3><div id="deck"></div><div class="actions"><button id="take" class="take">GO entrée</button><button id="return">Retour au direct</button><button id="abort">Annuler la transition</button></div>
+<p id="returnDestination" aria-live="polite" hidden></p>
 <p id="feedback" aria-live="polite"></p></section></div>
 <section class="journal"><h2>Sécurités</h2><div class="actions"><button id="sMute">Mute audio</button><button id="sStop">Stop vidéo</button><button id="sClear">Retirer les graphismes</button><button id="sPanic">Retrait d’urgence</button><button id="sDisable">Désactiver les sorties</button></div><p>Le retrait d’urgence arrête le clip et son audio, retire les graphismes et annule la transition. Le réalisateur garde la main sur le mélangeur.</p></section>
 <section class="journal"><h2>Inspection du stinger ProRes</h2><label>Master alpha <select id="inspectAsset"></select></label><div class="actions"><button id="inspect">Charger les images</button></div><div id="frames" hidden><label>Image <input id="frame" type="range" min="0" value="0"></label><img id="alphaImage" alt="Alpha du stinger sur damier"><output id="alphaPTS"></output><div class="actions"><button id="useIn">Utiliser pour l’entrée</button><button id="useOut">Utiliser pour la sortie</button></div></div></section>

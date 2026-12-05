@@ -46,6 +46,7 @@
         <figure id="preview-box" hidden><img id="cue-frame" alt="Image décodée et retenue au point de CUE"><figcaption>Image tenue au dernier CUE</figcaption></figure>
         <form id="cue-form"><fieldset id="trim" disabled><legend>Points de lecture</legend>
           <div class="pair"><label>IN (s)<input id="in" type="number" min="0" step=".001" value="0" required></label><label>OUT (s)<input id="out" type="number" min="0" step=".001" placeholder="Fin du clip"></label></div>
+          <div class="pair"><label>Fondu audio d’entrée (ms)<input id="fade-in" type="number" min="0" step="1" value="0" required></label><label>Fondu audio de sortie (ms)<input id="fade-out" type="number" min="0" step="1" value="0" required></label></div>
           <label>Gain du clip (dB)<input id="clip-gain" type="number" min="-60" max="6.02" step=".01" value="0" required></label>
           <label class="check"><input id="hold" type="checkbox" checked> Maintenir la dernière image</label><label class="check"><input id="loop" type="checkbox"> Lire en boucle</label>
           <details><summary>Graphismes pendant le clip</summary><div id="clip-layers" class="pair"></div></details>

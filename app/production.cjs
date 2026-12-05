@@ -7,7 +7,7 @@ const {isIPv4} = require('node:net');
 const {blank,editRule,resolved} = require('./stinger-rules.cjs');
 
 const modes = new Set(['A','B','C']);
-const profileDefaults = {mode:'A', clipInput:5, entryAsset:'', exitAsset:'', entryCutMs:0, exitCutMs:0, autoReturn:false};
+const profileDefaults = {mode:'A', clipInput:5, entryAsset:'', exitAsset:'', entryCutMs:0, exitCutMs:0, autoReturn:false,returnMode:'preview',returnInput:null};
 const ownsDeck = deck => ['Preparing','Starting','Playing','Pausing','Paused'].includes(deck.state);
 function requireThat(value, message) { if (!value) throw Error(message); }
 function validProfile(input) {
@@ -16,6 +16,9 @@ function validProfile(input) {
   for (const key of ['entryCutMs','exitCutMs']) requireThat(Number.isSafeInteger(input[key]) && input[key] >= 0 && input[key] <= 600000, 'Point de coupe invalide.');
   requireThat(Number.isSafeInteger(input.clipInput) && input.clipInput > 0 && input.clipInput < 100000, 'Entrée clip invalide.');
   requireThat(typeof input.autoReturn === 'boolean', 'Politique de retour invalide.');
+  requireThat(['preview','previous','fixed'].includes(input.returnMode),'Destination de retour inconnue.');
+  requireThat(input.returnInput===null || Number.isSafeInteger(input.returnInput) && input.returnInput>0 && input.returnInput<100000,'Entrée de retour invalide.');
+  if(input.returnMode==='fixed')requireThat(input.returnInput && input.returnInput!==input.clipInput,'Choisir une entrée de retour distincte du clip.');
   return Object.fromEntries(Object.keys(profileDefaults).map(key=>[key,input[key]]));
 }
 
@@ -157,6 +160,30 @@ function createProduction({dataDir,getPlayout,clearGraphics,stopKeyFill,clipLaye
       if(asset && !native.soundPrepared(id))void native.prepareSound(asset).catch(e=>{if(soundKey===key)soundError=e.message;});
     }
   }
+  function returnTarget(bus=observed || simulated,previous=owned?.previousProgram){
+    const policy=profile.returnMode;
+    const input=policy==='previous'?previous:policy==='fixed'?profile.returnInput:bus?.preview;
+    const source=bus?.inputs?.find(item=>item.id===input);
+    const name=source?.name ? source.name+' ('+input+')' : input!=null?'entrée '+input:'';
+    const label={preview:'Preview courant',previous:'Programme avant le clip',fixed:'Source prédéfinie'}[policy];
+    let unavailable='',reason='';
+    if(policy!=='preview'){
+      if(!Number.isSafeInteger(input) || input<=0 || input===profile.clipInput)unavailable='Source de retour indisponible.';
+      else if(bus && bus!==simulated && !source)unavailable='Source de retour absente du mélangeur (entrée '+input+').';
+      else if(bus?.preview!==input)reason='Placer '+name+' en Preview au pupitre avant le retour.';
+    }
+    return {policy,input:input??null,label:label+(name?' · '+name:''),reason:unavailable||reason,unavailable};
+  }
+  function cancelWrongPreview(){
+    const tx=active;
+    if(mode!=='C' || tx?.direction!=='out' || tx.controller?.signal.aborted || tx.dispatched || tx.confirmed || tx.phase==='Révélation' || (observed||simulated)?.program!==profile.clipInput)return;
+    const target=returnTarget();
+    if(target.policy==='preview' || !target.reason)return;
+    clearTimeout(tx.timer);active=null;safetyEpoch++;
+    tx.controller?.abort();native?.cancelCover?.();native?.send({type:'abort',id:tx.id});
+    if(owned)owned.autoReturn=false;
+    note('Retour annulé. '+target.reason+' Relancer manuellement.');
+  }
   function automaticReturn(){
     const requested=profile.autoReturn,physical=mode==='C' && !simulated;
     const permitted=mode!=='A' && (!physical || qualified.permitsAutoReturn);
@@ -164,15 +191,15 @@ function createProduction({dataDir,getPlayout,clearGraphics,stopKeyFill,clipLaye
     let reason='Retour manuel sélectionné.';
     if(requested){
       if(!permitted)reason=physical?'Retour automatique verrouillé. Armer une fiche validée pour la fin de clip.':'Mode de sortie incompatible.';
-      else if(active?.direction==='out')reason=mode==='C'?'Retour en cours vers le Preview courant.':'Retrait du clip en cours.';
-      else if(armed)reason=mode==='C'?'Fin de clip armée vers le Preview courant.':'Retrait du clip armé en fin de lecture.';
+      else if(active?.direction==='out')reason=mode==='C'?'Retour en cours · '+(active.returnAtCut||returnTarget()).label:'Retrait du clip en cours.';
+      else if(armed)reason=mode==='C'?'Fin de clip armée · '+returnTarget().label:'Retrait du clip armé en fin de lecture.';
       else if(owned)reason='Retour automatique désarmé sur ce clip. Retour manuel disponible.';
       else reason='Retour automatique autorisé au prochain départ manuel.';
     }
     return {requested,permitted,armed,reason};
   }
   function snap() {
-    return {sessionId,revision,mode,qualified:qualified.snapshot(),autoReturn:automaticReturn(),profile:{...projectProfile()},stingerRules:rules() || blank(),stingerSound:native?.soundStatus?.() || null,soundError,
+    return {sessionId,revision,mode,qualified:qualified.snapshot(),autoReturn:automaticReturn(),returnTarget:active?.returnAtCut||returnTarget(),profile:{...projectProfile()},stingerRules:rules() || blank(),stingerSound:native?.soundStatus?.() || null,soundError,
       entrySoundReady:!resolved(rules(),getPlayout().snapshot(),'in',projectProfile()).sound ||
         !!native?.soundPrepared?.(resolved(rules(),getPlayout().snapshot(),'in',projectProfile()).assetId),native:!!native,
       displays:native?.displays() || [],displayId:native?.displayId() || null,
@@ -253,6 +280,12 @@ function createProduction({dataDir,getPlayout,clearGraphics,stopKeyFill,clipLaye
     if (direction === 'in') requireThat(deck.state === 'Cued' && deck.firstFrameReady, 'CUE requis. La première image doit être acquittée.');
     else requireThat(owned && owned.instanceId === deck.instanceId && owned.generation === deck.generation, 'Le lecteur ou le réalisateur a repris la main.');
     if (mode === 'B') return;
+    const bus=observed||simulated;
+    if(bus && profile.returnMode!=='preview'){
+      const target=returnTarget(bus,direction==='in'?bus.program:owned.previousProgram);
+      requireThat(!target.unavailable,target.unavailable);
+      if(direction==='out')requireThat(!target.reason,target.reason);
+    }
     if(!simulated){
       qualified.check(native,observed,profile.clipInput);
       requireThat(direction!=='in' || (!deck.loop && deck.hold && deck.playlists?.find(l=>l.id===deck.selectedPlaylistId)?.mode==='manual'),
@@ -291,6 +324,7 @@ function createProduction({dataDir,getPlayout,clearGraphics,stopKeyFill,clipLaye
       const deck = getPlayout().snapshot();
       requireThat(deck.sessionId === tx.session && deck.generation === tx.generation && deck.instanceId === tx.instanceId, 'Le clip préparé a changé.');
       guard(tx.direction,deck);
+      if(mode==='C' && tx.direction==='out')tx.returnAtCut=returnTarget();
       tx.phase = 'Transport';
       if(tx.physical){
         const {approval,config}=qualified.plan(native,observed,profile.clipInput,tx.direction,tx.selection);
@@ -329,7 +363,7 @@ function createProduction({dataDir,getPlayout,clearGraphics,stopKeyFill,clipLaye
       await getPlayout().command({type:tx.direction === 'in'?'playout.take':'playout.stop',
         sessionId:tx.session,generation:tx.generation,requestId:tx.id},true);
       if (active !== tx) return;
-      if (tx.direction === 'in') owned = {transactionId:tx.id,session:tx.session,instanceId:tx.instanceId,generation:tx.generation,
+      if (tx.direction === 'in') owned = {transactionId:tx.id,previousProgram:tx.originalProgram,session:tx.session,instanceId:tx.instanceId,generation:tx.generation,
         physical:tx.physical,exitSelection:tx.exitSelection,autoReturn:profile.autoReturn && (!tx.physical || qualified.permitsAutoReturn)};
       armDeadline(tx,5000);
       if (mode === 'B') {
@@ -362,7 +396,7 @@ function createProduction({dataDir,getPlayout,clearGraphics,stopKeyFill,clipLaye
     const {deck,selection,exitSelection,asset,physical,plan}=prepareTransition(direction,expected,token);
     controlEpoch++;
     const tx = active = {id:randomUUID(),physical,selection,controller:physical?new AbortController():null,
-      plan,originalProgram:physical?observed.program:null,originalChanges:physical?observed.programChangeCount:null,holdUntil:0,direction,generation:deck.generation,session:deck.sessionId,
+      plan,originalProgram:mode==='C'?(observed||simulated).program:null,originalChanges:physical?observed.programChangeCount:null,holdUntil:0,direction,generation:deck.generation,session:deck.sessionId,
       instanceId:deck.instanceId,phase:'Couverture',stinger:!!asset,exitSelection,
       graphics:direction==='in'?clipLayers?.capture(deck.layerPolicies):null};
     note(direction === 'in' ? 'Transition d’entrée engagée.' : 'Retour engagé.');
@@ -446,6 +480,7 @@ function createProduction({dataDir,getPlayout,clearGraphics,stopKeyFill,clipLaye
           throw Error('Le réalisateur a repris le Preview avant le CUT.');
       }catch(e){if(!tx?.controller?.signal.aborted)abort(e.message);}
     }
+    cancelWrongPreview();
     if (!value) note('Observation ATEM interrompue.');
     else revision++;
   }
@@ -577,6 +612,7 @@ function createProduction({dataDir,getPlayout,clearGraphics,stopKeyFill,clipLaye
         for (const k of ['backgroundOnly','tied','transitioning']) if (Object.hasOwn(a,k)) requireThat(typeof a[k] === 'boolean','Sélection simulée invalide.');
         if (a.program !== undefined && a.program !== simulated.program) abort('Reprise manuelle du Programme simulé.');
         for (const k of Object.keys(simulated)) if (Object.hasOwn(a,k)) simulated[k]=a[k];
+        cancelWrongPreview();
         note('Pupitre simulé mis à jour.'); break;
       }
       case 'atem.armQualified': {
@@ -637,6 +673,9 @@ function createProduction({dataDir,getPlayout,clearGraphics,stopKeyFill,clipLaye
       abort('Fin automatique désarmée. Le transport a changé.');
     } else if (owned.autoReturn && deck.state === 'Ended' && !autoPending) {
       owned.autoReturn=false;
+      if(mode==='C' && profile.returnMode!=='preview' && returnTarget().reason){
+        note('Fin de clip en maintien. '+returnTarget().reason+' Relancer manuellement.');return;
+      }
       autoPending=true;
       try { begin('out',deck.generation); }
       catch (e) { abort(e.message); }

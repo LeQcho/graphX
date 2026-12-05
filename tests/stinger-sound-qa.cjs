@@ -21,7 +21,7 @@ async function testStingerSound({server,deckOutput,url,get,send,upload,until,eve
     await fs.readFile(path.join(__dirname,'fixtures/playout/stinger-son-4444.mov')));
   for (const direction of ['in','out']) await post('stinger.rule',{scope:'clip',target:clip.id,direction,
     selection:{assetId:audible.id,startMs:0,cutMs:400,endMs:960,sound:true,soundGain:.75}});
-  await send('playout.configure',{assetId:clip.id,clipGain:0});
+  await send('playout.configure',{assetId:clip.id,clipGain:0,fadeInMs:600,fadeOutMs:500});
   const pcm=[];
   function collect(event,b) {
     if(event.sender!==deckOutput.window.webContents || !(b?.pcm instanceof Uint8Array))return;

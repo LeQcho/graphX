@@ -8,6 +8,7 @@ function confirmsFrame(target, report) {
   return Number.isFinite(pos) && Math.abs(pos - target.positionMs) <= 1 &&
     Number.isFinite(report.durationMs) && report.durationMs > target.positionMs &&
     (target.outMs === null || target.outMs <= report.durationMs + 1) &&
+    Math.max(target.fadeInMs ?? 0, target.fadeOutMs ?? 0) <= (target.outMs ?? report.durationMs) - target.inMs + 1 &&
     Number.isSafeInteger(report.width) && report.width > 0 && Number.isSafeInteger(report.height) && report.height > 0 &&
     Number.isFinite(report.framePtsMs) && report.framePtsMs >= 0 && report.framePtsMs <= pos + 1 &&
     (report.frameEndMs == null ? Math.abs(report.framePtsMs - pos) <= 1 :

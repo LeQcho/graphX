@@ -61,6 +61,56 @@ test('la perte du mélangeur, la reprise manuelle et un ancien callback annulent
   assert.deepEqual(issued,[]);
 });
 
+test('la source précédente et la source prédéfinie exigent le Preview opérateur, y compris pendant le stinger',async t=>{
+  for(const [returnMode,expected] of [['previous',3],['fixed',7]]){
+    const {act,regie,issued,sent,cue}=await rig(t);
+    await act('configure',{profile:{mode:'C',returnMode,returnInput:7,exitAsset:'wipe'}});
+    await act('sim.connect');await act('sim.panel',{program:3});cue();
+    await act('transition.in',{generation:12});
+    await act('sim.panel',{preview:4});
+    assert.equal(regie.snapshot().returnTarget.input,expected);
+    await assert.rejects(act('transition.out',{generation:12}),/en Preview au pupitre/);
+    assert.equal(regie.snapshot().switcher.preview,4);assert.deepEqual(issued,['playout.take']);
+    await act('sim.panel',{preview:expected});
+    await act('transition.out',{generation:12});const cancelled=regie.snapshot().transition.id;
+    await act('sim.panel',{preview:2});regie.report({id:cancelled,type:'covered'});
+    assert.equal(regie.snapshot().transition,null);assert.equal(regie.snapshot().owned,true);
+    assert.equal(regie.snapshot().switcher.program,5);assert.deepEqual(issued,['playout.take']);
+    await act('sim.panel',{preview:expected});assert.equal(regie.snapshot().transition,null);
+    await act('transition.out',{generation:12});const id=regie.snapshot().transition.id;
+    regie.report({id,type:'covered'});await new Promise(r=>setImmediate(r));
+    assert.equal(sent.at(-1).type,'resume');assert.equal(regie.snapshot().switcher.program,expected);
+    assert.deepEqual(issued,['playout.take','playout.stop']);
+  }
+});
+
+test('une fin automatique avec la mauvaise destination demande un GO manuel même après correction du Preview',async t=>{
+  const {act,regie,player,issued,cue}=await rig(t);
+  await act('configure',{profile:{mode:'C',returnMode:'fixed',returnInput:7,autoReturn:true}});
+  await act('sim.connect');cue();await act('transition.in',{generation:12});player.state='Ended';
+  await new Promise(r=>setTimeout(r,110));
+  assert.equal(regie.snapshot().owned,true);assert.equal(regie.snapshot().autoReturn.armed,false);
+  assert.match(regie.snapshot().message,/Relancer manuellement/);
+  await act('sim.panel',{preview:7});await new Promise(r=>setTimeout(r,110));
+  assert.deepEqual(issued,['playout.take']);await act('transition.out',{generation:12});
+  assert.equal(regie.snapshot().switcher.program,7);assert.deepEqual(issued,['playout.take','playout.stop']);
+});
+
+test('profils anciens et nouveaux gardent un retour explicite et redémarrent hors antenne',async t=>{
+  const {act,dataDir,getPlayout}=await rig(t);
+  await assert.rejects(act('configure',{profile:{returnMode:'any'}}),/inconnue/);
+  await assert.rejects(act('configure',{profile:{returnMode:'fixed',returnInput:5}}),/distincte/);
+  await assert.rejects(act('configure',{profile:{returnMode:'fixed',returnInput:-1}}),/invalide/);
+  await act('configure',{profile:{mode:'C',returnMode:'fixed',returnInput:7}});
+  const saved=createProduction({dataDir,getPlayout});
+  try{const state=saved.snapshot();assert.equal(state.mode,'A');assert.equal(state.profile.returnMode,'fixed');assert.equal(state.profile.returnInput,7);assert.equal(state.owned,false);}
+  finally{saved.close();}
+  await fs.writeFile(path.join(dataDir,'production-v2.json'),JSON.stringify({mode:'C',clipInput:8,autoReturn:true}));
+  const legacy=createProduction({dataDir,getPlayout});
+  try{const state=legacy.snapshot();assert.equal(state.profile.returnMode,'preview');assert.equal(state.profile.returnInput,null);assert.equal(state.qualified.armed,false);}
+  finally{legacy.close();}
+});
+
 test('la composition B attend la couverture et les pixels du clip avant de révéler le programme',async t=>{
   const {act,regie,sent,issued,cue}=await rig(t);
   await act('configure',{profile:{mode:'B',entryAsset:'wipe',entryCutMs:640}});cue();

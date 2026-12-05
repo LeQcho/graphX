@@ -134,9 +134,10 @@ function showAudioPairs(channels, selectedPair=1) {
 }
 function showSettings() {
   const a = selected();
-  const key = JSON.stringify([deck?.sessionId, selectedId, a?.inMs, a?.outMs, a?.hold, a?.loop, a?.clipGain,a?.layerPolicies]);
+  const key = JSON.stringify([deck?.sessionId, selectedId, a?.inMs, a?.outMs, a?.hold, a?.loop, a?.clipGain,a?.fadeInMs,a?.fadeOutMs,a?.layerPolicies]);
   if (key !== trimKey) {
     trimKey = key;
+    $('fade-in').value=a?.fadeInMs ?? 0; $('fade-out').value=a?.fadeOutMs ?? 0;
     $('clip-gain').value = Math.max(-60,20*Math.log10(a?.clipGain ?? 1)).toFixed(2);
     $('in').value = (a?.inMs ?? 0) / 1000;
     $('out').value = a?.outMs == null ? '' : a.outMs / 1000;
@@ -356,7 +357,10 @@ function points() {
   const inMs = Math.round($('in').valueAsNumber * 1000);
   const outMs = $('out').value === '' ? null : Math.round($('out').valueAsNumber * 1000);
   if (!Number.isFinite(inMs) || (outMs != null && (!Number.isFinite(outMs) || outMs <= inMs))) throw Error('OUT doit suivre IN.');
-  return { assetId:selectedId, inMs, outMs, clipGain:Math.min(2,10 ** ($('clip-gain').valueAsNumber/20)), loop:$('loop').checked, hold:$('hold').checked,
+  const fadeInMs=$('fade-in').valueAsNumber, fadeOutMs=$('fade-out').valueAsNumber;
+  if (![fadeInMs,fadeOutMs].every(ms=>Number.isSafeInteger(ms) && ms>=0 && (outMs===null || ms<=outMs-inMs)))
+    throw Error('Chaque fondu doit tenir dans les points IN/OUT du clip.');
+  return { assetId:selectedId, inMs, outMs, fadeInMs, fadeOutMs, clipGain:Math.min(2,10 ** ($('clip-gain').valueAsNumber/20)), loop:$('loop').checked, hold:$('hold').checked,
     layerPolicies:layerControls.map(({select})=>select.value) };
 }
 function configure(type) {

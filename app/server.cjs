@@ -15,6 +15,8 @@ const {pipeline}=require('node:stream/promises');
 const {IMAGE_NAME,VIDEO_NAME,MAX_IMAGE,MAX_VIDEO,imageType,imageHeaderValid,storeAsset}=require('./media.cjs');
 const MAX=40*1024*1024;
 const TAKES=new Set(['go','advance','updateLive']);
+const GRAPHICS_TAKEOVER=new Set([...TAKES,'arm','groupArm','out','outAll','outInstance','outLayer','clockToggle','clockReset',
+ 'scoreAdjust','timerAdjust','timerToggle','timerReset','timerTransport','stopwatchTransport','videoTransport']);
 function untilAborted(work,signal){
  if(!signal)return work;
  return new Promise((resolve,reject)=>{
@@ -63,7 +65,8 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
  playout.setTransportPolicy(input=>production.checkPlayout(input));
  let graphicsEpoch=0;
  const rundown=require('./rundown.cjs').createRundown({
-  dataDir,changed:broadcast,playout,production,record:entry=>journal.add(entry),graphics:()=>({project:state.project,transportToken,graphicsEpoch}),
+  dataDir,changed:broadcast,playout,production,record:entry=>journal.add(entry),graphics:()=>({project:state.project,transportToken,graphicsEpoch,
+    offAir:!state.live.length && !status.output.running && !status.output.starting,outputActive:!!(status.output.running||status.output.starting)}),
   takeGraphic:({id,token,signal,verify})=>{
    const guard=AbortSignal.any([signal,transport.signal]);
    return exclusive(async()=>{
@@ -140,6 +143,7 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
  function assertOffline(){if(!['Idle','Error'].includes(playout.snapshot().state))throw Error('Arrête le lecteur vidéo avant de charger un projet.');if(state.live.length)throw Error('Retire tous les graphiques avant de charger un projet.');if(status.output.running||status.output.starting)throw Error('Arrête la sortie vidéo avant de charger un projet.');}
  function loadProject(project){liveInputs.retain(new Set());invalidateTakes('Le projet a changé.');state.project=project;state.selectedId=project.cues[0]?.id||null;state.live=[];state.playback=createState(project).playback;state.revision++;resetHistory(state);persist();schedulePreparation();broadcast();journal.add({kind:'project-import',project:project.name});}
  function invalidateTakes(reason){
+  rundown.manualTakeover(reason);
   transport.abort(Error(reason));transport=new AbortController();transportToken=crypto.randomUUID();
  }
  function emergencyClear(){
@@ -216,6 +220,7 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
    res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');
    const url=new URL(req.url,'http://127.0.0.1');const p=url.pathname;
    if(p==='/api/v2/production'||p.startsWith('/api/v2/production/')){
+    if(req.method==='POST')rundown.manualTakeover('Commande manuelle de régie.');
     await production.handle(req,res,url);return;
    }
    if(p.startsWith('/api/v2/')){
@@ -240,7 +245,11 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
      res.write('id: '+state.sessionId+'-'+state.revision+'\ndata: '+JSON.stringify(state)+'\n\n');
      videoClients.add(res);req.on('close',()=>videoClients.delete(res));return;
     }
-    if(req.method==='POST'&&p==='/api/v2/commands'){json(res,200,await playout.command(await body(req,65536)));return;}
+    if(req.method==='POST'&&p==='/api/v2/commands'){
+     const command=await body(req,65536);
+     if(/^(playout|playlist|audio)\./.test(command.type))rundown.manualTakeover('Commande manuelle du lecteur.');
+     json(res,200,await playout.command(command));return;
+    }
     if(req.method==='GET'&&p.startsWith('/api/v2/commands/')){
      const result=playout.receipt(p.slice('/api/v2/commands/'.length));json(res,result?200:404,result||{error:'Commande inconnue.'});return;
     }
@@ -297,6 +306,7 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
    if(req.method==='GET'&&p==='/api/events'){
     if(clients.size+videoClients.size>=32){refusedConnections++;json(res,429,{error:'Trop de connexions.'});return;}
     liveInputs.attach(url.searchParams.get('studio'),res);
+    rundown.attachOperator(url.searchParams.get('conductor'),res);
     res.writeHead(200,{'Content-Type':'text/event-stream','Cache-Control':'no-cache','Connection':'keep-alive'});res.write(`data: ${JSON.stringify(snapshot())}\n\n`);clients.add(res);if(url.searchParams.get('heartbeat')==='1')pulseClients.add(res);req.on('close',()=>{clients.delete(res);pulseClients.delete(res);});return;
    }
    if(req.method==='POST'&&p==='/api/action'){
@@ -306,6 +316,7 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
     const previous=()=>{if(!requestId||!results.has(requestId))return null;const saved=results.get(requestId);if(saved.payload!==payload)throw Error('Identifiant de commande déjà utilisé.');return saved.result;};
     const remember=result=>{if(requestId){results.set(requestId,{payload,result});if(results.size>500)results.delete(results.keys().next().value);}return result;};
     if(a.type==='clear'){json(res,200,previous()||remember(emergencyClear()));return;}
+    if(GRAPHICS_TAKEOVER.has(a.type) && !previous())rundown.manualTakeover('Commande manuelle du programme graphique.');
     const signal=TAKES.has(a.type)?requestTransport:undefined;
     const result=await exclusive(async()=>{
      const saved=previous();if(saved)return saved;
@@ -344,6 +355,7 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
    }
    if(req.method==='POST'&&p==='/api/scan'){const scan=await onScan();status.hardware=scan;broadcast();json(res,200,scan);return;}
    if(req.method==='POST'&&p==='/api/output'){
+    rundown.manualTakeover('Commande manuelle de sortie.');
     const b=await body(req);if(mode==='web')throw new Error('Lance graphX.app pour accéder à la sortie Blackmagic.');if(!['start','stop'].includes(b.action))throw new Error('Commande de sortie invalide.');
     await exclusive(()=>{
      if(b.action==='start')production.assertHardwareStart();

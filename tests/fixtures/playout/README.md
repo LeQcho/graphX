@@ -34,3 +34,20 @@ Le helper AVFoundation peut inspecter hors antenne un point IN et son premier bl
 Une règle de stinger s’enregistre dans la bibliothèque portable, pour l’entrée ou pour le retour. Le clip prime sur sa playlist, puis sur le défaut du projet. Une coupe franche explicite désactive l’animation pour la direction choisie. Le point IN et le point OUT bornent la lecture. Le CUT des masters ProRes doit appartenir à un intervalle entièrement opaque. Le son opt-in est préparé en PCM à 48 kHz et rejoint le même bus Programme que le clip, avec son propre gain, le mute Programme et le délai de la route. Le maintien met la piste de stinger en silence. La confirmation de la transition la reprend au point de coupe. Une annulation la retire définitivement. La preuve logicielle intercepte des paquets de 960 images d’échantillons stéréo à la frontière IPC. Les délais physiques de sortie et les buffers du périphérique sont à mesurer sur le banc. [Recette sonore de transition](../../stinger-sound-qa.cjs)
 
 AVAssetReader rend les échantillons décompressés en ordre de présentation. Le contrôle de pixels côté Chromium croise la notification au compositeur et la surface VideoFrame détenue. [Apple, AVAssetReaderTrackOutput](https://developer.apple.com/documentation/avfoundation/avassetreadertrackoutput) · [W3C, VideoFrame](https://www.w3.org/TR/webcodecs/#videoframe-interface) · [WHATWG, vidéo et présentation](https://html.spec.whatwg.org/multipage/media.html#dom-htmlvideoelement-requestvideoframecallback)
+## Mire d’endurance HD
+
+La recette de deux heures utilise une source AVC de 1920 × 1080 à 25 images/s et une piste AAC stéréo à 48 kHz. Une mire animée occupe le centre du cadre. Un flash et une salve à 1 kHz reviennent toutes les huit secondes. Pour reproduire la source, exécuter les commandes dans un dossier de travail vide avec FFmpeg et libx264.
+
+```sh
+ffmpeg -f lavfi -i 'color=c=0x203044:s=1920x1080:r=25:d=8' \
+  -f lavfi -i 'testsrc2=s=320x180:r=25:d=8' \
+  -filter_complex "[0:v][1:v]overlay=(W-w)/2:(H-h)/2,drawbox=x=880:y=460:w=160:h=160:color=white:t=fill:enable='lt(t,0.16)'" \
+  -an -c:v libx264 -preset veryfast -crf 26 -g 50 -pix_fmt yuv420p \
+  -colorspace bt709 -color_trc bt709 -color_primaries bt709 -movflags +faststart cycle-1080.mp4
+ffmpeg -stream_loop -1 -i cycle-1080.mp4 \
+  -f lavfi -i 'sine=frequency=1000:sample_rate=48000:duration=7204' \
+  -map 0:v:0 -map 1:a:0 -c:v copy -af "volume='if(lt(mod(t,8),0.16),0.8,0)':eval=frame" \
+  -c:a aac -ac 2 -b:a 96k -t 7204 -movflags +faststart endurance-HD-1080p25.mp4
+```
+
+Le script `scripts/soak-playout.cjs` reçoit le chemin de l’exécutable Mac, la mire, la durée de lecture en secondes et le chemin JSON de sortie. Il ouvre un profil temporaire, utilise le bus de mesure interne et vérifie l’identité de l’instance pendant la lecture. Les seuils de surveillance de position et de présence audio servent à détecter une interruption logicielle prolongée. La mesure fine du décalage flash/clic utilise un essai distinct. [Mesure de synchronisation](../../../docs/v2/SYNCHRONISATION_LOGICIELLE.md)

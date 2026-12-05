@@ -61,6 +61,18 @@ async function checkStudio() {
     await waitFor(()=>opened===url+'/', 'Lien du lanceur macOS vers le Studio incorrect.');
     await openFromStudio(url,'/production.html');
     assert.equal(await run("document.querySelector('h1').textContent"),'Régie');
+    await waitFor(()=>value('connection','textContent').then(v=>v==='Moteur connecté'),'État Régie absent');
+    await run("const mode=document.getElementById('mode');mode.value='C';mode.dispatchEvent(new Event('change'));const ret=document.getElementById('returnMode');ret.value='fixed';ret.dispatchEvent(new Event('change'));");
+    assert.equal(await value('returnInput','required'),true);
+    await run("document.getElementById('returnInput').value=7;document.getElementById('routing').requestSubmit()");
+    await waitFor(()=>server.production.snapshot().profile.returnInput===7,'Destination prédéfinie ignorée.');
+    await waitFor(()=>value('returnDestination','textContent').then(v=>v.includes('Source prédéfinie · entrée 7')),'Cible de retour non affichée.');
+    await studio.reload();
+    await waitFor(()=>value('returnMode','value').then(v=>v==='fixed').catch(()=>false),'Mode de retour non restauré dans la Régie.');
+    assert.equal(await value('returnInput','value'),'7');
+    await run("document.getElementById('mode').value='A';document.getElementById('routing').requestSubmit()");
+    await waitFor(()=>server.production.snapshot().mode==='A','Mode graphique non restauré.');
+    checkpoints.push('Régie en mode C. Destination prédéfinie entrée 7 enregistrée, affichée et retrouvée après rechargement.');
     await openFromStudio(url,'/rundown.html');
     assert.equal(await run("document.querySelector('h1').textContent"),'Conducteur mixte');
     await openFromStudio(url,'/playout.html');
@@ -92,7 +104,9 @@ async function checkStudio() {
     assert.equal(server.playout.snapshot().firstFrameReady,false);
     checkpoints.push('Source MP4 analysée et vignette privée, dossier et catégorie enregistrés, playlist dupliquée sans armer le GO.');
     await waitFor(() => value('cue','disabled').then(v => !v), 'Commande playlist inachevée');
+    await run("document.getElementById('fade-in').value=120;document.getElementById('fade-out').value=180");
     await click('cue');
+    await waitFor(()=>server.playout.snapshot().fadeInMs===120 && server.playout.snapshot().fadeOutMs===180,'Fondus du CUE ignorés par le poste.');
     await waitFor(() => releaseReady, 'Aucune première image décodée.');
     assert.equal(await value('take','disabled'), true);
     await click('take'); assert.equal(server.playout.snapshot().state, 'Preparing');

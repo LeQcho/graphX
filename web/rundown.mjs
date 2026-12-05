@@ -13,6 +13,8 @@ function timing(){
   if(t.current)$('top-timing').textContent='Top en cours · Écoulé '+duration(t.current.elapsedMs+delta)+' · Restant '+duration(t.current.remainingMs-delta);
 }
 let state, deck, project, selected, online = false, pending = false;
+const operatorId=crypto.randomUUID();
+let ownAuto=false,armingAuto=false,pulsing=false,presenting=false;
 let rowKey, editorKey, targetKey, lastPulse = 0,lastPulseTiming=0;
 function notify(text, error = false) {
   $('notice').textContent = text; $('notice').hidden = !text; $('notice').dataset.error = String(error);
@@ -33,13 +35,18 @@ function draw() {
   const e = rows.find(e => e.id === selected);
   const ready = online && !pending && !state?.busy;
   const arm = rows.find(e => e.id === state?.armedId);
+  const automatic=state?.automation;
+  $('auto-arm').disabled=!(ready && automatic?.canArm && e && !e.skip && !info(e.kind));
+  const modes={Manual:'Mode manuel',Armed:'Automatique armé',Preparing:'Automatique · préparation',Running:'Automatique · enchaînement'};
+  $('auto-status').textContent=[modes[automatic?.phase] || 'Mode manuel',automatic?.reason].filter(Boolean).join(' · ');
   $('project-name').textContent = project?.name || '';
   $('connection').textContent = online ? 'Moteur connecté' : 'Moteur déconnecté';
   $('armed').textContent = arm?.label || 'Aucun top';
   $('last').textContent = 'Dernier GO : ' + (state?.previous?.label || '—');
   timing();$('marker').hidden=!state?.marker;if(state?.marker)$('marker').textContent='Repère · '+state.marker.label+' · '+new Date(state.marker.time).toLocaleTimeString('fr-FR');
   $('gate').textContent = !online ? 'GO verrouillé • état inconnu' : state.ready ? 'Prêt pour GO' : state.reason;
-  $('go').disabled = !(ready && state?.ready); $('disarm').disabled = !(online && (arm || state?.busy || state?.previous));
+  $('go').disabled = !(ready && state?.ready && (!automatic || automatic.phase==='Manual' || automatic.phase==='Armed' && ownAuto));
+  $('disarm').disabled = !(online && (arm || state?.busy || state?.previous || automatic?.phase==='Armed'));
   $('hold').disabled=!online;$('hold').textContent=state?.held?'Reprendre la conduite':'HOLD conduite';$('stop').disabled=!online;
   $('arm').disabled = !(ready && !state?.held && e && !e.skip && !info(e.kind));
   const i = rows.indexOf(e);
@@ -82,9 +89,12 @@ async function command(type, fields = {}) {
   notify(''); pending=true; draw();
   try {
     const response = await fetch('/api/v2/rundown/commands',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({ type,sessionId,epoch,requestId:crypto.randomUUID(),...fields })});
+      body:JSON.stringify({ type,sessionId,epoch,requestId:crypto.randomUUID(),operatorId,...fields })});
     const result = await response.json(); if (!response.ok) throw Error(result.message || result.error || 'HTTP '+response.status);
-    if (online && state.sessionId === sessionId && result.rundown.epoch >= state.epoch){state=result.rundown;lastPulseTiming=performance.now();}
+    if (online && state.sessionId === sessionId && result.rundown.epoch >= state.epoch){
+      state=result.rundown;lastPulseTiming=performance.now();
+      if(type==='auto.arm' && state.automation.phase==='Armed')ownAuto=true;
+    }
     if (type === 'add' && result.rundown.entries.length) selected = result.rundown.entries.at(-1).id;
   } catch(e) { notify(e.message,true); } finally { pending=false; draw(); }
 }
@@ -94,6 +104,10 @@ $('add-form').onsubmit = e => { e.preventDefault(); const kind=$('kind').value;
 $('edit-form').onsubmit = e => { e.preventDefault(); command('edit',{id:selected,label:$('edit-label').value,notes:$('edit-notes').value,
   group:$('edit-group').value.trim(),plannedMs:Math.round(($('edit-time').valueAsNumber||0)*1000)}); };
 $('arm').onclick = () => command('arm',{id:selected});
+$('auto-arm').onclick = async () => {
+  armingAuto=true;
+  try{await command('auto.arm',{id:selected});}finally{armingAuto=false;}
+};
 $('go').onclick = () => command('go',{id:state.armedId});
 for (const name of ['previous','next','disarm']) $(name).onclick = () => command(name);
 $('hold').onclick=()=>command(state.held?'resume':'hold');$('stop').onclick=()=>command('stop');
@@ -101,15 +115,36 @@ for (const [id,delta] of [['up',-1],['down',1]]) $(id).onclick = () => command('
 $('skip').onclick = () => command('edit',{id:selected,skip:!state.entries.find(e => e.id===selected).skip});
 $('remove').onclick = () => command('remove',{id:selected});
 document.addEventListener('keydown', e => { if (e.repeat && e.target.closest?.('button') && ['Enter',' '].includes(e.key)) e.preventDefault(); });
-const stream = new EventSource('/api/events?heartbeat=1');
+const stream = new EventSource('/api/events?heartbeat=1&conductor='+operatorId);
 stream.onmessage = event => {
   lastPulse = performance.now(); const s = JSON.parse(event.data);
   if (!s.rundown) { online=false; draw(); return; }
   state=s.rundown;lastPulseTiming=performance.now();deck=s.playout;project=s.project;online=true;
+  if(state.automation?.phase==='Manual')ownAuto=false;
   if (!state.entries.some(e => e.id === selected)) selected=state.entries[0]?.id || null;
   draw();
 };
-stream.addEventListener('heartbeat',()=>{lastPulse=performance.now();});
-stream.onerror=()=>{online=false;draw();};
-setInterval(()=>{if(online && performance.now()-lastPulse>4000){online=false;draw();}else timing();},500);
+stream.addEventListener('heartbeat',async()=>{
+  lastPulse=performance.now();
+  if(!(ownAuto || armingAuto) || !online || presenting)return;
+  presenting=true;
+  try{
+    await fetch('/api/v2/rundown/commands',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({type:'auto.present',sessionId:state.sessionId,epoch:state.epoch,operatorId,requestId:crypto.randomUUID()})});
+  }catch{ownAuto=false;draw();}
+  finally{presenting=false;}
+});
+stream.onerror=()=>{online=false;ownAuto=false;draw();};
+setInterval(async()=>{
+  if(online && performance.now()-lastPulse>2500){online=false;ownAuto=false;draw();return;}
+  timing();
+  if(!ownAuto || !online || pulsing || pending)return;
+  pulsing=true;
+  try{
+    const r=await fetch('/api/v2/rundown/commands',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({type:'auto.pulse',sessionId:state.sessionId,epoch:state.epoch,operatorId,requestId:crypto.randomUUID()})});
+    if(!r.ok && r.status!==409)throw Error('Conduite interrompue.');
+  }catch{ownAuto=false;notify('Liaison de conduite interrompue.',true);draw();}
+  finally{pulsing=false;}
+},150);
 draw();

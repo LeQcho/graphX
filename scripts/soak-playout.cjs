@@ -20,7 +20,8 @@ async function run(){
   const fromSource=path.basename(executable)==='Electron';
   const child=spawn(path.resolve(executable),fromSource?[path.join(__dirname,'..')]:[],{env:{...process.env,
     GRAPHX_PORT:'49698',GRAPHX_NO_OPEN:'1',GRAPHX_DATA_DIR:profile,GRAPHX_URL_FILE:urlFile},stdio:['ignore','ignore','inherit']});
-  let url,started,baseline,end,peak=0,maxStep=0,lastPosition,progressPoints=0;
+  let url,started,baseline,end,peak=0,intervalPeak=0,maxStep=0,lastPosition,progressPoints=0;
+  let longestQuietMs=0,longestStillMs=0;
   const samples=[];
   const stats={result:'RUNNING',media:path.basename(media),startedUTC:new Date().toISOString(),targetSeconds:Number(duration),route:'48 kHz, bus de mesure interne, sorties matérielles fermées',samples};
   const save=async()=>{
@@ -39,6 +40,7 @@ async function run(){
     const mediaFile=createReadStream(media);
     const upload=await fetch(url+'/api/v2/assets?name=Endurance.mp4',{method:'POST',headers:{'Content-Type':'video/mp4'},body:mediaFile,duplex:'half'});
     assert.ok(upload.ok,await upload.clone().text());const {asset}=await upload.json();
+    stats.mediaSHA256=asset.id;stats.mediaBytes=asset.bytes;
     for(let i=0;i<200;i++){
       const s=await state();
       if(s.decoderConnected && s.audio.devices.some(d=>d.deviceId==='graphx:meter')) break;
@@ -55,26 +57,34 @@ async function run(){
     const initial=await state();assert.equal(initial.state,'Playing');
     baseline=initial.positionMs;lastPosition=baseline;started=performance.now();end=started+duration*1000;
     stats.version=(await request('/api/diagnostics')).version;stats.source=fromSource?'sources':'paquet';stats.firstFramePtsMs=prepared.framePtsMs;
-    let lastProgress=started,saveAt=started;
+    let lastProgress=started,lastSound=started,saveAt=started;
     while(performance.now()<end){
       const s=await state();
       assert.ok(['Playing','Ended'].includes(s.state),s.state+' '+s.error);
       assert.equal(s.instanceId,prepared.instanceId);
       assert.equal(s.audio.deviceId,'graphx:meter');
+      assert.equal(s.audio.muted,false);
       const now=performance.now();
+      longestStillMs=Math.max(longestStillMs,now-lastProgress);
       if(s.positionMs>lastPosition){maxStep=Math.max(maxStep,s.positionMs-lastPosition);lastProgress=now;lastPosition=s.positionMs;progressPoints++;}
       if(now-lastProgress>8000)throw Error('PTS sans progression pendant 8 s.');
+      longestQuietMs=Math.max(longestQuietMs,now-lastSound);
+      if(s.audio.peak>.02)lastSound=now;
+      if(now-lastSound>120000)throw Error('Aucun signal audio mesuré pendant deux minutes.');
       peak=Math.max(peak,s.audio.peak);
+      intervalPeak=Math.max(intervalPeak,s.audio.peak);
       if(now>=saveAt){
         const {output,render}=await request('/api/diagnostics');assert.ok(!output.running && !output.starting);
-        samples.push({elapsedSeconds:Math.round((now-started)/1000),ptsMs:s.positionMs,graphicsFps:render.fps,peak,progressPoints});
-        await save();saveAt=now+60000;
+        assert.ok(!render.error,render.error);
+        samples.push({elapsedSeconds:Math.round((now-started)/1000),ptsMs:s.positionMs,graphicsFps:render.fps,peak,intervalPeak,progressPoints});
+        await save();saveAt=now+60000;intervalPeak=0;
       }
       await sleep(175);
     }
     const final=await state();
     stats.elapsedSeconds=(performance.now()-started)/1000;
     stats.mediaAdvanceMs=final.positionMs-baseline;stats.maximumObservedPollStepMs=maxStep;stats.peak=peak;stats.progressPoints=progressPoints;
+    stats.longestQuietPollGapMs=Math.round(longestQuietMs);stats.longestUnchangedPositionPollGapMs=Math.round(longestStillMs);
     assert.ok(Math.abs(stats.elapsedSeconds*1000-stats.mediaAdvanceMs)<3000,'Progression du clip hors budget de 3 s sur le parcours.');
     assert.ok(peak>.02,'Aucun clic audio observé.');
     await command('playout.stop');

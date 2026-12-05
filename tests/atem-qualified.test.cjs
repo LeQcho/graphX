@@ -61,7 +61,7 @@ async function fixture(t,settings={}){
   regie.attach(native);
   t.after(async()=>{clearInterval(pulse);await regie.close();await fs.rm(dir,{recursive:true,force:true});});
   const run=(type,fields={})=>regie.command({type,sessionId:regie.snapshot().sessionId,requestId:randomUUID(),...fields});
-  await run('configure',{profile:{mode:'C',entryAsset:assetId,exitAsset:assetId,entryCutMs:160,exitCutMs:160,autoReturn:!!settings.requestReturn}});
+  await run('configure',{profile:{mode:'C',entryAsset:assetId,exitAsset:assetId,entryCutMs:160,exitCutMs:160,autoReturn:!!settings.requestReturn,...settings.returnProfile}});
   await run('atem.observe',{address:patch.address});physical=true;
   const cue=()=>Object.assign(deck,{state:'Cued',firstFrameReady:true});
   const start=async()=>{cue();await run('transition.in',{generation:4});await until(()=>sent.some(m=>m.type==='stinger'));return sent.at(-1).id;};
@@ -122,6 +122,36 @@ test('both the local capture and operator request are required to leave manual r
   assert.match(legacy.regie.snapshot().autoReturn.reason,/verrouillé/);
   const f=await fixture(t,{requestReturn:true,approveReturn:true,capture:'missing.bin'});
   await assert.rejects(f.run('atem.armQualified'),/capture Programme/);
+});
+
+test('a pinned or previous destination only narrows the existing qualified CUT to the operator’s Preview',async t=>{
+  for(const [returnMode,expected] of [['previous',1],['fixed',7]]){
+    const f=await fixture(t,{requestReturn:true,approveReturn:true,returnProfile:{returnMode,returnInput:7}});
+    f.hw.inputs=f.hw.inputs.map(i=>({...i,name:'Caméra '+i.id}));
+    f.cue();await assert.rejects(f.run('transition.in',{generation:4}),/désarmée/);
+    await f.enter();assert.equal(f.regie.snapshot().returnTarget.input,expected);
+    f.hw.preview=expected===7?1:7;f.report();
+    await assert.rejects(f.run('transition.out',{generation:4}),/Placer Caméra .* en Preview/);
+    assert.equal(f.calls.length,1);assert.deepEqual(f.issued,['playout.take']);
+    f.hw.preview=expected;f.report();f.deck.state='Ended';
+    await until(()=>f.regie.snapshot().transition?.direction==='out');
+    const id=f.regie.snapshot().transition.id;f.covered(id);
+    await until(()=>f.sent.some(m=>m.id===id&&m.type==='resume'));f.regie.report({id,type:'ended'});
+    assert.deepEqual(f.calls.map(c=>[c.expectedProgram,c.expectedPreview]),[[1,5],[5,expected]]);
+  }
+});
+
+test('missing fixed source and panel retarget during coverage both prevent physical CUT',async t=>{
+  const f=await fixture(t,{returnProfile:{returnMode:'fixed',returnInput:7}});
+  f.hw.inputs=f.hw.inputs.filter(i=>i.id!==7);f.report();
+  await f.run('atem.armQualified');f.cue();await assert.rejects(f.run('transition.in',{generation:4}),/absente/);
+  assert.equal(f.calls.length,0);
+  f.hw.inputs.push({id:7,name:'Caméra sept'});f.report();await f.enter();
+  f.hw.preview=7;f.report();await f.run('transition.out',{generation:4});
+  const id=f.regie.snapshot().transition.id;f.hw.preview=1;f.report();f.covered(id);
+  f.hw.preview=7;f.report();await delay(60);
+  assert.equal(f.calls.length,1);assert.deepEqual(f.issued,['playout.take']);
+  assert.equal(f.regie.snapshot().owned,true);assert.equal(f.regie.snapshot().transition,null);
 });
 
 test('manual takeover, pause, or reconnect before the end forfeits the automatic return',async t=>{

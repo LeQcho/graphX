@@ -66,7 +66,9 @@ test('V2 archive restores all assets and playlists into a blank profile; corrupt
   const asset=await a.upload();
   const layerPolicies=['keep','hide','remove','keep','hide','keep','keep','keep'];
   assert.equal((await a.command('playout.configure',{assetId:asset.id,layerPolicies:['hide']})).status,422);
-  assert.equal((await a.command('playout.configure',{assetId:asset.id,inMs:40,outMs:700,hold:false,layerPolicies})).status,200);
+  assert.equal(asset.fadeInMs,0); assert.equal(asset.fadeOutMs,0);
+  for(const ms of [-1,0.5,661]) assert.equal((await a.command('playout.configure',{assetId:asset.id,inMs:40,outMs:700,fadeInMs:ms})).status,422);
+  assert.equal((await a.command('playout.configure',{assetId:asset.id,inMs:40,outMs:700,hold:false,fadeInMs:240,fadeOutMs:180,layerPolicies})).status,200);
   await a.command('playlist.set',{expectedIds:[],ids:[asset.id,asset.id]});
   const source=await a.state();
   const bytes=Buffer.from(await (await a.get('/api/v2/archive')).arrayBuffer());
@@ -79,6 +81,7 @@ test('V2 archive restores all assets and playlists into a blank profile; corrupt
   assert.equal((await b.post('/api/v2/archive',bytes,'application/octet-stream')).status,200);
   const restored=await b.state();
   assert.deepEqual(restored.assets[0].layerPolicies,layerPolicies);
+  assert.equal(restored.assets[0].fadeInMs,240);assert.equal(restored.assets[0].fadeOutMs,180);
   assert.deepEqual(restored.assets,source.assets);assert.deepEqual(restored.playlists,source.playlists);
   assert.equal(restored.state,'Idle');
   assert.deepEqual(Buffer.from(await (await b.get(asset.url)).arrayBuffer()),media);

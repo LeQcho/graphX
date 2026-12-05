@@ -117,6 +117,10 @@ async function prepare(d) {
         finish(Error('Les bornes du clip dépassent sa durée.'));
         return;
       }
+      if (Math.max(command.fadeInMs ?? 0, command.fadeOutMs ?? 0) > (command.outMs ?? duration) - command.inMs + 1) {
+        finish(Error('La durée du fondu dépasse les points IN/OUT du clip.'));
+        return;
+      }
       metadataLoaded = true;
       if (target > 0) video.currentTime = target / 1000;
     }
@@ -281,7 +285,7 @@ async function command(message) {
     d.command = message;
     d.settings = message.audio;
     try {
-      audio.attach(d.video, {sessionId:message.sessionId,generation:message.generation});
+      audio.attach(d.video, {sessionId:message.sessionId,generation:message.generation},message);
       await audio.configure(d.settings, false);
       if (deck === d) emit(d, 'ready', d.proof);
     } catch (e) { fail(d, e); }
@@ -300,7 +304,7 @@ async function command(message) {
     if (standby) nextDeck = d;
     else {
       deck = d;
-      audio.attach(video, {sessionId:message.sessionId,generation:message.generation});
+      audio.attach(video, {sessionId:message.sessionId,generation:message.generation},message);
     }
     video.addEventListener('ended', () => end(d), { signal: d.abort.signal });
     video.addEventListener('error', () => fail(d, Error(video.error?.message || 'Décodage interrompu.')), { signal: d.abort.signal });

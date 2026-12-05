@@ -94,7 +94,7 @@ function createPlayout({ dataDir, changed, record, ackTimeoutMs = 15000 }) {
   function silenceMeters() { audio = { ...audio, ...zeroLevels }; resetPfl(); }
   function message(type) {
     return { type, sessionId, generation, assetId: player.assetId, url: library.find(player.assetId)?.url || null,
-      inMs: player.inMs, outMs: player.outMs, positionMs: player.positionMs, hold: player.hold,
+      inMs: player.inMs, outMs: player.outMs, fadeInMs:player.fadeInMs ?? 0, fadeOutMs:player.fadeOutMs ?? 0, positionMs: player.positionMs, hold: player.hold,
       audio: { deviceId:audio.deviceId, muted:audio.muted, gain:audio.gain, clipGain:player.clipGain ?? 1, delayMs:audio.delayMs, channelPair:audio.channelPair, routeRevision:audio.routeRevision },
       ...(type === 'pfl' ? {pfl:audio.pfl} : {}) };
   }
