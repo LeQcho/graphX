@@ -1,0 +1,110 @@
+{
+  "commit": "9c8473d6b7527c7eb32b6de5cde130ea4cfaa428",
+  "date_utc": "2026-12-05T20:47:44.474Z",
+  "backend": "Electron 45.1.0 macOS arm64, Canvas2D offscreen, no hardware output",
+  "method": "macOS ps pid/ppid/time/rss; interval deltas for a stable process tree and identical layer labels at both endpoints; one core=100%; per-process RSS summed, shared pages can count repeatedly",
+  "sampling_period_target_s": 0.5,
+  "samples_4_layers": [
+    {
+      "elapsed_s": 16.9,
+      "interval_s": 0.511,
+      "cpu_pct_one_core": 21.5,
+      "sum_rss_mib": 810.6,
+      "process_count": 5,
+      "layers": [
+        "lowerthird",
+        "logo",
+        "ticker",
+        "score"
+      ],
+      "renderer_fps": 50
+    },
+    {
+      "elapsed_s": 17.4,
+      "interval_s": 0.504,
+      "cpu_pct_one_core": 31.7,
+      "sum_rss_mib": 1009.8,
+      "process_count": 5,
+      "layers": [
+        "lowerthird",
+        "logo",
+        "ticker",
+        "score"
+      ],
+      "renderer_fps": 50
+    },
+    {
+      "elapsed_s": 17.91,
+      "interval_s": 0.507,
+      "cpu_pct_one_core": 19.7,
+      "sum_rss_mib": 1206.8,
+      "process_count": 5,
+      "layers": [
+        "lowerthird",
+        "logo",
+        "ticker",
+        "score"
+      ],
+      "renderer_fps": 50
+    },
+    {
+      "elapsed_s": 18.42,
+      "interval_s": 0.51,
+      "cpu_pct_one_core": 31.4,
+      "sum_rss_mib": 728.8,
+      "process_count": 5,
+      "layers": [
+        "lowerthird",
+        "logo",
+        "ticker",
+        "score"
+      ],
+      "renderer_fps": 50
+    },
+    {
+      "elapsed_s": 18.93,
+      "interval_s": 0.51,
+      "cpu_pct_one_core": 21.6,
+      "sum_rss_mib": 944.1,
+      "process_count": 5,
+      "layers": [
+        "lowerthird",
+        "logo",
+        "ticker",
+        "score"
+      ],
+      "renderer_fps": 50
+    },
+    {
+      "elapsed_s": 19.45,
+      "interval_s": 0.517,
+      "cpu_pct_one_core": 23.2,
+      "sum_rss_mib": 1130.4,
+      "process_count": 5,
+      "layers": [
+        "lowerthird",
+        "logo",
+        "ticker",
+        "score"
+      ],
+      "renderer_fps": 50
+    },
+    {
+      "elapsed_s": 19.95,
+      "interval_s": 0.509,
+      "cpu_pct_one_core": 31.4,
+      "sum_rss_mib": 570.0,
+      "process_count": 5,
+      "layers": [
+        "lowerthird",
+        "logo",
+        "ticker",
+        "score"
+      ],
+      "renderer_fps": 50
+    }
+  ],
+  "cpu_weighted_average_pct_one_core": 25.8,
+  "max_observed_sum_rss_mib": 1206.8,
+  "duration_four_layers_sampled_s": 3.57
+}

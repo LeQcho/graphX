@@ -1,0 +1,10 @@
+# Journal du programme GraphX 2.0
+
+## 5 décembre 2026 — cadrage, phases 0 à 3
+
+- Référence de départ : `main` et tag `v0.4.2` pointaient sur `9c8473d6b7527c7eb32b6de5cde130ea4cfaa428`. Le dépôt suivi était propre. Création de la branche documentaire `docs/graphx-v2-cadrage`.
+- Exécution locale des suites Node et Companion, compilation du helper dans un répertoire temporaire, test des pixels, contrôle de signature de l'application distribuée et passage du banc Electron sur un profil temporaire. [Résultats et reproduction](TEST_STRATEGY.md)
+- Audit du serveur, de la conduite, du Studio, du renderer, des sorties et des formats de données ; comparaison avec les outils d'habillage, de playout, d'orchestration et de replay. [Audit](GRAPHX_V1_AUDIT.md) · [Benchmark](COMPETITIVE_BENCHMARK.md)
+- Ajout des exigences, propositions d'architecture et d'interface, plan de migration, stratégie de recette et décisions en attente. [Index et état](DEVELOPMENT_STATUS.md)
+
+Le changement livré porte sur la documentation et les preuves du jalon. La version exécutable de référence reste la préversion 0.4.2. L'ouverture du développement V2 dépend de la validation de l'architecture par le propriétaire.

@@ -76,6 +76,7 @@ Vérifie la transparence en prévisualisation avant le GO. [WebM avec alpha dans
 
 ## Documentation
 
+- [GraphX 2.0 · audit de la V1, propositions d’architecture et décisions à valider](docs/v2/DEVELOPMENT_STATUS.md)
 - [Tournoi de baby-foot · projet prêt à ouvrir, score, chrono et touches Companion](docs/TOURNOI-BABY-FOOT.md)
 - [Guide de premier essai](docs/PREMIER-ESSAI.md)
 - [Scènes, modèles, CSV et sauvegardes](docs/LOTS-1-2.md)

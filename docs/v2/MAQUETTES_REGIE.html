@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>GraphX 2.0 — Deux dispositions de régie</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --base: #101515;
+      --surface: #192020;
+      --panel: #202828;
+      --well: #121919;
+      --line: #40504d;
+      --text: #f0f3f0;
+      --muted: #b7c5c0;
+      --orange: #ff8867;
+      --green: #97e3bd;
+      --amber: #f6cf84;
+      --red: #ffa8a3;
+      --blue: #a7d6ef;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box }
+    body { margin: 0; background: var(--base); color: var(--text); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif }
+    main { max-width: 1540px; margin: auto; padding: 28px clamp(16px, 3.4vw, 58px) 36px }
+    h1,h2,h3,p,dl,dd { margin: 0 }
+    .mast { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding-bottom: 12px; border-bottom: 1px solid var(--line) }
+    .brand { font-size: 32px; font-weight: 780; letter-spacing: -.08em; line-height: 1 }
+    .brand span { color: var(--orange) }
+    .stamp,.label,.signal-name,.tag,.bankhead { font: 650 11px/1.35 var(--mono); letter-spacing: .045em; text-transform: uppercase }
+    .stamp,.label,.bankhead,.time,.tdim,.subtitle { color: var(--muted) }
+    .intro { padding: 22px 0 0 }
+    h1 { font-size: clamp(26px,3vw,49px); line-height: 1.05; letter-spacing: -.045em; font-weight: 680 }
+    .intro p { max-width: 960px; margin: 8px 0 18px; color: var(--muted); font-size: 16px }
+    .context { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; border: 1px solid var(--line); background: var(--line) }
+    .context > div { background: var(--surface); padding: 9px 14px; border-top: 3px solid var(--tone) }
+    .context dt { color: var(--tone); font: 600 12px/1.45 var(--mono) }
+    .context dd { font-weight: 640; font-size: 16px; margin-top: 2px }
+    .edit { --tone: var(--blue) } .arm { --tone: var(--amber) } .gx { --tone: var(--green) } .atem { --tone: var(--red) }
+    .layout { margin-top: 24px }
+    .heading { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px }
+    .key { font: 700 15px/1 var(--mono); color: var(--orange); border: 1px solid var(--line); padding: 6px 8px }
+    h2 { font-size: clamp(20px,2vw,29px); letter-spacing: -.035em; font-weight: 650 }
+    .subtitle { margin-left: auto; text-align: right; font-size: 13px }
+    .console { background: var(--surface); border: 1px solid var(--line); border-radius: 4px; overflow: hidden }
+    .topline,.band,.splitrow { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+    .topline { background: #27322f; padding: 8px 12px; border-bottom: 1px solid var(--line); flex-wrap: wrap }
+    .topline strong { font-size: 13px }
+    .meta,.time,.counts { font: 12px/1.45 var(--mono); font-variant-numeric: tabular-nums }
+    .meta { color: #d3ded8 } .time { white-space: nowrap }
+    .workspace { display: grid; grid-template-columns: minmax(205px, 26fr) minmax(300px, 46fr) minmax(205px,28fr) }
+    .area { padding: 11px 12px; min-width: 0 }
+    .area + .area { border-left: 1px solid var(--line) }
+    .bankhead { margin-bottom: 8px; font-weight: 700 }
+    .cue { display: grid; grid-template-columns: 2ch 1fr; gap: 8px; border-top: 1px solid #394541; padding: 6px 7px; background: var(--well) }
+    .cue .num { color: var(--muted); font: 12px/1.6 var(--mono) }
+    .cue b,.prop b { display: block; font-size: 15px; line-height: 1.25; font-weight: 640 }
+    .cue small,.prop small,.under { display: block; color: var(--muted); font-size: 12px; margin-top: 2px }
+    .marked { border-left: 3px solid var(--tone); padding-left: 4px }
+    .cue .tag,.prop .tag { color: var(--tone); display: inline-block; margin-bottom: 3px }
+    .signals { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+    .signal { min-width: 0; border: 1px solid var(--line); background: var(--well) }
+    .signal-name { display: block; padding: 5px 7px; color: var(--tone); background: var(--well); border-top: 2px solid var(--tone) }
+    .plate { aspect-ratio: 16/9; overflow: hidden; position: relative; background: #182525; display: flex; align-items: flex-end; padding: 8% }
+    .plate .lower { font-weight: 680; padding: 3% 6%; color: #f8fbf8; background: #193132; border-left: 3px solid var(--orange); font-size: clamp(11px,1vw,17px); line-height: 1.1 }
+    .plate .lower small { display: block; font-size: .65em; color: #c9d6d1; margin-top: 3px }
+    .alpha { background-color: #293331; background-image: conic-gradient(#394440 25%, transparent 0 50%, #394440 0 75%, transparent 0); background-size: 14px 14px }
+    .alpha .bug { position: absolute; right: 7%; top: 10%; color: #f1f3eb; background: #25352e; font: 700 clamp(9px,.8vw,15px)/1 var(--mono); border-left: 3px solid var(--orange); padding: 4px 6px }
+    .cap { padding: 4px 7px; color: var(--muted); font: 11px/1.35 var(--mono) }
+    .transport { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 9px; background: #322e22; border: 1px solid #807049; padding: 7px 9px; margin-top: 9px }
+    .transport .tag { color: var(--amber); text-align: left }
+    .transport b { display: block; font-size: 15px }
+    .transport .under { color: #ded8c4 }
+    .bus,.prop { background: var(--well); padding: 6px 8px; margin-bottom: 5px }
+    .bus { display: grid; grid-template-columns: minmax(76px,.85fr) 1.4fr; align-items: center; gap: 8px; border-left: 3px solid var(--tone) }
+    .bus .tag { color: var(--tone) } .bus b { font-size: 14px; line-height: 1.2 }
+    .prop { border-top: 1px solid var(--line); margin-top: 7px; }
+    .foot { color: var(--muted); margin: 6px 0 0; font-size: 13px }
+    .dual { display: grid; grid-template-columns: .92fr 1.08fr; gap: 12px }
+    .dual .area { padding: 9px 12px }
+    .dual .signals .plate { aspect-ratio: 4 / 1.35 }
+    .dual .stack { display: grid; grid-template-columns: 1fr 1fr; gap: 6px }
+    .dual .footerline { border-top: 1px solid var(--line); margin-top: 6px; padding-top: 6px; }
+    .compact { font-size: 12px; color: var(--muted) }
+    footer { border-top: 1px solid var(--line); margin-top: 20px; padding-top: 10px; color: var(--muted); font-size: 12px }
+    @media (max-width: 930px) {
+      .workspace { grid-template-columns: 1fr 1.5fr }
+      .workspace > .area:last-child { grid-column: 1/-1; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 12px; border-left: 0; border-top: 1px solid var(--line) }
+      .workspace > .area:last-child .bankhead { grid-column: 1/-1; margin: 0 }
+      .workspace > .area:last-child .prop { margin: 0 }
+      .dual { grid-template-columns: 1fr }
+      .dual .signals .plate { aspect-ratio: 3.5 / 1 }
+    }
+    @media (max-width: 590px) {
+      main { padding: 16px 10px }
+      .mast,.heading { flex-wrap: wrap; gap: 5px 10px }
+      .context { grid-template-columns: 1fr 1fr }
+      .context > div { padding: 6px 8px }
+      .context dd { font-size: 14px }
+      .subtitle { margin-left: 0; flex-basis: 100%; text-align: left }
+      .workspace { display: block }
+      .area + .area { border-left: 0; border-top: 1px solid var(--line) }
+      .workspace > .area:last-child { display: block }
+      .stack .cue { grid-template-columns: 1fr }
+      .stack .num { display: none }
+      .dual .signals .plate { aspect-ratio: 16/9 }
+    }
+    @media print {
+      @page { size: landscape; margin: 8mm }
+      * { print-color-adjust: exact; -webkit-print-color-adjust: exact }
+      main { padding: 0; max-width: none }
+      .mast,.intro,.layout,.console { break-inside: avoid }
+      .layout { margin-top: 12px }
+      .heading { margin-bottom: 4px }
+      .intro { padding-top: 10px } h1 { font-size: 25px } h2 { font-size: 19px }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header class="mast"><div class="brand">graph<span>X</span></div><div class="stamp">Maquette de revue · GraphX 2.0 · Phase 3</div></header>
+  <div class="intro">
+    <h1>Deux dispositions de régie</h1>
+    <p>Même instant de conduite fictif dans les deux vues. Le réalisateur garde la caméra 2 au Programme pendant que l’opérateur prépare le départ du film. Toutes les valeurs et images sont des exemples statiques.</p>
+  </div>
+  <dl class="context" aria-label="Les quatre cibles de l’exemple">
+    <div class="edit"><dt>Sélection en édition</dt><dd>04 · Lucie Martin</dd></div>
+    <div class="arm"><dt>Prochain TAKE armé</dt><dd>06 · Film d’ouverture</dd></div>
+    <div class="gx"><dt>Sortie graphique GraphX</dt><dd>C6 · Logo Forum</dd></div>
+    <div class="atem"><dt>Programme ATEM</dt><dd>M/E 1 · Caméra 2</dd></div>
+  </dl>
+  <section class="layout" aria-labelledby="a">
+    <div class="heading"><span class="key">A</span><h2 id="a">Poste de conduite unique</h2><p class="subtitle">Sélection, transport et états du mélangeur en permanence dans la même fenêtre.</p></div>
+    <div class="console">
+      <div class="topline"><strong>Production / Forum</strong><span class="meta">Split Output · 1080p50 · M/E 1</span></div>
+      <div class="workspace">
+        <div class="area">
+          <h3 class="bankhead">Conducteur</h3>
+          <div class="cue"><span class="num">03</span><div><b>Logo Forum</b><small>Graphisme · C6 en sortie</small></div></div>
+          <div class="cue marked edit"><span class="num">04</span><div><span class="tag">Sélection</span><b>Lucie Martin</b><small>Intervenante · brouillon C3</small></div></div>
+          <div class="cue"><span class="num">05</span><div><b>Note réalisateur</b><small>Attendre le top plateau</small></div></div>
+          <div class="cue marked arm"><span class="num">06</span><div><span class="tag">Armé</span><b>Film d’ouverture</b><small>Clip · 01:54 · CUE confirmé</small></div></div>
+        </div>
+        <div class="area">
+          <h3 class="bankhead">Moniteurs GraphX</h3>
+          <div class="signals">
+            <div class="signal edit"><span class="signal-name">Brouillon · C3</span><div class="plate"><div class="lower">Lucie Martin<small>INTERVENANTE</small></div></div><div class="cap">Aperçu sélection</div></div>
+            <div class="signal gx"><span class="signal-name">Sortie graphique</span><div class="plate alpha"><span class="bug">FORUM</span></div><div class="cap">Proxy moteur · alpha</div></div>
+          </div>
+          <div class="transport"><span class="tag">Prochain<br>TAKE</span><div><b>06 · Film d’ouverture</b><small class="under">Première image prête · audio en attente</small></div></div>
+        </div>
+        <div class="area">
+          <h3 class="bankhead">États lus sur ATEM · M/E 1</h3>
+          <div class="bus atem"><span class="tag">Programme</span><b>Caméra 2</b></div>
+          <div class="bus gx"><span class="tag">Preview</span><b>Entrée clip GraphX</b></div>
+          <div class="prop"><b>DSK GraphX actif</b><small>Retour d’état · exemple de 40 ms</small></div>
+          <div class="prop edit"><span class="tag">Inspecteur · sélection 04</span><b>Lucie Martin</b><small>Texte de travail · hors antenne</small></div>
+        </div>
+      </div>
+    </div>
+    <p class="foot">La correction du nom dans l’inspecteur ne change ni le départ armé sur le clip ni le logo envoyé sur la paire Key &amp; Fill.</p>
+  </section>
+  <section class="layout" aria-labelledby="b">
+    <div class="heading"><span class="key">B</span><h2 id="b">Conduite et retour sur deux écrans</h2><p class="subtitle">Le poste de conduite garde les commandes. Le second écran rend les états visibles au réalisateur.</p></div>
+    <div class="dual">
+      <div class="console">
+        <div class="topline"><strong>Écran 1 · Conduite</strong><span class="meta">Contrôle opérateur</span></div>
+        <div class="area">
+          <h3 class="bankhead">Conducteur et inspecteur</h3>
+          <div class="stack">
+            <div class="cue marked edit"><span class="num">04</span><div><span class="tag">Sélection</span><b>Lucie Martin</b><small>Brouillon · C3</small></div></div>
+            <div class="cue marked arm"><span class="num">06</span><div><span class="tag">Armé</span><b>Film d’ouverture</b><small>Clip · 01:54</small></div></div>
+          </div>
+          <div class="transport"><span class="tag">Prochain<br>TAKE</span><div><b>06 · Film d’ouverture</b><small class="under">CUE confirmé · fin vers le Preview actuel</small></div></div>
+        </div>
+      </div>
+      <div class="console">
+        <div class="topline"><strong>Écran 2 · Supervision</strong><span class="meta">Retour seul</span></div>
+        <div class="area">
+          <div class="splitrow"><h3 class="bankhead">Sortie graphique et état du mélangeur</h3></div>
+          <div class="signals">
+            <div class="signal gx"><span class="signal-name">Sortie GraphX · C6</span><div class="plate alpha"><span class="bug">FORUM</span></div><div class="cap">Proxy moteur · logo / alpha</div></div>
+            <div class="signal atem"><span class="signal-name">Programme ATEM</span><div class="prop"><b>M/E 1 · Caméra 2</b><small>État du bus · image indisponible</small></div></div>
+          </div>
+          <div class="footerline compact"><b>Preview ATEM</b> · Entrée clip GraphX &nbsp; / &nbsp; <b>Audio clip</b> · silencieux au CUE</div>
+        </div>
+      </div>
+    </div>
+    <p class="foot">La sortie vidéo propre dédiée au mélangeur est distincte de ces deux écrans opérateur.</p>
+  </section>
+  <footer>Revue de disposition · Comparer la lisibilité du prochain TAKE et du Programme ATEM à distance d’exploitation. Planche autonome hors ligne, sans commande de régie.</footer>
+</main>
+</body>
+</html>
