@@ -51,3 +51,5 @@ ffmpeg -stream_loop -1 -i cycle-1080.mp4 \
 ```
 
 Le script `scripts/soak-playout.cjs` reçoit le chemin de l’exécutable Mac, la mire, la durée de lecture en secondes et le chemin JSON de sortie. Il ouvre un profil temporaire, utilise le bus de mesure interne et vérifie l’identité de l’instance pendant la lecture. Les seuils de surveillance de position et de présence audio servent à détecter une interruption logicielle prolongée. La mesure fine du décalage flash/clic utilise un essai distinct. [Mesure de synchronisation](../../../docs/v2/SYNCHRONISATION_LOGICIELLE.md)
+
+La mire flash/clic du scénario 14 est synthétisée à chaque recette. Le contrôle redécode indépendamment le MP4, puis mesure la peinture et le PCM du lecteur aux repères du fichier. [Sources, durées et résultats de synchronisation](../../../docs/v2/SYNCHRONISATION_LOGICIELLE.md)

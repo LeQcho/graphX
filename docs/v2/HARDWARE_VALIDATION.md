@@ -70,6 +70,8 @@ Comparer V1 et V2 sur le même montage pour les chemins communs. Pour les nouvea
 
 ## Mesures V2 et limites de la candidate
 
+Le volet logiciel du scénario 12 a contrôlé la préparation silencieuse d’un deuxième clip pendant la lecture du premier, y compris avec un média suivant illisible ou un tally inconnu. Le scénario 14 a retrouvé tous les repères de deux mires de 30 minutes. L’écart absolu maximal entre peinture et PCM a atteint 22,3 ms. Les sorties physiques et la capture à horloge commune restent à mesurer sur le profil de régie. [Préparation du suivant](preuves/preparation-suivante-v2.json) · [Mesures de synchronisation et résolution](SYNCHRONISATION_LOGICIELLE.md)
+
 Le SDK Switchers a lu le modèle **ATEM Mini Extreme ISO G2**, le M/E 1, ses bus Programme et Preview, 33 entrées et les états des deux DSK sur l’adresse déjà configurée dans ATEM Software Control. Un DSK était en service. Les essais logiciels se sont déroulés sur des profils temporaires. [Observation matérielle en lecture seule](preuves/atem-lecture-v2.json)
 
 Un premier inventaire conservé de Desktop Video 15.2 a énuméré le connecteur interne du G2 avec le keying externe et cinq formats en YUVA 10 bits. Lors d’un contrôle ultérieur le même pilote n’a énuméré aucun appareil. Le catalogue logiciel de la candidate traite aussi 29,97 i/s. La cadence, le format et la présence de chaque ressource doivent être relus sur la régie au démarrage. Aucun deuxième périphérique de sortie propre n’a été observé. [Deux relevés Desktop Video](preuves/desktop-video-v2.json)
