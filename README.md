@@ -15,13 +15,13 @@
 
 ## Lancer le tournoi sous Windows
 
-Extraire le ZIP Windows, puis ouvrir **GraphX-2.0.0-rc.2-Windows-x64.exe**. Sur un profil vierge, le Studio charge le tournoi de démonstration dans le navigateur. La fenêtre **GraphX 2 · Moteur Windows** donne accès aux fichiers Companion et reste ouverte pendant la conduite. Le moteur du tournoi sert le Studio et la page OBS sur le port **4317**. Le lecteur vidéo indépendant est livré dans le kit Mac. [Installation et portée Windows](docs/v2/M10_WINDOWS.md) · [Conduite du tournoi](docs/TOURNOI-BABY-FOOT.md)
+Extraire le ZIP Windows, puis ouvrir **GraphX-2.0.0-rc.3-Windows-x64.exe**. Sur un profil vierge, le Studio charge le tournoi de démonstration dans le navigateur. La fenêtre **GraphX 2 · Moteur Windows** donne accès aux fichiers Companion et reste ouverte pendant la conduite. Le moteur du tournoi sert le Studio et la page OBS sur le port **4317**. Le lecteur vidéo indépendant est livré dans le kit Mac. [Installation et portée Windows](docs/v2/M10_WINDOWS.md) · [Conduite du tournoi](docs/TOURNOI-BABY-FOOT.md)
 
 Pour reconstruire l’exécutable sur Windows x64, prépare le module Companion selon le [guide de régie](docs/REGIE.md), puis lance `scripts/package-windows.ps1 -NodeExe <chemin-vers-node.exe>` avec une distribution Windows x64 de Node.js 22 ou ultérieur et son fichier `LICENSE`. Le script utilise le compilateur .NET Framework de Windows et écrit l’exécutable dans `release`.
 
 ## Essayer sur Mac
 
-Le kit local de la candidate contient `GraphX-2.0.0-rc.2.app`, le module Companion et des témoins pour répéter le CUE, le GO et le retour. Le lanceur ouvre le Studio et indique le port effectif. [Mode d’emploi de la 2.0](docs/v2/VERSION_2.md)
+Le kit local de la candidate contient `GraphX-2.0.0-rc.3.app`, le module Companion et des témoins pour répéter le CUE, le GO et le retour. Le lanceur ouvre le Studio et indique le port effectif. [Mode d’emploi de la 2.0](docs/v2/VERSION_2.md)
 
 1. Jouer un modèle du conducteur, puis importer le [titrage PNG](examples/Titrage-transparent-1080.png) ou la [mire alpha](examples/Mire-alpha-1080.png).
 2. Pour OBS, ajouter une source Navigateur transparente en suivant le [guide de premier essai](docs/PREMIER-ESSAI.md).

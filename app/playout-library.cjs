@@ -87,6 +87,7 @@ class PlayoutLibrary {
     this.queue = Promise.resolve();
     this.writable = true;
     this.verified = new Map();
+    this.removing = new Set();
     for (const file of [this.indexPath, this.indexPath + '.bak']) {
       try {
         this.data = validate(JSON.parse(fs.readFileSync(file, 'utf8')));
@@ -103,7 +104,7 @@ class PlayoutLibrary {
   }
 
   get selected() { return this.data.playlists.find(list => list.id === this.data.selectedPlaylistId); }
-  find(id) { return this.data.assets.find(asset => asset.id === id); }
+  find(id) { return this.removing.has(id) ? undefined : this.data.assets.find(asset => asset.id === id); }
   file(asset) { return path.join(this.dir, asset.id + '.' + FORMATS.get(asset.mime)); }
 
   stamp(asset) {

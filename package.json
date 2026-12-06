@@ -1,5 +1,5 @@
 {
-  "name": "graphx", "productName": "graphX", "version": "2.0.0-rc.2", "private": true,
+  "name": "graphx", "productName": "graphX", "version": "2.0.0-rc.3", "private": true,
   "description": "GraphX — Live Graphics & Media Playout",
   "main": "app/main.cjs", "scripts": {
     "test": "node --test tests/*.test.cjs companion/companion-module-graphx-studio/tests/*.test.js", "preview": "node app/preview.cjs", "build:engine": "sh scripts/build-engine.sh", "build:atem": "sh scripts/build-atem.sh", "build:avframes": "sh scripts/build-avframes.sh", "package": "node scripts/package.cjs", "release:macos": "node scripts/release-macos.cjs"

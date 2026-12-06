@@ -1,5 +1,10 @@
 # Journal du programme GraphX 2.0
 
+## Candidate locale 2.0.0-rc.3
+
+- Le lecteur permet de retirer un média de sa bibliothèque et de supprimer une playlist. Un média cué ou référencé par un stinger ou un top reste protégé jusqu’à sa libération.
+- Graphics affiche **Retirer la sélection** près du conducteur et permet de retirer les habillages inutilisés de sa médiathèque. Les copies sur disque restent disponibles pour les sauvegardes.
+
 ## Candidate locale 2.0.0-rc.2
 
 - Graphics, le lecteur, le conducteur et Régie s’ouvrent dans l’onglet courant. Quand Graphics porte une capture ou le son du match, l’ouverture d’un autre poste préserve son onglet.

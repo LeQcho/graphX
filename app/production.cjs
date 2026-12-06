@@ -684,6 +684,12 @@ function createProduction({dataDir,getPlayout,clearGraphics,stopKeyFill,clipLaye
   },50);
   clock.unref?.();
   return {snapshot:snap,command,report,abort,decoderLost,graphicsRendererLost,assertHardwareStop,controlToken,prepareTransition,
+    checkMediaRemoval(id){
+      requireThat(!configuring,'Attendre la fin du réglage de la régie.');
+      const current=projectProfile();
+      const used=[current.entryAsset,current.exitAsset,active?.selection?.assetId,active?.exitSelection?.assetId,owned?.exitSelection?.assetId];
+      requireThat(!used.includes(id),'Ce média sert de stinger. Remplace-le ou désactive sa transition dans Régie & sorties.');
+    },
     startPrepared(direction,generation,token,signal){signal.throwIfAborted();return begin(direction,generation,token);},
     cancelPrepared(id){
       if(active?.id===id)abort('Transition annulée depuis le conducteur.');

@@ -215,7 +215,7 @@ function createRundown({ dataDir, changed, playout, graphics, takeGraphic, produ
         must(cue && a.projectId === project.id, 'Graphique absent du projet actif.',422);
         label ??= cue.label; targetId = cue.id; projectId = project.id;
       } else if (clipTarget(a.kind)) {
-        const asset = playout.snapshot().assets.find(s => s.id === a.targetId);
+        const asset = playout.library ? playout.library.find(a.targetId) : playout.snapshot().assets.find(s => s.id === a.targetId);
         must(asset, 'Clip absent de la bibliothèque.',422);
         label ??= a.kind==='transition.in'?'Entrée · '+asset.name:asset.name; targetId = asset.id;
       } else if(a.kind==='transition.out')label??='Retour selon le profil de régie';

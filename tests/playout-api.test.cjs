@@ -31,6 +31,67 @@ async function app(t) {
   return {dir,server,url,post,get,state,command,upload};
 }
 
+test('catalog removal checks playlist occurrences, conductor and stingers before changing the library',async t=>{
+  const {upload,get,post,command,state,server}=await app(t);
+  const asset=await upload();
+  const {selectedPlaylistId:defaultId}=await state();
+  assert.equal((await command('playlist.set',{expectedIds:[],ids:[asset.id,asset.id]})).status,200);
+  assert.equal((await command('playlist.duplicate',{name:'Copie'})).status,200);
+  const duplicate=(await state()).playlists.find(list=>list.name==='Copie');
+  await command('playlist.select',{playlistId:duplicate.id});
+  assert.equal((await command('playlist.delete',{playlistId:duplicate.id})).status,200);
+  assert.equal((await state()).selectedPlaylistId,defaultId);
+  assert.equal((await command('playlist.delete',{playlistId:defaultId})).status,409);
+  async function top(type,fields){
+    const r=await (await get('/api/v2/rundown')).json();
+    return post('/api/v2/rundown/commands',{type,...fields,sessionId:r.sessionId,epoch:r.epoch,requestId:crypto.randomUUID()});
+  }
+  const added=await (await top('add',{kind:'video',targetId:asset.id})).json();
+  const retract=(expectedOccurrences=2)=>command('asset.remove',{assetId:asset.id,expectedOccurrences});
+  assert.match((await (await retract()).json()).error,/conducteur mixte/);
+  await top('remove',{id:added.rundown.entries[0].id});
+  const regie=async selection=>{
+    const r=await (await get('/api/v2/production')).json();
+    return post('/api/v2/production',{type:'stinger.rule',scope:'project',direction:'in',selection,sessionId:r.sessionId,requestId:crypto.randomUUID()});
+  };
+  assert.equal((await regie({assetId:asset.id,cutMs:1})).status,200);
+  assert.match((await (await retract()).json()).error,/stinger/);
+  await regie(null);
+  server.playout.attachDecoder(()=>{});
+  assert.equal((await command('playout.cueNext',{assetId:asset.id,expectedNextId:null})).status,200);
+  assert.match((await (await retract()).json()).error,/clip suivant/);
+  const nextId=(await state()).nextCue.id;
+  assert.equal((await command('playout.cancelNext',{nextId})).status,200);
+  assert.equal((await command('playout.cue',{assetId:asset.id})).status,200);
+  assert.match((await (await retract()).json()).error,/Arrête et libère/);
+  await command('playout.stop');
+  assert.equal((await retract(1)).status,409);
+  assert.deepEqual((await state()).playlist,[asset.id,asset.id]);
+  assert.equal((await retract()).status,200);
+  assert.deepEqual((await state()).assets,[]);
+  assert.deepEqual((await state()).playlist,[]);
+  assert.equal((await get(asset.url)).status,404);
+  assert.deepEqual(await fs.readFile(server.playout.library.file(asset)),media);
+  assert.equal((await upload()).id,asset.id);
+});
+
+test('inactive graphic media can be withdrawn from the catalog without breaking archived images',async t=>{
+  const {get,post}=await app(t);
+  const png=await fs.readFile(path.join(__dirname,'../examples/Mire-alpha-1080.png'));
+  const upload=()=>post('/api/media',png,'image/png');
+  const {name,url}=await (await upload()).json();
+  const items=async()=>await (await get('/api/media-library')).json();
+  const withdrawal=()=>post('/api/media-library/remove',{name});
+  const added=await (await post('/api/action',{type:'batchAdd',cues:[{type:'image',media:name}]})).json();
+  assert.equal((await withdrawal()).status,409);
+  assert.equal((await post('/api/action',{type:'remove',id:added.selectedId})).status,200);
+  assert.equal((await withdrawal()).status,200);
+  assert.ok(!(await items()).some(item=>item.name===name));
+  assert.equal((await get(url)).status,200);
+  assert.equal((await upload()).status,200);
+  assert.ok((await items()).some(item=>item.name===name));
+});
+
 test('library HTTP serves immutable asset ranges and refuses GO from absent, stale or counterfeit decoders', async t=>{
   const {upload,get,post,command,state,server}=await app(t);
   const asset=await upload();

@@ -7,7 +7,8 @@ const {exportArchive,importArchive,manifest}=require('./archive.cjs');
 const {createClock}=require('./clock.cjs');
 const {Journal}=require('./journal.cjs');
 const {createPlayout}=require('./playout.cjs');
-const {FORMATS}=require('./playout-library.cjs');
+const {FORMATS,fault}=require('./playout-library.cjs');
+const CATALOG_MEDIA=/^[a-f0-9]{64}\.(?:png|jpg|webp|webm)$/;
 const {exportPlayout}=require('./playout-archive.cjs');
 const {armedPreview}=require('./armed-preview.cjs');
 const {createLiveInputs}=require('./live-inputs.cjs');
@@ -75,6 +76,13 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
     return execute({type:'go',id},guard,verify);
    });
   }
+ });
+ playout.setMediaRemovalPolicy(id=>{
+  production.checkMediaRemoval(id);
+  const conduct=rundown.snapshot();
+  if(conduct.busy)throw fault(409,'Attendre la fin de la commande du conducteur mixte.');
+  if(conduct.entries.some(top=>['video','transition.in'].includes(top.kind) && top.targetId===id))
+   throw fault(409,'Ce média est utilisé dans le conducteur mixte. Retire d’abord les tops qui l’utilisent.');
  });
  const videoClients=new Set();
  function liveInputIds(){return new Set([...state.project.cues,...state.live.map(item=>item.cue)].filter(c=>c.type==='liveInput').map(c=>c.id));}
@@ -176,6 +184,8 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
     const project=await templates.instance(a.templateId,{fields:a.fields,themeId:a.themeId});
     a={type:'insertTemplate',project,staged:!!(status.output.running||status.output.starting)};
    }
+   if(a.type==='remove' && rundown.snapshot().entries.some(top=>top.kind==='graphic' && top.projectId===state.project.id && top.targetId===(a.id||state.selectedId)))
+    throw fault(409,'Ce graphique est utilisé dans le conducteur mixte. Retire d’abord les tops qui l’utilisent.');
    verify?.();
    const save=act(state,a,now());
    if(TAKES.has(a.type)||['out','outAll','outInstance','outLayer'].includes(a.type))graphicsEpoch++;
@@ -202,6 +212,31 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
   const file=path.join(storage.dir,'media',name),temp=file+'.'+crypto.randomUUID()+'.tmp';
   if(!fs.existsSync(file)){try{await fs.promises.writeFile(temp,bytes);await fs.promises.rename(temp,file);}finally{await fs.promises.rm(temp,{force:true});}}
   return name;
+ }
+ const hiddenMediaFile=path.join(storage.dir,'media-hidden.json');
+ let hiddenMedia=new Set();
+ try {
+  const saved=JSON.parse(fs.readFileSync(hiddenMediaFile,'utf8'));
+  if(Array.isArray(saved))hiddenMedia=new Set(saved.filter(name=>typeof name==='string' && CATALOG_MEDIA.test(name)));
+ }catch(error){if(error.code!=='ENOENT')journal.add({kind:'media-library-error',message:'Classement des médias retirés illisible.'});}
+ const usesMedia=name=>state.project.cues.some(c=>c.media===name) || state.live.some(item=>item.cue.media===name);
+ function setMediaHidden(name,hidden){
+  return exclusive(async()=>{
+   if(hidden){
+    if(!CATALOG_MEDIA.test(name))throw fault(422,'Identifiant de média invalide.');
+    if(usesMedia(name))throw fault(409,'Retire d’abord les éléments de Graphics qui utilisent ce média, y compris au Programme.');
+    await fs.promises.access(path.join(storage.dir,'media',name));
+    if(usesMedia(name))throw fault(409,'Ce média est utilisé dans Graphics.');
+   }
+   if(hidden===hiddenMedia.has(name))return;
+   const next=new Set(hiddenMedia);
+   if(hidden)next.add(name);
+   else next.delete(name);
+   const temp=hiddenMediaFile+'.tmp';
+   await fs.promises.writeFile(temp,JSON.stringify([...next]),{mode:0o600});
+   await fs.promises.rename(temp,hiddenMediaFile);
+   hiddenMedia=next;
+  });
  }
  const server=http.createServer(async(req,res)=>{
   try{
@@ -331,16 +366,29 @@ function createServer({dataDir,webDir=path.join(__dirname,'../web'),initialProje
    if(req.method==='GET'&&p==='/api/journal'){res.setHeader('Content-Disposition','attachment; filename="graphX-diagnostic.json"');json(res,200,{version,status,diagnostics:diagnostics(),events:journal.events,journalError:journal.error});return;}
    if(req.method==='GET'&&p==='/api/backups'){const dir=path.join(storage.dir,'backups');const names=await fs.promises.readdir(dir).catch(()=>[]);json(res,200,names.filter(n=>/^[\dTZ-]+\.json$/.test(n)).sort().reverse());return;}
    if(req.method==='POST'&&p==='/api/restore'){const b=await body(req);if(!/^[\dTZ-]+\.json$/.test(b.name||''))throw Error('Sauvegarde invalide.');await exclusive(async()=>{assertOffline();const project=validateProject(JSON.parse(await fs.promises.readFile(path.join(storage.dir,'backups',b.name),'utf8')));for(const c of project.cues)if(c.media)await fs.promises.access(path.join(storage.dir,'media',c.media));loadProject(project);});json(res,200,{ok:true});return;}
-   if(req.method==='GET'&&p==='/api/media-library'){const names=(await fs.promises.readdir(path.join(storage.dir,'media'))).filter(n=>/^[a-f0-9]{64}\.(png|jpg|webp)$/.test(n));const items=await Promise.all(names.map(async name=>{const cues=state.project.cues.filter(c=>c.media===name),stat=await fs.promises.stat(path.join(storage.dir,'media',name));return {name,label:cues[0]?.label||name.slice(0,12),bytes:stat.size,uses:cues.map(c=>c.label)};}));json(res,200,items);return;}
+   if(req.method==='GET'&&p==='/api/media-library'){
+    const names=(await fs.promises.readdir(path.join(storage.dir,'media'))).filter(name=>CATALOG_MEDIA.test(name) && (!hiddenMedia.has(name)||usesMedia(name)));
+    const items=await Promise.all(names.map(async name=>{
+     const cues=state.project.cues.filter(c=>c.media===name),stat=await fs.promises.stat(path.join(storage.dir,'media',name));
+     return {name,label:cues[0]?.label||name.slice(0,12),bytes:stat.size,uses:cues.map(c=>c.label),inUse:usesMedia(name)};
+    }));
+    json(res,200,items);return;
+   }
+   if(req.method==='POST'&&p==='/api/media-library/remove'){
+    const {name}=await body(req,16384);
+    if(typeof name!=='string')throw fault(422,'Identifiant de média invalide.');
+    await setMediaHidden(name,true);json(res,200,{ok:true});return;
+   }
    if(req.method==='POST'&&p==='/api/video'){
     if(req.headers['content-type']!=='video/webm'){json(res,415,{error:'Choisis une vidéo WebM.'});return;}
     if(Number(req.headers['content-length'])>MAX_VIDEO){json(res,413,{error:'Vidéo limitée à 250 Mio.'});return;}
-    const name=await storeAsset(req,storage.dir,'webm');json(res,200,{name});return;
+    const name=await storeAsset(req,storage.dir,'webm');await setMediaHidden(name,false);json(res,200,{name});return;
    }
    if(req.method==='POST'&&p==='/api/media'){
     const extension=IMAGE_TYPES.get(req.headers['content-type']);
     if(extension&&Number(req.headers['content-length'])>MAX_IMAGE){json(res,413,{error:'Image limitée à 25 Mio.'});return;}
-    const name=extension?await storeAsset(req,storage.dir,extension):await storeImage((await body(req)).data);json(res,200,{name,url:'/media/'+name});return;
+    const name=extension?await storeAsset(req,storage.dir,extension):await storeImage((await body(req)).data);
+    await setMediaHidden(name,false);json(res,200,{name,url:'/media/'+name});return;
    }
    if(req.method==='GET'&&p==='/api/export'){
     if(state.project.cues.some(c=>c.type==='video'))throw Error('Utilise l’archive graphX pour exporter les vidéos.');

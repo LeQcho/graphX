@@ -245,7 +245,7 @@ function renderList(){if(dragCueId)return;const key=JSON.stringify([state.projec
 }
 function update(value){state=value;offset=value.serverTime-performance.now();matchAudio.update(value);const previewCues=expandPreview(selected());syncInputs(value,[...previewCues,...value.live.map(item=>item.cue)]);protectCues(previewCues);preloadCues(previewCues);
  $('#studio-version').textContent=state.version?'· '+state.version:'';
- const c=selected(),name=state.project.name;$('#project-title').innerHTML=escape(name)+'<span>.</span>';$('#project-breadcrumb').textContent=name;
+ const c=selected(),name=state.project.name;$('#remove-selected').disabled=!c||!connected;$('#project-title').innerHTML=escape(name)+'<span>.</span>';$('#project-breadcrumb').textContent=name;
  $('#cue-count').textContent=String(state.project.cues.length).padStart(2,'0');$('#rundown-count').textContent=state.project.cues.length;
  $('#preview-name').textContent=c?.label||'Aucun graphique';$('#preview-type').textContent=c?TYPES[c.type][0]:'Prévisualisation';$('#ready-label').textContent=c?.label||'Ajoutez un graphique';$('#go-button').disabled=!c||!connected;$('#out-button').disabled=!c||!onAir(c.id);$('#next-button').disabled=!c;
  const live=state.live.filter(x=>!x.exitingAt),visible=live.filter(x=>!x.hiddenForClip),hidden=live.filter(x=>x.hiddenForClip);
@@ -361,6 +361,7 @@ $('#png-input').onchange=e=>{const files=[...e.target.files],id=replaceMediaId;r
 $('#asset-input').onchange=e=>{const files=[...e.target.files];e.target.value='';importFiles(files,{staged:true});};
 $('#asset-import').onclick=assetPicker;
 function confirmRemove(c){modal('Retirer du conducteur ?',`« ${escape(c.label)} » sera retiré du projet.${onAir(c.id)?' Sa copie à l’antenne continuera jusqu’au retrait global.':''}`,`<div class="modal-actions"><button class="button" id="cancel-remove">Annuler</button><button class="button delete" id="confirm-remove">Retirer</button></div>`);$('#cancel-remove').onclick=closeModal;$('#confirm-remove').onclick=()=>{fire({type:'remove',id:c.id});closeModal();};}
+$('#remove-selected').onclick=()=>{const cue=selected();if(cue)confirmRemove(cue);};
 function projectModal(){modal('Votre production.','Le projet est enregistré automatiquement sur cet ordinateur. L’export emporte les images et les vidéos avec le conducteur.',`<label class="modal-field"><span>Nom du projet</span><input id="project-name-input" value="${escape(state.project.name)}" maxlength="120"></label><div class="modal-actions"><button class="button" id="show-backups">Sauvegardes datées</button><button class="button" id="load-project">Ouvrir un projet</button><a class="button" href="/api/archive" download="graphX-project.graphx">Exporter .graphx ↗</a><button class="button update" id="save-name">Enregistrer</button></div><p class="footnote">Un projet s’ouvre uniquement hors antenne et sortie SDI arrêtée. Les médias sont inclus dans le fichier exporté.</p>`);$('#save-name').onclick=()=>{fire({type:'rename',name:$('#project-name-input').value});closeModal();};$('#load-project').onclick=()=>$('#project-input').click();$('#show-backups').onclick=backupsModal;}
 $('#project-input').onchange=async()=>{try{const file=$('#project-input').files[0];if(!file)return;const magic=await file.slice(0,8).text();if(magic==='GRAPHX2\n'){const r=await fetch('/api/archive',{method:'POST',headers:{'Content-Type':'application/octet-stream'},body:file});const data=await r.json();if(!r.ok)throw Error(data.error);}else await api('/api/import',JSON.parse(await file.text()));closeModal();toast('Projet chargé. Vérification des ressources en cours.');}catch(e){toast(e.message,true);}$('#project-input').value='';};
 async function outputModal(){
@@ -530,8 +531,37 @@ function csvModal(){
 }
 $('#import-csv').onclick=csvModal;
 async function libraryModal(){
- try{const items=await api('/api/media-library');modal('Vos habillages.','Réutilisez une image déjà importée. La transparence reste conservée.',`<input type="search" id="media-search" placeholder="Rechercher un habillage…" aria-label="Rechercher un média"><div class="media-library" id="media-library"></div>`);
- const draw=()=>{const q=$('#media-search').value.toLowerCase();$('#media-library').innerHTML=items.filter(x=>(x.label+' '+x.uses.join(' ')).toLowerCase().includes(q)).map(x=>`<button class="media-card" data-media="${x.name}"><img src="/media/${x.name}" loading="lazy" alt="${escape(x.label)}"><strong>${escape(x.label)}</strong><small>${(x.bytes/1024/1024).toFixed(1)} Mo · ${x.uses.length} utilisation(s)</small></button>`).join('')||'<p class="footnote">Aucune image. Importez un PNG pour commencer.</p>';$('#media-library').querySelectorAll('[data-media]').forEach(b=>b.onclick=async()=>{b.disabled=true;try{const item=items.find(x=>x.name===b.dataset.media);await flushDrafts();await command({type:'batchAdd',cues:[{type:'image',media:item.name,label:item.label,position:'center'}]});closeModal();}catch{b.disabled=false;}});};$('#media-search').oninput=draw;draw();
+ try{
+  const items=await api('/api/media-library');
+  modal('Vos habillages.','Ajoutez un média au conducteur ou retirez les médias inutilisés.',`<input type="search" id="media-search" placeholder="Rechercher un habillage…" aria-label="Rechercher un média"><div class="media-library" id="media-library"></div>`);
+  const draw=()=>{
+   const query=$('#media-search').value.toLowerCase();
+   $('#media-library').innerHTML=items.filter(item=>(item.label+' '+item.uses.join(' ')).toLowerCase().includes(query)).map(item=>{
+    const preview=item.name.endsWith('.webm')?'<span>Animation WebM</span>':`<img src="/media/${item.name}" loading="lazy" alt="">`;
+    return `<div><button class="media-card" data-media="${item.name}" title="Ajouter au conducteur">${preview}<strong>${escape(item.label)}</strong><small>${(item.bytes/1024/1024).toFixed(1)} Mo · ${item.uses.length} utilisation(s)</small></button>
+      <button class="text-button delete" data-hide-media="${item.name}" ${item.inUse?'disabled title="Retirez ses éléments du conducteur et du Programme"':''}>Retirer de la médiathèque</button></div>`;
+   }).join('')||'<p class="footnote">Aucun habillage correspondant.</p>';
+   $('#media-library').querySelectorAll('[data-media]').forEach(button=>button.onclick=async()=>{
+    button.disabled=true;
+    const item=items.find(item=>item.name===button.dataset.media);
+    try{
+     await flushDrafts();
+     await command({type:'batchAdd',cues:[{type:item.name.endsWith('.webm')?'video':'image',media:item.name,label:item.label,position:'center'}]});
+     closeModal();
+    }catch{button.disabled=false;}
+   });
+   $('#media-library').querySelectorAll('[data-hide-media]').forEach(button=>button.onclick=()=>{
+    const item=items.find(item=>item.name===button.dataset.hideMedia);
+    modal('Retirer de la médiathèque ?',`« ${escape(item.label)} » sera retiré de la liste. La copie sur disque reste disponible pour les anciennes sauvegardes.`,
+      '<div class="modal-actions"><button class="button" id="cancel-media-remove">Annuler</button><button class="button delete" id="confirm-media-remove">Retirer</button></div>');
+    $('#cancel-media-remove').onclick=libraryModal;
+    $('#confirm-media-remove').onclick=async()=>{
+     try{await api('/api/media-library/remove',{name:item.name});await libraryModal();toast('Média retiré de la médiathèque.');}
+     catch(error){toast(error.message,true);}
+    };
+   });
+  };
+  $('#media-search').oninput=draw;draw();
  }catch(e){toast(e.message,true);}
 }
 $('#nav-library').onclick=libraryModal;

@@ -44,7 +44,7 @@ try {
   fs.copyFileSync(path.join(root,'build/electron/LICENSES.chromium.html'),path.join(res,'LICENSES.chromium.html'));
   fs.copyFileSync(path.join(root,'build/GraphX.icns'),path.join(res,'electron.icns'));
   const values={CFBundleName:'GraphX 2',CFBundleDisplayName:'GraphX 2',CFBundleIdentifier:'ch.graphx.engine.v2',
-    CFBundleShortVersionString:version.split('-')[0],CFBundleVersion:'5',CFBundleExecutable:'graphX'};
+    CFBundleShortVersionString:version.split('-')[0],CFBundleVersion:'6',CFBundleExecutable:'graphX'};
   for(const [key,value] of Object.entries(values))
     execFileSync('/usr/libexec/PlistBuddy',['-c',`Set :${key} ${value}`,path.join(contents,'Info.plist')]);
   fs.renameSync(path.join(contents,'MacOS/Electron'),path.join(contents,'MacOS/graphX'));

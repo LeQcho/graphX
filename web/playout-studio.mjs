@@ -216,6 +216,8 @@ function draw() {
   const editable = !!(available && a && !(active && deck.assetId === a.id));
   $('mov-proxy').hidden = a?.mime !== 'video/quicktime';
   $('mov-proxy').disabled = !editable || proxyBusy || !deck?.decoderConnected;
+  clickable('remove-asset',available && !!a && !uploading);
+  clickable('remove-list',available && deck.playlists.length>1);
   $('trim').disabled = !editable; clickable('save', editable);
   clickable('cue', decoder && !!a && !['Starting','Playing','Pausing'].includes(phase));
   const next = connected && deck.nextCue;
@@ -280,6 +282,8 @@ async function command(type, fields = {}) {
     if (ticket === operation && online && deck.sessionId === sessionId) {
       accept(result.playout);
       if (type === 'playout.configure') notify('Réglages du clip enregistrés.');
+      if (type === 'asset.remove') notify('Média retiré de la bibliothèque.');
+      if (type === 'playlist.delete') notify('Playlist supprimée.');
     }
   } catch (e) {
     if (ticket === operation) { listsKey = undefined; notify(e.message, true); }
@@ -343,6 +347,32 @@ $('mov-proxy').onclick = async () => {
 };
 $('import').onclick = () => $('files').click();
 $('append').onclick = () => replacePlaylist(ids => ids.push(selectedId));
+let removal;
+function confirmRemoval(title,description,type,fields){
+  removal={type,fields,sessionId:deck.sessionId};
+  $('remove-title').textContent=title;
+  $('remove-description').textContent=description;
+  $('remove-dialog').returnValue='cancel';
+  $('remove-dialog').showModal();
+}
+$('remove-asset').onclick=()=>{
+  const asset=selected();if(!asset)return;
+  const occurrences=deck.playlists.reduce((sum,list)=>sum+list.ids.filter(id=>id===asset.id).length,0);
+  const scopes=occurrences ? ` Retirer aussi ${occurrences} occurrence(s) des playlists.` : '';
+  confirmRemoval('Retirer « '+asset.name+' » ?', 'Ce média quittera la bibliothèque.'+scopes+' Les fichiers sur disque restent disponibles.',
+    'asset.remove',{assetId:asset.id,expectedOccurrences:occurrences});
+};
+$('remove-list').onclick=()=>{
+  const list=deck.playlists.find(item=>item.id===deck.selectedPlaylistId);if(!list)return;
+  confirmRemoval('Supprimer « '+list.name+' » ?', 'Cette playlist et ses règles de transition seront supprimées. Les clips restent dans la bibliothèque.',
+    'playlist.delete',{playlistId:list.id});
+};
+$('remove-dialog').onclose=()=>{
+  const checked=removal;removal=null;
+  if(!checked || $('remove-dialog').returnValue!=='remove')return;
+  if(deck?.sessionId!==checked.sessionId){notify('Le moteur a changé. Vérifie le retrait et réessaie.',true);return;}
+  return command(checked.type,checked.fields);
+};
 $('filter').oninput = draw;
 $('list-select').onchange = e => command('playlist.select', { playlistId:e.target.value });
 $('list-mode').onchange = e => command('playlist.mode', { playlistId:deck.selectedPlaylistId, mode:e.target.value });

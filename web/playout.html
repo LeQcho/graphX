@@ -39,7 +39,7 @@
           <label>En fin de clip<select id="list-mode" disabled><option value="manual">Attendre l’opérateur</option><option value="next">Enchaîner le suivant</option></select></label>
         </div><p id="next-asset"></p><ol id="playlist"></ol>
         <details><summary>Gérer les playlists</summary><form id="list-form"><label>Nom<input id="list-name" maxlength="200" required></label>
-          <div class="controls"><button id="create-list" type="submit" disabled>Créer</button><button id="rename-list" type="button" disabled>Renommer la playlist active</button><button id="duplicate-list" type="button" disabled>Dupliquer sous ce nom</button></div>
+          <div class="controls"><button id="create-list" type="submit" disabled>Créer</button><button id="rename-list" type="button" disabled>Renommer la playlist active</button><button id="duplicate-list" type="button" disabled>Dupliquer sous ce nom</button><button id="remove-list" type="button" disabled>Supprimer la playlist active</button></div>
         </form><form id="list-group-form"><label>Groupe de playlists<input id="list-group" maxlength="200"></label><button id="group-list" disabled>Enregistrer le groupe</button></form></details>
       </section>
       <section class="panel inspector"><h2>Préparation</h2><h3 id="selection">Aucun média sélectionné</h3>
@@ -59,7 +59,7 @@
           <div class="controls"><button type="button" id="promote-next" disabled>Charger sur le lecteur</button><button type="button" id="take-next" disabled>GO suivant</button></div>
           <p id="standby-gate"></p>
         </fieldset>
-        <button id="mov-proxy" hidden disabled>Préparer le dérivé MOV</button>
+        <div class="controls"><button id="mov-proxy" hidden disabled>Préparer le dérivé MOV</button><button id="remove-asset" type="button" class="stop" disabled>Retirer de la bibliothèque</button></div>
         <details id="catalog-inspector"><summary>Fichier source et classement</summary>
           <img id="source-thumbnail" alt="Vignette du fichier source" hidden><p id="source-metadata" role="status"></p>
           <form id="filing-form"><label>Dossier<input id="media-folder" maxlength="200" list="known-folders"></label><datalist id="known-folders"></datalist>
@@ -80,5 +80,8 @@
   <dialog id="restore-dialog"><form method="dialog"><h2>Remplacer la bibliothèque vidéo</h2>
     <p id="restore-label"></p><p>Cette opération remplace les clips, les points et les playlists de ce profil.</p>
     <div class="controls"><button value="cancel" autofocus>Annuler</button><button id="confirm-restore" value="restore">Restaurer l’archive</button></div></form></dialog>
+  <dialog id="remove-dialog" aria-labelledby="remove-title"><form method="dialog"><h2 id="remove-title"></h2>
+    <p id="remove-description"></p>
+    <div class="controls"><button value="cancel" autofocus>Annuler</button><button id="confirm-remove" class="stop" value="remove">Confirmer le retrait</button></div></form></dialog>
   <script type="module" src="/playout-studio.mjs"></script>
 <script type="module" src="/operator-workspace.mjs"></script></body></html>

@@ -12,7 +12,7 @@ const WAITING = new Set(['Preparing', 'Starting', 'Pausing']);
 const COMMANDS = ['playout.cue', 'playout.take', 'playout.pause', 'playout.stop', 'playout.seek', 'playout.step',
   'playout.cueNext', 'playout.cancelNext', 'playout.promoteNext', 'playout.takeNext',
   'playout.restart', 'playout.next', 'playout.previous', 'playout.configure', 'audio.set', 'audio.resetPeaks', 'audio.pfl', 'audio.discover',
-  'asset.organize', 'playlist.set', 'playlist.create', 'playlist.duplicate', 'playlist.group',
+  'asset.organize', 'asset.remove', 'playlist.set', 'playlist.create', 'playlist.duplicate', 'playlist.group',
   'playlist.select', 'playlist.rename', 'playlist.delete', 'playlist.mode'];
 
 function initial() {
@@ -228,6 +228,43 @@ function createPlayout({ dataDir, changed, record, ackTimeoutMs = 15000 }) {
     publish();
   }
   function sameList(left, right) { return Array.isArray(left) && left.length === right.length && left.every((v,i) => v === right[i]); }
+  let checkMediaRemoval = () => {};
+  async function removeAsset(command) {
+    const {assetId,expectedOccurrences}=command;
+    requireCondition(Number.isSafeInteger(expectedOccurrences) && expectedOccurrences>=0,'Confirmer le nombre d’occurrences de ce média.',422);
+    requireCondition(library.find(assetId),'Média introuvable ou retrait en cours.',404);
+    function check() {
+      requireCondition(assetId!==player.assetId,'Arrête et libère ce clip dans le lecteur avant de le retirer.');
+      requireCondition(assetId!==standby.snapshot()?.assetId,'Annule le CUE de ce clip suivant avant de le retirer.');
+      checkMediaRemoval(assetId);
+    }
+    check();
+    library.removing.add(assetId);
+    let activeListAffected;
+    const beforeGeneration=generation;
+    try {
+      await library.update(draft => {
+        check();
+        const rules=draft.stingerRules;
+        const pairs=[rules?.project,...Object.values(rules?.playlists || {}),
+          ...Object.entries(rules?.clips || {}).filter(([id])=>id!==assetId).map(([,pair])=>pair)];
+        requireCondition(!pairs.some(pair=>pair?.in?.assetId===assetId || pair?.out?.assetId===assetId),
+          'Ce média sert de stinger. Remplace-le ou désactive sa transition dans Régie & sorties.');
+        const occurrences=draft.playlists.reduce((sum,list)=>sum+list.ids.filter(id=>id===assetId).length,0);
+        requireCondition(occurrences===expectedOccurrences,'Les playlists ont changé. Vérifie le retrait et confirme à nouveau.');
+        const selected=draft.playlists.find(list=>list.id===draft.selectedPlaylistId);
+        if(selected.ids.includes(assetId))activeListAffected=selected.id;
+        if(rules)delete rules.clips[assetId];
+        draft.assets=draft.assets.filter(asset=>asset.id!==assetId);
+        for(const list of draft.playlists)list.ids=list.ids.filter(id=>id!==assetId);
+      },{beforeCommit:check});
+      if(activeListAffected===library.selected.id && generation===beforeGeneration){
+        if(library.selected.ids[cursor]!==player.assetId)cursor=library.selected.ids.indexOf(player.assetId);
+        autoplayGeneration=null;playlistRun=null;
+      }
+    } finally { library.removing.delete(assetId); }
+    publish();
+  }
   async function editLibrary(command) {
     const expectedGeneration = generation;
     const selectedBefore = library.selected.id;
@@ -240,7 +277,7 @@ function createPlayout({ dataDir, changed, record, ackTimeoutMs = 15000 }) {
         case 'playlist.set':
           requireCondition(sameList(command.expectedIds, list.ids), 'La playlist a changé. Recharge son ordre.');
           requireCondition(Array.isArray(command.ids) && command.ids.length <= 1000 &&
-            command.ids.every(id => library.find(id)), 'La playlist contient un média inconnu ou dépasse 1 000 entrées.', 422);
+            command.ids.every(id => draft.assets.some(asset=>asset.id===id) && !library.removing.has(id)), 'La playlist contient un média inconnu ou dépasse 1 000 entrées.', 422);
           list.ids = [...command.ids];
           break;
         case 'playlist.mode':
@@ -264,8 +301,9 @@ function createPlayout({ dataDir, changed, record, ackTimeoutMs = 15000 }) {
           break;
         case 'playlist.rename': list.name = label(command.name); break;
         case 'playlist.delete':
-          requireCondition(list.id !== current.id, 'Sélectionne une autre playlist avant la suppression.');
+          requireCondition(draft.playlists.length>1, 'Crée une autre playlist avant de supprimer la dernière.');
           draft.playlists = draft.playlists.filter(p => p !== list);
+          if(list.id===current.id)draft.selectedPlaylistId=draft.playlists[0].id;
           if (draft.stingerRules) delete draft.stingerRules.playlists[list.id];
           break;
         case 'playlist.select': draft.selectedPlaylistId = list.id; break;
@@ -284,6 +322,7 @@ function createPlayout({ dataDir, changed, record, ackTimeoutMs = 15000 }) {
     const { type, assetId } = command;
     requireCondition(!restoring || type === 'playout.stop', 'Restauration vidéo en cours.');
     if (type.startsWith('playlist.')) return editLibrary(command);
+    if (type === 'asset.remove') return removeAsset(command);
     if (type === 'asset.organize') {
       requireCondition(typeof command.folder === 'string' && typeof command.category === 'string','Précise le dossier et la catégorie.',422);
       const fields=filing(command);
@@ -523,7 +562,8 @@ function createPlayout({ dataDir, changed, record, ackTimeoutMs = 15000 }) {
   }
 
   return {
-    snapshot, command, cancelStandby(){standby.reset();publish();}, setTransportPolicy(check){transportPolicy=check;}, attachDecoder, setEmbeddedAvailable, library, commands: COMMANDS,
+    snapshot, command, cancelStandby(){standby.reset();publish();}, setTransportPolicy(check){transportPolicy=check;},
+    setMediaRemovalPolicy(check){checkMediaRemoval=check;}, attachDecoder, setEmbeddedAvailable, library, commands: COMMANDS,
     protectEnd(value) {
       if (protectedEnd === value) return;
       protectedEnd = value;

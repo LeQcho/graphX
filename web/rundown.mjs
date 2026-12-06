@@ -57,7 +57,9 @@ function draw() {
   const cursor = rows.findIndex(e => e.id === state?.cursor);
   const playable = e => !state?.held && !e.skip && !info(e.kind);
   $('previous').disabled = !ready || !rows.slice(0,Math.max(0,cursor)).some(playable);
-  $('next').disabled = !ready || !rows.slice(cursor+1).some(playable);
+  const next=rows.slice(cursor+1).find(playable);
+  $('next').disabled = !ready || !next;
+  $('after-arm').textContent=next?'Suivant · '+next.label+' · Armer prépare, GO exécute.':'Armer prépare le top. Le GO l’exécute.';
   const sig = JSON.stringify([rows,selected,state?.armedId,state?.previous?.rowId,state?.completed]);
   if (sig !== rowKey) {
     rowKey = sig; const focus = document.activeElement?.dataset.rowId;
@@ -113,7 +115,19 @@ for (const name of ['previous','next','disarm']) $(name).onclick = () => command
 $('hold').onclick=()=>command(state.held?'resume':'hold');$('stop').onclick=()=>command('stop');
 for (const [id,delta] of [['up',-1],['down',1]]) $(id).onclick = () => command('move',{id:selected,delta});
 $('skip').onclick = () => command('edit',{id:selected,skip:!state.entries.find(e => e.id===selected).skip});
-$('remove').onclick = () => command('remove',{id:selected});
+let removal;
+$('remove').onclick = ()=>{
+  const entry=state?.entries.find(row=>row.id===selected);if(!entry)return;
+  removal={id:entry.id,sessionId:state.sessionId};
+  $('remove-top-name').textContent='« '+entry.label+' »';
+  $('remove-top-dialog').returnValue='cancel';
+  $('remove-top-dialog').showModal();
+};
+$('remove-top-dialog').onclose=()=>{
+  const confirmed=removal;removal=null;
+  if(confirmed?.sessionId===state?.sessionId && $('remove-top-dialog').returnValue==='remove')
+    return command('remove',{id:confirmed.id});
+};
 document.addEventListener('keydown', e => { if (e.repeat && e.target.closest?.('button') && ['Enter',' '].includes(e.key)) e.preventDefault(); });
 const stream = new EventSource('/api/events?heartbeat=1&conductor='+operatorId);
 stream.onmessage = event => {

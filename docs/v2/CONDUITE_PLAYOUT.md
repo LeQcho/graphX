@@ -35,6 +35,8 @@ L’entrée de régie en mode B ou C relève les instances présentes. Au passag
 
 Dans **Conducteur mixte**, ajouter un graphique, un clip vidéo direct ou une entrée clip avec transition de régie. L’armement d’une vidéo lance le CUE silencieux du clip visé. L’entrée attend sa première image et le stinger d’entrée sélectionné par la régie. Le top **Retour selon le profil de régie** emploie la transition OUT du clip engagé et la destination choisie en Régie. Le mode, les bus observés, le profil physique éventuel et les gardes de présentation sont vérifiés en régie. Une manœuvre du pupitre entre l’armement et le GO demande un nouvel armement. Le réalisateur sélectionne la source de retour en Preview.
 
+Pour une séquence manuelle, sélectionner le premier top, cliquer sur **Armer la sélection**, contrôler son libellé et donner **GO du top armé**. **Armer le top suivant**, à côté du GO, prépare le prochain top jouable dans l’ordre du conducteur. Pour enlever une ligne, la sélectionner, puis choisir **Top sélectionné → Supprimer ce top**. Son média ou son graphique reste disponible. **Ignorer** permet de conserver la ligne tout en la sautant à l’armement.
+
 Un top audio coupe ou ouvre le son Programme sur sa destination déjà affectée. L’ouverture demande une destination disponible. L’action locale **Poser un repère de conduite** inscrit son libellé et l’heure du GO dans le journal du poste. Les notes et les débuts de groupe figurent dans l’ordre de passage. **Armer suivant** et **Armer précédent** passent au top jouable suivant ou précédent. Déplacer un début de groupe déplace aussi les lignes jusqu’au prochain groupe. Le champ Groupe permet également d’étiqueter une ligne.
 
 Le bandeau affiche le top armé, le dernier GO et le motif d’un verrouillage. **GO du top armé** vise ce top précis. Un changement de contenu graphique ou un nouvel armement vidéo depuis un autre poste impose de réarmer. **Désarmer** révoque le départ en attente du conducteur. Si celui-ci a déjà soumis un CUT, la procédure de secours de la régie s’applique.
@@ -64,6 +66,10 @@ Déposer un ou plusieurs fichiers sur la bibliothèque, ou utiliser **Importer**
 Si une copie locale manque, **Relocaliser l’original** vérifie l’empreinte SHA-256 avant de rétablir le fichier. Un fichier portant le même nom et un contenu différent est refusé. Un nouveau CUE est nécessaire pour armer le lecteur. Une consultation de la vignette du catalogue laisse le transport au repos.
 
 Dans la playlist, déplacer une occurrence par glisser-déposer ou avec ses flèches. **Dupliquer sous ce nom** conserve l’ordre, les occurrences, le mode de fin, le groupe et les règles de transition de la liste d’origine. La liste active reste sélectionnée. **Groupe de playlists** réunit les listes dans le sélecteur. Le libellé **Suivant** identifie le prochain clip.
+
+La croix d’une ligne retire cette occurrence de la playlist. **Gérer les playlists → Supprimer la playlist active** supprime la liste et ses réglages de transition en gardant les clips. Il reste toujours une playlist disponible.
+
+Dans **Préparation**, **Retirer de la bibliothèque** retire le média et les occurrences annoncées dans la confirmation. Si GraphX refuse, libérer le clip du lecteur ou du CUE suivant, retirer ses tops du conducteur mixte ou remplacer son affectation comme stinger. Les copies sur disque restent disponibles pour les sauvegardes. Dans **Graphics → Médiathèque**, **Retirer de la médiathèque** masque un média inutilisé. Réimporter un média remet son entrée dans la liste.
 
 ## Disposition et clavier
 
