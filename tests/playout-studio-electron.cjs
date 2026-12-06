@@ -48,18 +48,21 @@ async function checkStudio() {
     const click = id => run('document.getElementById(' + JSON.stringify(id) + ').click()');
     let opened = '';
     page.setWindowOpenHandler(details=>{opened=details.url;return {action:'deny'};});
-    async function openFromStudio(base,destination) {
-      await studio.loadURL(base);
-      await waitFor(()=>run("!!document.querySelector('#project-title') && document.querySelector('#engine-label')?.textContent.length > 0"),'Studio absent');
+    async function follow(base,destination) {
       opened='';
-      await run("document.querySelector('a[href=\""+destination+"\"]').click()");
-      await waitFor(()=>opened===base+destination,'Lien opérateur absent : '+destination);
-      await studio.loadURL(opened);
+      const current=page.getURL();
+      const selector=current===base+'/'?`[data-studio-route][href="${destination}"]`:`nav a[href="${destination}"]`;
+      const navigation=new Promise(resolve=>page.once('did-finish-load',resolve));
+      await run(`setTimeout(()=>document.querySelector(${JSON.stringify(selector)}).click(),0);true`);
+      await navigation;
+      assert.equal(page.getURL(),base+destination);
+      assert.equal(opened,'','Une navigation standard a demandé un nouvel onglet.');
     }
     await studio.loadURL(url+'/engine.html');
     await run("document.querySelector('a.open').click()");
     await waitFor(()=>opened===url+'/', 'Lien du lanceur macOS vers le Studio incorrect.');
-    await openFromStudio(url,'/production.html');
+    await studio.loadURL(opened);
+    await follow(url,'/production.html');
     assert.equal(await run("document.querySelector('h1').textContent"),'Régie');
     await waitFor(()=>value('connection','textContent').then(v=>v==='Moteur connecté'),'État Régie absent');
     await run("const mode=document.getElementById('mode');mode.value='C';mode.dispatchEvent(new Event('change'));const ret=document.getElementById('returnMode');ret.value='fixed';ret.dispatchEvent(new Event('change'));");
@@ -73,10 +76,25 @@ async function checkStudio() {
     await run("document.getElementById('mode').value='A';document.getElementById('routing').requestSubmit()");
     await waitFor(()=>server.production.snapshot().mode==='A','Mode graphique non restauré.');
     checkpoints.push('Régie en mode C. Destination prédéfinie entrée 7 enregistrée, affichée et retrouvée après rechargement.');
-    await openFromStudio(url,'/rundown.html');
+    await follow(url,'/');
+    await run("document.getElementById('match-audio').open=true");
+    const audioControl=await run(`(()=>{
+      const button=document.querySelector('[data-audio-toggle]');
+      button.scrollIntoView({block:'center'});
+      const r=button.getBoundingClientRect();
+      return {x:Math.round(r.x+r.width/2),y:Math.round(r.y+r.height/2)};
+    })()`);
+    page.sendInputEvent({type:'mouseDown',button:'left',clickCount:1,...audioControl});
+    page.sendInputEvent({type:'mouseUp',button:'left',clickCount:1,...audioControl});
+    await waitFor(()=>run("document.querySelector('[data-audio-status]').textContent==='Actif sur ce poste'"),'Son du match non armé.');
+    await run("document.querySelector('[data-studio-route][href=\"/production.html\"]').click()");
+    await waitFor(()=>opened===url+'/production.html','Le son local doit conserver son onglet Graphics.');
+    assert.equal(page.getURL(),url+'/');
+    await run("document.querySelector('[data-audio-toggle]').click()");
+    await follow(url,'/rundown.html');
     assert.equal(await run("document.querySelector('h1').textContent"),'Conducteur mixte');
-    await openFromStudio(url,'/playout.html');
-    checkpoints.push('Lanceur macOS → Studio. Les liens Régie, Conducteur mixte et Lecteur vidéo ouvrent leur poste.');
+    await follow(url,'/playout.html');
+    checkpoints.push('Lanceur macOS → Studio. Navigation aller-retour entre les quatre postes dans le même onglet et conservation de Graphics dans un onglet séparé pendant le son local.');
 
     await waitFor(() => value('import','disabled').then(v => !v), 'Studio non connecté');
     const file = path.join(__dirname, 'fixtures/playout/noir-rouge-son.mp4');
@@ -177,12 +195,12 @@ async function checkStudio() {
     await host(payload,path.join(profile,'tournoi-windows'),await freePort(),async winURL=>{
       await studio.loadURL(winURL);
       await waitFor(()=>run("document.querySelector('#project-title').textContent.includes('Tournoi de baby-foot')"),'Accueil du tournoi Windows absent.');
-      await openFromStudio(winURL,'/playout.html');
+      await follow(winURL,'/playout.html');
       await waitFor(()=>value('backend','textContent').then(text=>text.includes('macOS')),'Absence de décodeur non signalée.');
       assert.equal(await value('take','disabled'),true);
-      await openFromStudio(winURL,'/rundown.html');
+      await follow(winURL,'/rundown.html');
       await waitFor(()=>value('project-name','textContent').then(text=>text.includes('Tournoi de baby-foot')),'Projet Windows absent du conducteur mixte.');
-      await openFromStudio(winURL,'/production.html');
+      await follow(winURL,'/production.html');
       assert.equal(await run("document.querySelector('h1').textContent"),'Régie');
     });
     checkpoints.push('Hôte du payload Windows servi à Chromium macOS : accueil tournoi, navigation opérateur et GO vidéo verrouillé sans décodeur.');

@@ -46,6 +46,7 @@ function releaseCapture(id) {
 }
 
 export function ownsInput(id) { return captures.has(id); }
+export function hasLocalCapture() { return captures.size > 0; }
 
 export async function stopInput(id) {
   const capture = captures.get(id);

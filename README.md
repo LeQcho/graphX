@@ -1,8 +1,8 @@
 # graphX
 
-**GraphX — Live Graphics & Media Playout.** La candidate macOS 2.0.0-rc.1 réunit le Studio graphique, un lecteur vidéo indépendant, le conducteur mixte et le module Companion. Le GO du lecteur exige une première image décodée et retenue au point IN.
+**GraphX — Live Graphics & Media Playout.** La candidate macOS 2.0 réunit le Studio graphique, un lecteur vidéo indépendant, le conducteur mixte et le module Companion. Le GO du lecteur exige une première image décodée et retenue au point IN.
 
-[Essayer la candidate 2.0 sur Mac](docs/v2/VERSION_2.md) · [Résultats de la recette 2.0](docs/v2/RECETTE_2.md) · [Conduire le lecteur](docs/v2/CONDUITE_PLAYOUT.md) · [Reprendre en V1](docs/v2/M1_STABILISATION.md) · [Préversion publique historique 0.4.2](https://github.com/LeQcho/graphX/releases/tag/v0.4.2)
+[Guide utilisateur complet](docs/v2/GUIDE_UTILISATEUR.md) · [Essayer la candidate 2.0 sur Mac](docs/v2/VERSION_2.md) · [Résultats de la recette 2.0](docs/v2/RECETTE_2.md) · [Reprendre en V1](docs/v2/M1_STABILISATION.md) · [Préversion publique historique 0.4.2](https://github.com/LeQcho/graphX/releases/tag/v0.4.2)
 
 ![Conducteur graphX avec les commandes de titrage et l’aperçu du programme](docs/studio-rundown-v02.png)
 
@@ -15,13 +15,13 @@
 
 ## Lancer le tournoi sous Windows
 
-Extraire le ZIP Windows, puis ouvrir **GraphX-2.0.0-rc.1-Windows-x64.exe**. Sur un profil vierge, le Studio charge le tournoi de démonstration dans le navigateur. La fenêtre **GraphX 2 · Moteur Windows** donne accès aux fichiers Companion et reste ouverte pendant la conduite. Le moteur du tournoi sert le Studio et la page OBS sur le port **4317**. Le lecteur vidéo indépendant est livré dans le kit Mac. [Installation et portée Windows](docs/v2/M10_WINDOWS.md) · [Conduite du tournoi](docs/TOURNOI-BABY-FOOT.md)
+Extraire le ZIP Windows, puis ouvrir **GraphX-2.0.0-rc.2-Windows-x64.exe**. Sur un profil vierge, le Studio charge le tournoi de démonstration dans le navigateur. La fenêtre **GraphX 2 · Moteur Windows** donne accès aux fichiers Companion et reste ouverte pendant la conduite. Le moteur du tournoi sert le Studio et la page OBS sur le port **4317**. Le lecteur vidéo indépendant est livré dans le kit Mac. [Installation et portée Windows](docs/v2/M10_WINDOWS.md) · [Conduite du tournoi](docs/TOURNOI-BABY-FOOT.md)
 
 Pour reconstruire l’exécutable sur Windows x64, prépare le module Companion selon le [guide de régie](docs/REGIE.md), puis lance `scripts/package-windows.ps1 -NodeExe <chemin-vers-node.exe>` avec une distribution Windows x64 de Node.js 22 ou ultérieur et son fichier `LICENSE`. Le script utilise le compilateur .NET Framework de Windows et écrit l’exécutable dans `release`.
 
 ## Essayer sur Mac
 
-Le kit local de la candidate contient `GraphX-2.0.0-rc.1.app`, le module Companion et des témoins pour répéter le CUE, le GO et le retour. Le lanceur ouvre le Studio et indique le port effectif. [Mode d’emploi de la 2.0](docs/v2/VERSION_2.md)
+Le kit local de la candidate contient `GraphX-2.0.0-rc.2.app`, le module Companion et des témoins pour répéter le CUE, le GO et le retour. Le lanceur ouvre le Studio et indique le port effectif. [Mode d’emploi de la 2.0](docs/v2/VERSION_2.md)
 
 1. Jouer un modèle du conducteur, puis importer le [titrage PNG](examples/Titrage-transparent-1080.png) ou la [mire alpha](examples/Mire-alpha-1080.png).
 2. Pour OBS, ajouter une source Navigateur transparente en suivant le [guide de premier essai](docs/PREMIER-ESSAI.md).

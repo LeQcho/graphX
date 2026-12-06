@@ -156,7 +156,7 @@ export function setupMatchAudio(panel,report){
   }catch(error){report(error.message);}
   finally{toggle.disabled=false;display();}
  };
- return ({live,serverTime})=>{
+ function update({live,serverTime}){
   const current=new Set();
   for(const {goal,timerBuzzer,exitingAt} of live){
    if(exitingAt)continue;
@@ -167,5 +167,6 @@ export function setupMatchAudio(panel,report){
    }
   }
   seen=current;
- };
+ }
+ return {update, get active(){return active;}};
 }

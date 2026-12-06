@@ -1,5 +1,10 @@
 # Journal du programme GraphX 2.0
 
+## Candidate locale 2.0.0-rc.2
+
+- Graphics, le lecteur, le conducteur et Régie s’ouvrent dans l’onglet courant. Quand Graphics porte une capture ou le son du match, l’ouverture d’un autre poste préserve son onglet.
+- Le guide donne un parcours de répétition complet avec les médias du kit, la conduite du spectacle et les procédures de secours. [Guide utilisateur](GUIDE_UTILISATEUR.md)
+
 ## Candidate locale 2.0.0-rc.1
 
 - Le CUE prépare un clip en silence et conserve son image au point IN. Les dossiers, les catégories de médias, les playlists et leurs points sont portables.

@@ -1,0 +1,53 @@
+{
+  "version": "2.0.0-rc.2",
+  "result": "PASS",
+  "navigation": {
+    "runtime": "Electron 45.1.0",
+    "checks": [
+      "Régie en mode C. Destination prédéfinie entrée 7 enregistrée, affichée et retrouvée après rechargement.",
+      "Lanceur macOS → Studio. Navigation aller-retour entre les quatre postes dans le même onglet et conservation de Graphics dans un onglet séparé pendant le son local.",
+      "Hôte du payload Windows servi à Chromium macOS : accueil tournoi, navigation opérateur et GO vidéo verrouillé sans décodeur."
+    ]
+  },
+  "testSuite": {
+    "node": "24.22.3",
+    "passed": 162,
+    "failed": 0
+  },
+  "macOS": {
+    "zipSHA256": "e9775d4063a797e17eee89e7989836508f07efaabe5230de5be63cc5dbbd8288",
+    "reopenedAfterExtraction": true,
+    "build": "5",
+    "firstFrame": {
+      "requestedMs": 505,
+      "heldPtsMs": 480,
+      "stepForwardPtsMs": 520,
+      "stepBackPtsMs": 480
+    },
+    "checks": [
+      "Cold start, separate profiles and code signatures",
+      "Unprepared GO rejected and physical ATEM disarmed",
+      "Graphics and asset hashes preserved",
+      "Four operator pages in bundle",
+      "Bundled 4444 decoder, native program and full entry/exit",
+      "Complete show exported and restored by the archive CLI inside the bundle",
+      "Original witness restored with 0.4.2",
+      "Edited portable V1 export reopened by 0.4.2"
+    ]
+  },
+  "windows": {
+    "zipSHA256": "5d9d6a2cc5d044693523db954040be7088b7acb0f7438ade81b9e149f92c0653",
+    "exeSHA256": "b35a0e35956add90e8404ee146bec3592728844acf77b1a4ab962e26e758f0bf",
+    "machine": "AMD64",
+    "hostRuntime": "v22.23.4",
+    "hostPlatform": "darwin",
+    "hostChecks": [
+      "Ressource extraite du PE x64. Chaque fichier applicatif est identique à sa source et le runtime Windows et sa licence sont présents.",
+      "Lancement sur profil neuf, tournoi de six éléments, graphismes hors antenne et décodeur natif indisponible.",
+      "Les points d’entrée du lanceur Mac, du Studio, du lecteur, du conducteur mixte, de la régie et d’OBS servent leurs liens et ressources.",
+      "Companion sur SSE : scène match, feedback score, point et retrait. GO vidéo refusé. Archive du tournoi réimportée.",
+      "Fermeture sur EOF avec code zéro puis relance : nom et projet restaurés, sorties au repos."
+    ],
+    "remaining": "Lancement WinForms sur Windows x64."
+  }
+}

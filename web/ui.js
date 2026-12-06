@@ -1,7 +1,7 @@
 import {setupGraphicTemplates} from './graphic-templates.mjs';
 import {render,previewItem,preloadCues,protectCues,prepareCues,renderNativeFrame} from './render.js';
 import {inspectVideo,videoPosition} from './video.mjs';
-import {studioSession,syncInputs,ownsInput,publishInput,stopInput,answerOffer} from './live-inputs.mjs';
+import {studioSession,syncInputs,ownsInput,hasLocalCapture,publishInput,stopInput,answerOffer} from './live-inputs.mjs';
 import {parseGraphicData} from './csv.mjs';
 import {formatTimecode,parseTimecode,elapsedClock,matchTime,parseMatchTime} from './timecode.mjs';
 import {setupMatchAudio} from './match-audio.mjs';
@@ -13,6 +13,13 @@ let replaceVideoId=null,assetImportBusy=false,lastVideoControls='',lastAssetView
 const drafts=new Map(),debounces=new Map();let chain=Promise.resolve();
 function toast(message,error=false){$('#toast').textContent=message;$('#toast').className='show'+(error?' error':'');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').className='',error?6500:3000);}
 const matchAudio=setupMatchAudio($('#match-audio'),message=>toast(message,true));
+for(const link of document.querySelectorAll('[data-studio-route]')){
+ link.addEventListener('click',()=>{
+  // Capture and match audio run in this browser tab.
+  if(hasLocalCapture()||matchAudio.active)link.target='_blank';
+  else link.removeAttribute('target');
+ });
+}
 async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});const data=await r.json();if(!r.ok)throw new Error(data.error||'Le moteur ne répond pas.');return data;}
 function command(action,transportToken=state?.transportToken){
  const request={...action,requestId:crypto.randomUUID()};
@@ -236,7 +243,7 @@ function renderList(){if(dragCueId)return;const key=JSON.stringify([state.projec
  $('#cue-list').querySelectorAll('.cue-row').forEach(row=>{row.onclick=e=>{if(!dragCueId&&Date.now()-lastDropAt>200&&!e.target.closest('[data-go]'))fire({type:'select',id:row.dataset.id});};row.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();fire({type:'select',id:row.dataset.id});}};});
  $('#cue-list').querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>launchCue(b.dataset.go));
 }
-function update(value){state=value;offset=value.serverTime-performance.now();matchAudio(value);const previewCues=expandPreview(selected());syncInputs(value,[...previewCues,...value.live.map(item=>item.cue)]);protectCues(previewCues);preloadCues(previewCues);
+function update(value){state=value;offset=value.serverTime-performance.now();matchAudio.update(value);const previewCues=expandPreview(selected());syncInputs(value,[...previewCues,...value.live.map(item=>item.cue)]);protectCues(previewCues);preloadCues(previewCues);
  $('#studio-version').textContent=state.version?'· '+state.version:'';
  const c=selected(),name=state.project.name;$('#project-title').innerHTML=escape(name)+'<span>.</span>';$('#project-breadcrumb').textContent=name;
  $('#cue-count').textContent=String(state.project.cues.length).padStart(2,'0');$('#rundown-count').textContent=state.project.cues.length;
