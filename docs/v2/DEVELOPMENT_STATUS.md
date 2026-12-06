@@ -2,6 +2,8 @@
 
 **Candidate macOS 2.0.0-rc.1.** Quentin a validé M1 côté logiciel. La branche `feat/graphx-2-playout` poursuit le travail depuis `92d9561`. Le nouveau lecteur, les sorties, les stingers, le son, le conducteur et les commandes Companion sont intégrés. Les observations faites sur le mélangeur sont en lecture seule. La qualification de prestation dépend des enregistrements à réaliser sur le patch réel. [Résultats par lot et par scénario](RECETTE_2.md) · [Notice de la candidate](VERSION_2.md)
 
+Les deux kits locaux ont été produits les 5 et 6 décembre 2026. Le code du moteur est figé au commit `1cd9d70`. Le kit Mac a été assemblé depuis le tag local `v2.0.0-rc.1` au commit `3f53b51`, puis éprouvé après décompression. Les preuves ultérieures sont conservées sur la branche et dans l’archive des sources et de la recette. [Empreintes des distributions](RECETTE_2.md#archives-distribuées)
+
 ## Référence historique 0.4.2 au jalon M0
 
 | Domaine | État observé |

@@ -37,7 +37,7 @@ La suite comprend **162 cas distincts**, réussis sous Node 22.23.4 et Node 24.2
 | 12 | En Split simulé la préparation privée du clip suivant préserve le vert et le 750 Hz du clip courant. La promotion du même élément décodé conservé à IN 505 ms est testée après retour. En B les politiques par couche préservent les reprises manuelles. [Mesures](preuves/preparation-suivante-v2.json) | Capture des deux sorties indépendantes, actions opérateur en parallèle. |
 | 13 | G2 lu avec deux DSK dont un actif. Les gardes synthétiques refusent le TIE Replay, les transitions occupées et les mauvaises affectations. | Session simultanée DaVinci Replay sur son DSK, capture de son Programme. |
 | 14 | Deux lectures de 30 min ont restitué 122 flashs et autant de clics. L’audio arrive en moyenne 5,57 ms après l’image à 48 kHz, et 2,85 ms après conversion de 44,1 vers 48 kHz. L’écart absolu maximal mesuré est de 22,33 ms. [Mesures et résolution](SYNCHRONISATION_LOGICIELLE.md) | Enregistrement A/V commun en sortie de console, SDI/HDMI et après resynchronisation. |
-| 15 | Deux heures de lecture sur la base de décodeur isolée et une heure sur le premier bundle Mac. Les deux essais utilisent une source AVC de 192 × 108 pixels et le bus de mesure stéréo. Les positions avancent de 7 199,560 et 3 599,840 s. [Essai sur sources](preuves/endurance-base-2h.json) · [Essai sur le premier bundle](preuves/endurance-bundle-1h.json) | Endurance de la configuration réelle avec la charge et la durée de prestation. |
+| 15 | Deux heures sur une source Full HD à 25 i/s avec le moteur figé. Une heure sur une source Full HD à 59,94 i/s depuis le ZIP Mac décompressé. Les deux essais ont abouti au retrait du clip, sorties physiques fermées. [Rapport 25 i/s](preuves/endurance-hd-2h.json) · [Rapport 59,94 i/s](preuves/endurance-zip-5994.json) | Endurance de la configuration réelle avec la charge et la durée de prestation. |
 | 16 | Perte du décodeur et invalidation de l’ancienne génération. Un gel du compositeur rend le moniteur indisponible. Un nouveau signal de vie suivi d’une image HD rétablit le contrôle, les sorties physiques restent désarmées. | Arrêt du Mac, secours autonome et délai de reprise opérateur. |
 | 17 | Alpha mémoire vérifié à 0, 64, 128, 192, 255 et conversion de pixels native testée. | Comparer Fill et Key enregistrés et bord final incrusté sur fond clair et sombre. |
 | 18 | Gain, PFL, mute, échantillons stéréo, délais et conversion Rec.709 testés dans les moteurs. | Waveform et niveaux gauche/droite à la console. |
@@ -60,6 +60,21 @@ Les projets utilisés sont les références synthétiques du dépôt. Le propri�
 ### OBS sur macOS
 
 Le rendu de la page OBS dans Chromium conserve la rampe alpha et les instances graphiques. Dans OBS Studio 33.0.1, le navigateur intégré a signalé un échec d’initialisation CEF code 21 sur le profil d’essai isolé. Sa capture est restée transparente après le GO. L’affichage dans l’application OBS reste à qualifier. Lors de ce lancement, OBS a journalisé le remplacement et l’activation autonomes de son extension système de caméra virtuelle, de 32.0.4 vers 33.0.1. La scène d’essai était dépourvue de capture, d’enregistrement et de diffusion. [Rapport OBS natif](preuves/obs-natif-v2.json)
+
+## Endurance du lecteur Mac
+
+| Source AVC 1920 × 1080, PCM de mesure à 48 kHz | Durée écoulée après confirmation de lecture | Avance de la position du clip | Relevés du compositeur après démarrage |
+| --- | ---: | ---: | --- |
+| 25 i/s, application de qualification | 7 200,155 s | 7 199,800 s | Médiane 50 i/s, plage 47–51 |
+| 60 000/1 001 i/s, ZIP définitif décompressé | 3 600,055 s | 3 599,830 s | Médiane 50 i/s, plage 50–51 |
+
+Le moteur a conservé la même instance de clip jusqu’au STOP final à chaque essai. Les écarts de 355 et 225 ms comparent l’horloge monotone à la position publiée par le transport. Le compositeur était réglé à 50 i/s. La cadence SDI et la dérive entre sorties physiques demandent une capture sur l’installation cible. [Mesures 25 i/s](preuves/endurance-hd-2h.json) · [Mesures 59,94 i/s](preuves/endurance-zip-5994.json)
+
+Le vumètre a relevé du son dans les 119 fenêtres d’une minute après le démarrage de l’essai à 25 i/s. Sur cette mire, les salves durent 160 ms toutes les huit secondes. L’interrogation périodique du niveau a laissé jusqu’à 63,964 s entre deux détections. Le nombre exact de salves reçues pendant les deux heures reste indéterminé. La mire à 59,94 i/s comporte des salves de 400 ms et présente au plus 8,053 s entre deux détections. Les essais flash/clic distincts comptent directement les repères dans le PCM. [Méthode de synchronisation](SYNCHRONISATION_LOGICIELLE.md)
+
+Une seconde lecture du segment de 4 à 76 s de la même mire 25 i/s a comparé les échantillons du master aux paquets PCM du moteur et aux niveaux publiés. Les neuf salves attendues se retrouvent dans le PCM, dans les publications du vumètre et dans les lectures de l’API. L’intervalle de 63,964 s observé sur deux heures reste inexpliqué. [Contrôle des neuf salves](preuves/controle-salves-hd-v2.json)
+
+Sur l’essai de deux heures, 116 prélèvements de l’arbre de processus donnent une médiane de 33,75 % d’un cœur CPU et une mémoire résidente cumulée médiane de 704,6 Mio, avec un maximum de 1 173,2 Mio. La somme peut compter plusieurs fois les pages partagées. Les essais antérieurs sur source 192 × 108 ont duré deux heures sur la base de décodage isolée et une heure sur le premier bundle. [CPU et mémoire du moteur final](preuves/endurance-hd-processus.json) · [Base isolée](preuves/endurance-base-2h.json) · [Premier bundle](preuves/endurance-bundle-1h.json)
 
 ## Archives distribuées
 

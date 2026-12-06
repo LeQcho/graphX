@@ -1,0 +1,1034 @@
+{
+  "result": "PASS",
+  "media": "endurance-HD-1080p25.mp4",
+  "startedUTC": "2026-12-05T22:31:59.869Z",
+  "targetSeconds": 7200,
+  "route": "48 kHz, bus de mesure interne, sorties matérielles fermées",
+  "samples": [
+    {
+      "elapsedSeconds": 0,
+      "ptsMs": 0,
+      "graphicsFps": 0,
+      "peak": 0,
+      "intervalPeak": 0,
+      "progressPoints": 0
+    },
+    {
+      "elapsedSeconds": 60,
+      "ptsMs": 59960,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.08215539902448654,
+      "progressPoints": 264
+    },
+    {
+      "elapsedSeconds": 120,
+      "ptsMs": 120120,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07139106094837189,
+      "progressPoints": 528
+    },
+    {
+      "elapsedSeconds": 180,
+      "ptsMs": 180120,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07107523828744888,
+      "progressPoints": 792
+    },
+    {
+      "elapsedSeconds": 240,
+      "ptsMs": 240120,
+      "graphicsFps": 51,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07091385126113892,
+      "progressPoints": 1056
+    },
+    {
+      "elapsedSeconds": 300,
+      "ptsMs": 300160,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07091590017080307,
+      "progressPoints": 1320
+    },
+    {
+      "elapsedSeconds": 360,
+      "ptsMs": 360360,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07093410193920135,
+      "progressPoints": 1584
+    },
+    {
+      "elapsedSeconds": 420,
+      "ptsMs": 420400,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07091756910085678,
+      "progressPoints": 1848
+    },
+    {
+      "elapsedSeconds": 481,
+      "ptsMs": 480560,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07090415060520172,
+      "progressPoints": 2112
+    },
+    {
+      "elapsedSeconds": 541,
+      "ptsMs": 540600,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07120027393102646,
+      "progressPoints": 2376
+    },
+    {
+      "elapsedSeconds": 601,
+      "ptsMs": 600600,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.0711834505200386,
+      "progressPoints": 2640
+    },
+    {
+      "elapsedSeconds": 661,
+      "ptsMs": 660840,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.0709289088845253,
+      "progressPoints": 2904
+    },
+    {
+      "elapsedSeconds": 721,
+      "ptsMs": 720840,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07093527168035507,
+      "progressPoints": 3168
+    },
+    {
+      "elapsedSeconds": 781,
+      "ptsMs": 780960,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07082633674144745,
+      "progressPoints": 3432
+    },
+    {
+      "elapsedSeconds": 841,
+      "ptsMs": 840960,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07111845165491104,
+      "progressPoints": 3696
+    },
+    {
+      "elapsedSeconds": 901,
+      "ptsMs": 900920,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07081345468759537,
+      "progressPoints": 3959
+    },
+    {
+      "elapsedSeconds": 961,
+      "ptsMs": 961120,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07073835283517838,
+      "progressPoints": 4223
+    },
+    {
+      "elapsedSeconds": 1021,
+      "ptsMs": 1021160,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07079635560512543,
+      "progressPoints": 4487
+    },
+    {
+      "elapsedSeconds": 1082,
+      "ptsMs": 1081320,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07137160748243332,
+      "progressPoints": 4751
+    },
+    {
+      "elapsedSeconds": 1142,
+      "ptsMs": 1141560,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.0708920881152153,
+      "progressPoints": 5015
+    },
+    {
+      "elapsedSeconds": 1202,
+      "ptsMs": 1201720,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07102563232183456,
+      "progressPoints": 5279
+    },
+    {
+      "elapsedSeconds": 1262,
+      "ptsMs": 1261800,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07131544500589371,
+      "progressPoints": 5543
+    },
+    {
+      "elapsedSeconds": 1322,
+      "ptsMs": 1321800,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07143160700798035,
+      "progressPoints": 5807
+    },
+    {
+      "elapsedSeconds": 1382,
+      "ptsMs": 1381840,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07083994895219803,
+      "progressPoints": 6071
+    },
+    {
+      "elapsedSeconds": 1442,
+      "ptsMs": 1441760,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07107797265052795,
+      "progressPoints": 6334
+    },
+    {
+      "elapsedSeconds": 1502,
+      "ptsMs": 1501880,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07107952982187271,
+      "progressPoints": 6598
+    },
+    {
+      "elapsedSeconds": 1562,
+      "ptsMs": 1561920,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07115643471479416,
+      "progressPoints": 6862
+    },
+    {
+      "elapsedSeconds": 1622,
+      "ptsMs": 1622000,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.0707489475607872,
+      "progressPoints": 7126
+    },
+    {
+      "elapsedSeconds": 1682,
+      "ptsMs": 1682160,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07123915106058121,
+      "progressPoints": 7390
+    },
+    {
+      "elapsedSeconds": 1742,
+      "ptsMs": 1742120,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07123897224664688,
+      "progressPoints": 7653
+    },
+    {
+      "elapsedSeconds": 1803,
+      "ptsMs": 1802400,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.0707118958234787,
+      "progressPoints": 7917
+    },
+    {
+      "elapsedSeconds": 1863,
+      "ptsMs": 1862280,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07098153978586197,
+      "progressPoints": 8180
+    },
+    {
+      "elapsedSeconds": 1923,
+      "ptsMs": 1922480,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07067953050136566,
+      "progressPoints": 8444
+    },
+    {
+      "elapsedSeconds": 1983,
+      "ptsMs": 1982520,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07063622772693634,
+      "progressPoints": 8708
+    },
+    {
+      "elapsedSeconds": 2043,
+      "ptsMs": 2042680,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07072556763887405,
+      "progressPoints": 8972
+    },
+    {
+      "elapsedSeconds": 2103,
+      "ptsMs": 2102560,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07110651582479477,
+      "progressPoints": 9235
+    },
+    {
+      "elapsedSeconds": 2163,
+      "ptsMs": 2162640,
+      "graphicsFps": 51,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.0711110308766365,
+      "progressPoints": 9499
+    },
+    {
+      "elapsedSeconds": 2223,
+      "ptsMs": 2222800,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07077313214540482,
+      "progressPoints": 9763
+    },
+    {
+      "elapsedSeconds": 2283,
+      "ptsMs": 2283000,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07086329907178879,
+      "progressPoints": 10027
+    },
+    {
+      "elapsedSeconds": 2343,
+      "ptsMs": 2343120,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07082175463438034,
+      "progressPoints": 10291
+    },
+    {
+      "elapsedSeconds": 2403,
+      "ptsMs": 2403160,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07112123817205429,
+      "progressPoints": 10555
+    },
+    {
+      "elapsedSeconds": 2463,
+      "ptsMs": 2463200,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07090973854064941,
+      "progressPoints": 10819
+    },
+    {
+      "elapsedSeconds": 2523,
+      "ptsMs": 2523320,
+      "graphicsFps": 51,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07106932252645493,
+      "progressPoints": 11083
+    },
+    {
+      "elapsedSeconds": 2584,
+      "ptsMs": 2583320,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07076064497232437,
+      "progressPoints": 11346
+    },
+    {
+      "elapsedSeconds": 2644,
+      "ptsMs": 2643320,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07086626440286636,
+      "progressPoints": 11610
+    },
+    {
+      "elapsedSeconds": 2704,
+      "ptsMs": 2703440,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07068774104118347,
+      "progressPoints": 11874
+    },
+    {
+      "elapsedSeconds": 2764,
+      "ptsMs": 2763640,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07059917598962784,
+      "progressPoints": 12138
+    },
+    {
+      "elapsedSeconds": 2824,
+      "ptsMs": 2823600,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07124210894107819,
+      "progressPoints": 12401
+    },
+    {
+      "elapsedSeconds": 2884,
+      "ptsMs": 2883800,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07088848948478699,
+      "progressPoints": 12665
+    },
+    {
+      "elapsedSeconds": 2944,
+      "ptsMs": 2943720,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07121727615594864,
+      "progressPoints": 12928
+    },
+    {
+      "elapsedSeconds": 3004,
+      "ptsMs": 3004040,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07102013379335403,
+      "progressPoints": 13193
+    },
+    {
+      "elapsedSeconds": 3064,
+      "ptsMs": 3064000,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07128414511680603,
+      "progressPoints": 13456
+    },
+    {
+      "elapsedSeconds": 3124,
+      "ptsMs": 3124160,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07084112614393234,
+      "progressPoints": 13720
+    },
+    {
+      "elapsedSeconds": 3184,
+      "ptsMs": 3184120,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07152055203914642,
+      "progressPoints": 13983
+    },
+    {
+      "elapsedSeconds": 3244,
+      "ptsMs": 3244240,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07158254086971283,
+      "progressPoints": 14248
+    },
+    {
+      "elapsedSeconds": 3305,
+      "ptsMs": 3304320,
+      "graphicsFps": 51,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07159817963838577,
+      "progressPoints": 14512
+    },
+    {
+      "elapsedSeconds": 3365,
+      "ptsMs": 3364480,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07151230424642563,
+      "progressPoints": 14776
+    },
+    {
+      "elapsedSeconds": 3425,
+      "ptsMs": 3424400,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.0716475397348404,
+      "progressPoints": 15039
+    },
+    {
+      "elapsedSeconds": 3485,
+      "ptsMs": 3484520,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07166209816932678,
+      "progressPoints": 15303
+    },
+    {
+      "elapsedSeconds": 3545,
+      "ptsMs": 3544520,
+      "graphicsFps": 47,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07166377454996109,
+      "progressPoints": 15566
+    },
+    {
+      "elapsedSeconds": 3605,
+      "ptsMs": 3604560,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.0707520842552185,
+      "progressPoints": 15830
+    },
+    {
+      "elapsedSeconds": 3665,
+      "ptsMs": 3664720,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07074868679046631,
+      "progressPoints": 16094
+    },
+    {
+      "elapsedSeconds": 3725,
+      "ptsMs": 3724840,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07090934365987778,
+      "progressPoints": 16359
+    },
+    {
+      "elapsedSeconds": 3785,
+      "ptsMs": 3784920,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07106003165245056,
+      "progressPoints": 16623
+    },
+    {
+      "elapsedSeconds": 3845,
+      "ptsMs": 3845000,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07063879072666168,
+      "progressPoints": 16887
+    },
+    {
+      "elapsedSeconds": 3905,
+      "ptsMs": 3905280,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07073386013507843,
+      "progressPoints": 17152
+    },
+    {
+      "elapsedSeconds": 3966,
+      "ptsMs": 3965360,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07080480456352234,
+      "progressPoints": 17416
+    },
+    {
+      "elapsedSeconds": 4026,
+      "ptsMs": 4025560,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.0710073858499527,
+      "progressPoints": 17680
+    },
+    {
+      "elapsedSeconds": 4086,
+      "ptsMs": 4085520,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.0708276629447937,
+      "progressPoints": 17943
+    },
+    {
+      "elapsedSeconds": 4146,
+      "ptsMs": 4145800,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07099847495555878,
+      "progressPoints": 18207
+    },
+    {
+      "elapsedSeconds": 4206,
+      "ptsMs": 4205760,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07101154327392578,
+      "progressPoints": 18470
+    },
+    {
+      "elapsedSeconds": 4266,
+      "ptsMs": 4265800,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07100942730903625,
+      "progressPoints": 18734
+    },
+    {
+      "elapsedSeconds": 4326,
+      "ptsMs": 4326160,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07079753279685974,
+      "progressPoints": 18999
+    },
+    {
+      "elapsedSeconds": 4386,
+      "ptsMs": 4386120,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07166746258735657,
+      "progressPoints": 19262
+    },
+    {
+      "elapsedSeconds": 4447,
+      "ptsMs": 4446320,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.0710463896393776,
+      "progressPoints": 19526
+    },
+    {
+      "elapsedSeconds": 4507,
+      "ptsMs": 4506280,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07173923403024673,
+      "progressPoints": 19789
+    },
+    {
+      "elapsedSeconds": 4567,
+      "ptsMs": 4566320,
+      "graphicsFps": 51,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07151021808385849,
+      "progressPoints": 20053
+    },
+    {
+      "elapsedSeconds": 4627,
+      "ptsMs": 4626360,
+      "graphicsFps": 51,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07091253995895386,
+      "progressPoints": 20317
+    },
+    {
+      "elapsedSeconds": 4687,
+      "ptsMs": 4686280,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07099637389183044,
+      "progressPoints": 20580
+    },
+    {
+      "elapsedSeconds": 4747,
+      "ptsMs": 4746240,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07144231349229813,
+      "progressPoints": 20843
+    },
+    {
+      "elapsedSeconds": 4807,
+      "ptsMs": 4806480,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07141663134098053,
+      "progressPoints": 21108
+    },
+    {
+      "elapsedSeconds": 4867,
+      "ptsMs": 4866560,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07145864516496658,
+      "progressPoints": 21372
+    },
+    {
+      "elapsedSeconds": 4927,
+      "ptsMs": 4926560,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07136930525302887,
+      "progressPoints": 21635
+    },
+    {
+      "elapsedSeconds": 4987,
+      "ptsMs": 4986440,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07135123014450073,
+      "progressPoints": 21898
+    },
+    {
+      "elapsedSeconds": 5047,
+      "ptsMs": 5046480,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07126466184854507,
+      "progressPoints": 22162
+    },
+    {
+      "elapsedSeconds": 5107,
+      "ptsMs": 5106640,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.0713927373290062,
+      "progressPoints": 22427
+    },
+    {
+      "elapsedSeconds": 5167,
+      "ptsMs": 5166960,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07090523093938828,
+      "progressPoints": 22692
+    },
+    {
+      "elapsedSeconds": 5227,
+      "ptsMs": 5227000,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07108432799577713,
+      "progressPoints": 22956
+    },
+    {
+      "elapsedSeconds": 5287,
+      "ptsMs": 5287080,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07128948718309402,
+      "progressPoints": 23220
+    },
+    {
+      "elapsedSeconds": 5348,
+      "ptsMs": 5347160,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07127636671066284,
+      "progressPoints": 23484
+    },
+    {
+      "elapsedSeconds": 5408,
+      "ptsMs": 5407240,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07127567380666733,
+      "progressPoints": 23748
+    },
+    {
+      "elapsedSeconds": 5468,
+      "ptsMs": 5467520,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07087896764278412,
+      "progressPoints": 24012
+    },
+    {
+      "elapsedSeconds": 5528,
+      "ptsMs": 5527640,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07131147384643555,
+      "progressPoints": 24276
+    },
+    {
+      "elapsedSeconds": 5588,
+      "ptsMs": 5587680,
+      "graphicsFps": 51,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07126784324645996,
+      "progressPoints": 24539
+    },
+    {
+      "elapsedSeconds": 5648,
+      "ptsMs": 5648000,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07124881446361542,
+      "progressPoints": 24804
+    },
+    {
+      "elapsedSeconds": 5708,
+      "ptsMs": 5707840,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07092154771089554,
+      "progressPoints": 25066
+    },
+    {
+      "elapsedSeconds": 5768,
+      "ptsMs": 5768040,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.0711381658911705,
+      "progressPoints": 25331
+    },
+    {
+      "elapsedSeconds": 5828,
+      "ptsMs": 5828120,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07125119119882584,
+      "progressPoints": 25594
+    },
+    {
+      "elapsedSeconds": 5889,
+      "ptsMs": 5888280,
+      "graphicsFps": 49,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07091111689805984,
+      "progressPoints": 25858
+    },
+    {
+      "elapsedSeconds": 5949,
+      "ptsMs": 5948360,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07075488567352295,
+      "progressPoints": 26122
+    },
+    {
+      "elapsedSeconds": 6009,
+      "ptsMs": 6008320,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07123170047998428,
+      "progressPoints": 26385
+    },
+    {
+      "elapsedSeconds": 6069,
+      "ptsMs": 6068480,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07090534269809723,
+      "progressPoints": 26649
+    },
+    {
+      "elapsedSeconds": 6129,
+      "ptsMs": 6128320,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07091988623142242,
+      "progressPoints": 26911
+    },
+    {
+      "elapsedSeconds": 6189,
+      "ptsMs": 6188520,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.0709155946969986,
+      "progressPoints": 27175
+    },
+    {
+      "elapsedSeconds": 6249,
+      "ptsMs": 6248760,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07081734389066696,
+      "progressPoints": 27439
+    },
+    {
+      "elapsedSeconds": 6309,
+      "ptsMs": 6308560,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.0714113861322403,
+      "progressPoints": 27701
+    },
+    {
+      "elapsedSeconds": 6369,
+      "ptsMs": 6368800,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07139275968074799,
+      "progressPoints": 27966
+    },
+    {
+      "elapsedSeconds": 6429,
+      "ptsMs": 6428920,
+      "graphicsFps": 51,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07079469412565231,
+      "progressPoints": 28230
+    },
+    {
+      "elapsedSeconds": 6489,
+      "ptsMs": 6488960,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07177285850048065,
+      "progressPoints": 28494
+    },
+    {
+      "elapsedSeconds": 6549,
+      "ptsMs": 6549160,
+      "graphicsFps": 51,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07084596902132034,
+      "progressPoints": 28758
+    },
+    {
+      "elapsedSeconds": 6610,
+      "ptsMs": 6609120,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07095149904489517,
+      "progressPoints": 29022
+    },
+    {
+      "elapsedSeconds": 6670,
+      "ptsMs": 6669400,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.0708795115351677,
+      "progressPoints": 29286
+    },
+    {
+      "elapsedSeconds": 6730,
+      "ptsMs": 6729560,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07135196030139923,
+      "progressPoints": 29550
+    },
+    {
+      "elapsedSeconds": 6790,
+      "ptsMs": 6789720,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07092991471290588,
+      "progressPoints": 29814
+    },
+    {
+      "elapsedSeconds": 6850,
+      "ptsMs": 6849760,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07137325406074524,
+      "progressPoints": 30077
+    },
+    {
+      "elapsedSeconds": 6910,
+      "ptsMs": 6909720,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07137301564216614,
+      "progressPoints": 30340
+    },
+    {
+      "elapsedSeconds": 6970,
+      "ptsMs": 6969720,
+      "graphicsFps": 51,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07137446105480194,
+      "progressPoints": 30603
+    },
+    {
+      "elapsedSeconds": 7030,
+      "ptsMs": 7029920,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07098525017499924,
+      "progressPoints": 30868
+    },
+    {
+      "elapsedSeconds": 7090,
+      "ptsMs": 7090040,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07095451653003693,
+      "progressPoints": 31132
+    },
+    {
+      "elapsedSeconds": 7150,
+      "ptsMs": 7150120,
+      "graphicsFps": 50,
+      "peak": 0.08215539902448654,
+      "intervalPeak": 0.07098419964313507,
+      "progressPoints": 31395
+    }
+  ],
+  "mediaSHA256": "eb76f6d71eaec261ae3b7922130e7ada9bc7ab0c3f8753ad14e839dbdc2d54e9",
+  "mediaBytes": 198939817,
+  "version": "2.0.0-rc.1",
+  "source": "paquet",
+  "firstFramePtsMs": 0,
+  "elapsedSeconds": 7200.154538000001,
+  "mediaAdvanceMs": 7199800,
+  "maximumObservedPollStepMs": 440,
+  "peak": 0.08215539902448654,
+  "progressPoints": 31612,
+  "longestQuietPollGapMs": 63964,
+  "longestUnchangedPositionPollGapMs": 593,
+  "finishedUTC": "2026-12-06T00:32:05.047Z",
+  "engineModules": {
+    "files": 84,
+    "sha256": "a91ce01131adbdf1617293c48956cbc679f96289e460e1cfeaa310aaac229fb3"
+  },
+  "productCommit": "1cd9d70eecbfd3c04f17aef97905be1e9d617ab9",
+  "fixtureStreams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1920,
+      "height": 1080,
+      "r_frame_rate": "25/1",
+      "duration": "7204.080000",
+      "nb_frames": "180102"
+    },
+    {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "duration": "7204.000000",
+      "nb_frames": "337689"
+    }
+  ],
+  "summary": {
+    "elapsedMinusMediaMs": 354.5,
+    "graphicsFpsAfterFirstMinute": {
+      "min": 47,
+      "median": 50,
+      "max": 51
+    },
+    "intervalsWithMeasuredAudio": 119,
+    "intervalsAfterFirstMinute": 119,
+    "processTreeSamples": 116,
+    "cpuPercentOfOneCore": {
+      "min": 27.8,
+      "median": 33.75,
+      "max": 49.4
+    },
+    "cumulativeRssMiB": {
+      "min": 438.3,
+      "median": 704.6,
+      "max": 1173.2
+    }
+  },
+  "limits": [
+    "Sortie du moteur en 1920 × 1080, bus de mesure stéréo interne, sans haut-parleurs ni SDI ni CUT ATEM.",
+    "La position du transport est publiée par intervalles et interrogée toutes les 175 ms environ. Les mesures flash/clic séparées caractérisent le décalage entre les deux flux.",
+    "Le compteur de rendu porte sur le compositeur hors écran. Les compteurs du pilote et le signal Programme physique doivent être relevés en régie.",
+    "La RSS des processus peut compter plusieurs fois les pages partagées. Le prélèvement CPU commence après le lancement de la lecture."
+  ]
+}

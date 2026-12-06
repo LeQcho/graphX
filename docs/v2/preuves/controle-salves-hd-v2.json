@@ -1,0 +1,283 @@
+{
+  "result": "PASS",
+  "date": "2026-12-06T00:36:00.952Z",
+  "commit": "1cd9d70eecbfd3c04f17aef97905be1e9d617ab9",
+  "runtime": "45.1.0",
+  "source": {
+    "file": "endurance-HD-1080p25.mp4",
+    "sha256": "eb76f6d71eaec261ae3b7922130e7ada9bc7ab0c3f8753ad14e839dbdc2d54e9",
+    "bytes": 198939817,
+    "codec": "AVC 1920 × 1080p25, AAC stéréo 48 kHz",
+    "inMs": 4000,
+    "outMs": 76000,
+    "firstFramePtsMs": 4000
+  },
+  "conditions": {
+    "sampleRate": 48000,
+    "channelPair": 1,
+    "gain": 1,
+    "delayMs": 0,
+    "fadeInMs": 0,
+    "fadeOutMs": 0,
+    "threshold": 0.02,
+    "packetFrames": 960,
+    "route": "PCM embarqué arrêté dans le collecteur IPC. Aucun pilote de sortie ouvert.",
+    "resourceSHA256": {
+      "app/server.cjs": "4a50ae8be67f1b8ad485be1f1a599a5b53b716af376628dffb0474ac3d19e2d3",
+      "app/playout.cjs": "140af599ca020bcfb8146fd6bfac2863b2944585e45162945b9010582d15eecd",
+      "app/deck-output.cjs": "e2198e65d303d0f0dd375161481578149ad553ea42b3dec4c2904949c7b65816",
+      "app/deck-preload.cjs": "7731ac6b6e37832dfbe32ee3c164e76a181bd9cc75fb1e3e61e7580a2faffecf",
+      "web/deck-output.mjs": "74c03468b332fce8c81d7baca17af7f5b9460952b2fb647117499b88f2549ff7",
+      "web/deck-audio.mjs": "e00cde4428dd930a079a353d2db6a2a51f3ad6468507e4dc00bc3e31f4d48d4b",
+      "web/clip-fades.mjs": "ea9258c2a31342661780c376c376117d779910d05856ed4e7774b9fba04a9337",
+      "web/deck-pcm-worklet.mjs": "b1c4696739b8548509644a7afa5c5eec98aadfae8219a34c378e501a550ab19f"
+    }
+  },
+  "counts": {
+    "sourceBursts": 9,
+    "pcmBursts": 9,
+    "publishedBursts": 9,
+    "polledBursts": 9,
+    "sourceFrames": 3456000,
+    "pcmFrames": 3454080,
+    "packetCount": 3598,
+    "publications": 315,
+    "polls": 405,
+    "meanPollIntervalMs": 178.132,
+    "maxPollIntervalMs": 183.346
+  },
+  "methods": [
+    "Référence autonome FFmpeg décodée sur la fenêtre IN/OUT du master vérifié par SHA-256.",
+    "Salves au-dessus de 0,02 pleine échelle sur au moins un canal, séparées par plus de 200 ms. PTS du PCM estimés sur le rang des échantillons depuis le début de la collecte.",
+    "Chaque mise à jour privée du vumètre publiée par le décodeur est relevée avec le PTS du transport. La même API publique que l’endurance est lue en boucle avec une attente de 175 ms après la réponse.",
+    "Les détections du vumètre sont associées au repère source le plus proche dans une fenêtre de ±500 ms. L’essai couvre les 72 secondes mesurées et la frontière logicielle."
+  ],
+  "bursts": [
+    {
+      "source": {
+        "onsetMs": 8000.063,
+        "durationMs": 170.604,
+        "peak": 0.071
+      },
+      "pcm": {
+        "onsetMs": 7980.063,
+        "durationMs": 170.604,
+        "peak": 0.071
+      },
+      "published": [
+        {
+          "pts": 8160,
+          "peak": 0.071
+        }
+      ],
+      "polled": [
+        {
+          "pts": 8160,
+          "peak": 0.071
+        },
+        {
+          "pts": 8160,
+          "peak": 0.071
+        }
+      ]
+    },
+    {
+      "source": {
+        "onsetMs": 16000.063,
+        "durationMs": 170.604,
+        "peak": 0.071
+      },
+      "pcm": {
+        "onsetMs": 15980.063,
+        "durationMs": 170.604,
+        "peak": 0.071
+      },
+      "published": [
+        {
+          "pts": 16080,
+          "peak": 0.071
+        }
+      ],
+      "polled": [
+        {
+          "pts": 16080,
+          "peak": 0.071
+        }
+      ]
+    },
+    {
+      "source": {
+        "onsetMs": 24000.063,
+        "durationMs": 170.604,
+        "peak": 0.071
+      },
+      "pcm": {
+        "onsetMs": 23980.063,
+        "durationMs": 170.604,
+        "peak": 0.071
+      },
+      "published": [
+        {
+          "pts": 24080,
+          "peak": 0.071
+        }
+      ],
+      "polled": [
+        {
+          "pts": 24080,
+          "peak": 0.071
+        }
+      ]
+    },
+    {
+      "source": {
+        "onsetMs": 32000.063,
+        "durationMs": 170.604,
+        "peak": 0.071
+      },
+      "pcm": {
+        "onsetMs": 31980.063,
+        "durationMs": 170.604,
+        "peak": 0.071
+      },
+      "published": [
+        {
+          "pts": 32080,
+          "peak": 0.071
+        }
+      ],
+      "polled": [
+        {
+          "pts": 32080,
+          "peak": 0.071
+        }
+      ]
+    },
+    {
+      "source": {
+        "onsetMs": 40000.063,
+        "durationMs": 170.604,
+        "peak": 0.071
+      },
+      "pcm": {
+        "onsetMs": 39980.063,
+        "durationMs": 170.604,
+        "peak": 0.071
+      },
+      "published": [
+        {
+          "pts": 40080,
+          "peak": 0.071
+        }
+      ],
+      "polled": [
+        {
+          "pts": 40080,
+          "peak": 0.071
+        }
+      ]
+    },
+    {
+      "source": {
+        "onsetMs": 48000.063,
+        "durationMs": 170.604,
+        "peak": 0.071
+      },
+      "pcm": {
+        "onsetMs": 47980.063,
+        "durationMs": 170.604,
+        "peak": 0.071
+      },
+      "published": [
+        {
+          "pts": 48080,
+          "peak": 0.071
+        }
+      ],
+      "polled": [
+        {
+          "pts": 48080,
+          "peak": 0.071
+        }
+      ]
+    },
+    {
+      "source": {
+        "onsetMs": 56000.063,
+        "durationMs": 170.604,
+        "peak": 0.071
+      },
+      "pcm": {
+        "onsetMs": 55980.063,
+        "durationMs": 170.604,
+        "peak": 0.071
+      },
+      "published": [
+        {
+          "pts": 56080,
+          "peak": 0.071
+        }
+      ],
+      "polled": [
+        {
+          "pts": 56080,
+          "peak": 0.071
+        }
+      ]
+    },
+    {
+      "source": {
+        "onsetMs": 64000.063,
+        "durationMs": 170.604,
+        "peak": 0.071
+      },
+      "pcm": {
+        "onsetMs": 63980.063,
+        "durationMs": 170.604,
+        "peak": 0.071
+      },
+      "published": [
+        {
+          "pts": 64080,
+          "peak": 0.071
+        }
+      ],
+      "polled": [
+        {
+          "pts": 64080,
+          "peak": 0.071
+        }
+      ]
+    },
+    {
+      "source": {
+        "onsetMs": 72000.063,
+        "durationMs": 170.604,
+        "peak": 0.071
+      },
+      "pcm": {
+        "onsetMs": 71980.063,
+        "durationMs": 170.604,
+        "peak": 0.071
+      },
+      "published": [
+        {
+          "pts": 72080,
+          "peak": 0.071
+        }
+      ],
+      "polled": [
+        {
+          "pts": 72080,
+          "peak": 0.071
+        },
+        {
+          "pts": 72080,
+          "peak": 0.071
+        }
+      ]
+    }
+  ],
+  "scope": "La longue épreuve utilisait le bus de mesure. Ici le même vumètre du mix Programme est interrogé sur la route embarquée virtuelle, ce qui donne aussi accès aux paquets PCM. La collecte démarre et se termine aux frontières des paquets et son origine diffère de celle du décodeur de référence.",
+  "conclusion": "Les 9 salves du master ont été retrouvées dans le PCM de ces 72 secondes. Le vumètre en a publié 9 et le client HTTP en a observé 9. Le PCM des deux heures initiales reste non enregistré. Les 63,964 s concernent les détections du vumètre public sur cette autre exécution."
+}
